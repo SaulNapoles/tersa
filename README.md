@@ -1,33 +1,22 @@
-# tersa
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo-light.svg" alt="tersa" height="56">
+  </picture>
+</h1>
 
-<p align="center"><img src="assets/banner.svg" alt="tersa turns a long output into a short one" width="640"></p>
+**Lower token cost in coding agents.** tersa shortens long terminal output before the agent reads it, keeping the errors, the summary and the lines that matter. It adds nothing to your requests, and in Claude Code it also shows you where the rest of your cost goes and how to cut it.
 
 [![ci](https://github.com/SaulNapoles/tersa/actions/workflows/ci.yml/badge.svg)](https://github.com/SaulNapoles/tersa/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Lower token cost in coding agents.** tersa shortens long terminal output before the agent reads it, keeping the errors, the summary and the lines that matter. It adds nothing to your requests, and in Claude Code it also shows you where the rest of your cost goes and how to cut it.
+<img src="assets/demo-en.png" width="960" alt="What Claude reads when a test run fails with 71,000 characters of output. Claude Code alone: 10,040 characters, and the failing test never arrives. With tersa install --wrap: 481 characters, 95% less, with the complete report of the failed test.">
 
 Works with **Claude Code, Codex, Antigravity, Cursor, Gemini CLI, Copilot CLI** and **OpenCode**.
 
 On **macOS** (Intel and Apple silicon), **Linux** and **Windows**. One binary, no dependencies.
 
 [Leer en español](README.es.md) · [Why tersa: tests against rtk and fastsh](COMPARISON.md)
-
-What Claude reads when a test run fails with 71,000 characters of output, alone and with `tersa install --wrap`:
-
-```
-Claude Code alone: 10,040 characters        With tersa: 481 characters
------------------------------------------   ---------------------------------------------
-first 5,000 characters of passing tests     Complete report of the failed tests (the 1964
-... [20000 characters truncated] ...        lines before it are the run itself):
-5,000 more characters of passing tests        1289 passing (2s)
-                                              1 failing
-(the failing test and the summary are at      1) config
-the end, and never arrive)                         .enabled()
-                                                     should default to false:
-                                                  AssertionError [ERR_ASSERTION]: Expected …
-                                                  at Context.<anonymous> (test/config.js:175:14)
-```
 
 ## Why
 

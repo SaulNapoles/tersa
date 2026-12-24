@@ -1,30 +1,19 @@
-# tersa
-
-<p align="center"><img src="assets/banner.es.svg" alt="tersa convierte una salida larga en una breve" width="640"></p>
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo-light.svg" alt="tersa" height="56">
+  </picture>
+</h1>
 
 **Menos costo en tokens en los agentes de programación.** tersa acorta las salidas largas de terminal antes de que el agente las lea y conserva los errores, el resumen y las líneas que importan. No agrega nada a tus peticiones, y en Claude Code también te muestra a dónde se va el resto del costo y cómo bajarlo.
+
+<img src="assets/demo-es.png" width="960" alt="Lo que lee Claude cuando falla una corrida de pruebas con 71,000 caracteres de salida. Claude Code solo: 10,040 caracteres, y la prueba que falló nunca llega. Con tersa install --wrap: 481 caracteres, 95% menos, con el reporte completo de la prueba que falló.">
 
 Funciona con **Claude Code, Codex, Antigravity, Cursor, Gemini CLI, Copilot CLI** y **OpenCode**.
 
 En **macOS** (Intel y Apple silicon), **Linux** y **Windows**. Un solo binario, sin dependencias.
 
 [Read in English](README.md) · [Por qué tersa: pruebas contra rtk y fastsh](COMPARISON.es.md)
-
-Lo que lee Claude cuando falla una corrida de pruebas con 71,000 caracteres de salida, solo y con `tersa install --wrap`:
-
-```
-Claude Code solo: 10,040 caracteres         Con tersa: 481 caracteres
------------------------------------------   ---------------------------------------------
-primeros 5,000 caracteres de pruebas        Complete report of the failed tests (the 1964
-... [20000 characters truncated] ...        lines before it are the run itself):
-otros 5,000 caracteres de pruebas             1289 passing (2s)
-                                              1 failing
-(la prueba que falló y el resumen están al    1) config
-final y nunca llegan)                              .enabled()
-                                                     should default to false:
-                                                  AssertionError [ERR_ASSERTION]: Expected …
-                                                  at Context.<anonymous> (test/config.js:175:14)
-```
 
 ## Por qué
 
