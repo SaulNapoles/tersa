@@ -1,0 +1,274 @@
+# Mediciones
+
+[Read in English](BENCHMARKS.md)
+
+Las secciones 1 y 2 se pueden repetir con:
+
+```bash
+go build -o tersa . && ./tersa measure bench/manifest.json
+```
+
+## 1. Tamaño de las salidas y qué se conserva
+
+**Corpus:** 12 salidas reales de comandos corridos sobre el repositorio público de Express y dos scripts de prueba (npm, mocha, pytest, go, git, find, ls). Están en [`bench/corpus/`](bench/corpus).
+
+- **Sin tersa:** lo que Claude Code le da al modelo, según sus [límites documentados](https://code.claude.com/docs/en/tools-reference): un comando exitoso se muestra completo hasta 30,000 caracteres y, si pasa de ahí, solo una vista previa de 2,000 y la ruta de un archivo; un comando que falla se recorta a unos 10,000 caracteres tomados de los primeros 30,000, así que el final de una salida más larga nunca llega.
+- **Hook:** lo que deja el hook de Bash. Solo aplica a comandos que terminan con exit 0; Claude Code no deja que un hook reemplace la salida de un comando que falló.
+- **Hook y `--wrap`:** el hook, y las pruebas, builds e instalaciones largas envueltas antes de correr (`tersa install --wrap`), para que también se acorten las que fallan.
+- **Herramienta `run`:** lo que devuelve la herramienta MCP opcional con su presupuesto por defecto de 6,000 caracteres.
+- **Datos clave:** frases que un agente necesita de cada salida (la prueba que falla, el mensaje de error, archivo y línea, el resumen final, el primer y último elemento). Cada celda es caracteres · datos que siguen presentes.
+
+| Salida | Sin tersa | Hook | Hook y `--wrap` | Herramienta `run` |
+|---|---:|---:|---:|---:|
+| npm install (log detallado) | 2156 · 0/1 | 4070 · 1/1 | 4070 · 1/1 | 6008 · 1/1 |
+| Pruebas de Express con 1 prueba fallida | 10040 · 0/5 | 10040 · 0/5 | 481 · 5/5 | 506 · 5/5 |
+| git log --stat (120 commits) | 2155 · 1/1 | 3988 · 1/1 | 3988 · 1/1 | 6051 · 1/1 |
+| find de archivos .go | 18862 · 2/2 | 3918 · 2/2 | 3918 · 2/2 | 5816 · 2/2 |
+| go test -v (pasa) | 9431 · 1/1 | 113 · 1/1 | 113 · 1/1 | 136 · 1/1 |
+| go build con 2 errores | 72 · 2/2 | 72 · 2/2 | 72 · 2/2 | 80 · 2/2 |
+| pytest -v con 1 fallo | 10040 · 0/3 | 10040 · 0/3 | 758 · 3/3 | 783 · 3/3 |
+| log de 3,200 líneas que termina en error | 10040 · 0/3 | 10040 · 0/3 | 10040 · 0/3 | 2097 · 3/3 |
+| npm ls --all | 19244 · 1/1 | 1342 · 1/1 | 1342 · 1/1 | 1317 · 1/1 |
+| go list -json (JSON grande) | 9196 · 1/1 | 1197 · 1/1 | 1197 · 1/1 | 1172 · 1/1 |
+| ls -la /usr/bin | 2155 · 0/1 | 3999 · 1/1 | 3999 · 1/1 | 5954 · 1/1 |
+| git diff pequeño | 3366 · 0/0 | 3366 · 0/0 | 3366 · 0/0 | 3373 · 0/0 |
+| **Total** | **96757 · 8/21** | **52185 · 10/21** | **33344 · 18/21** | **33293 · 21/21** |
+| Más pequeño |  | 46% | 66% | 66% |
+
+La diferencia mayor está en lo que se conserva. Cuando una corrida larga de pruebas falla, Claude Code no muestra ni la prueba que falló ni el resumen, porque están al final; `--wrap` y `run` los conservan, en menos de 1,000 caracteres. `--wrap` no toca `python3 app.py`, porque tersa no puede saber si un programa tuyo termina algún día. En salidas de más de 30,000 caracteres, tersa manda *más* texto que la vista previa de Claude Code (de 4,000 a 6,000 caracteres en vez de 2,000), a cambio del final y los errores.
+
+Antes de la versión 0.3.0, esta página suponía que Claude Code siempre mostraba 30,000 caracteres. Eso ya no es cierto y hacía ver el ahorro más grande.
+
+## 2. Costo de una sesión (un modelo, no una medición)
+
+Un resultado se paga una vez al entrar al contexto y otra vez, a precio de caché, en cada turno siguiente. Este modelo corre los 12 comandos y luego sigue trabajando 10 o 40 turnos más.
+
+Supuestos:
+
+- 30,000 tokens de contexto base (instrucciones, herramientas, CLAUDE.md).
+- Tokens ≈ caracteres / 4.
+- Proporciones de precio de Anthropic: leer de caché 0.1×, escribir a caché 1.25×, salida 5× el precio de entrada.
+- 150 tokens de salida por llamada; 300 tokens nuevos en cada turno posterior.
+- Con las herramientas MCP, los comandos independientes van en 5 lotes en vez de 12 llamadas.
+
+Las cifras son tokens de entrada equivalentes (multiplica por el precio de entrada de tu modelo).
+
+| Escenario | Llamadas | Costo con 10 turnos más | Costo con 40 turnos más |
+|---|---:|---:|---:|
+| Sin tersa | 12 | 160978 (0% menos) | 395771 (0% menos) |
+| Hook | 12 | 130529 (19% menos) | 331893 (16% menos) |
+| Hook y `--wrap` | 12 | 116381 (28% menos) | 303614 (23% menos) |
+| Hook y herramientas MCP (lotes) | 5 | 78240 (51% menos) | 254410 (36% menos) |
+
+Es una sesión con mucho uso de terminal. En una sesión típica buena parte del costo es leer y editar archivos, donde tersa no hace nada, así que el ahorro real será menor. Por eso importa la prueba A/B de abajo.
+
+## 3. Lado a lado con rtk
+
+```bash
+bench/compare.sh        # necesita rtk instalado; no usa Claude
+```
+
+Corre 19 comandos reales en copias de Express, Cobra y Zod: con un archivo cambiado, pruebas que fallan, un error de lint, un script que truena y una compilación con 181 errores. rtk (1.4.0, la más reciente el 23 de diciembre de 2026) pasa por su propio hook de Claude Code, así que él decide qué reescribir. Todas las columnas incluyen los límites propios de Claude Code. Cada celda es caracteres · datos clave presentes. Los comandos y los datos los eligió el autor de tersa y están en [`bench/compare.json`](bench/compare.json); los datos deben existir en la salida original o el script se detiene.
+
+| Comando | Sin nada | rtk | tersa | tersa `--wrap` | tersa `run` |
+|---|---:|---:|---:|---:|---:|
+| `git status` | 439 · 2/2 | 113 · 2/2 | 439 · 2/2 | 439 · 2/2 | 447 · 2/2 |
+| `git diff` | 690 · 2/2 | 508 · 2/2 | 690 · 2/2 | 690 · 2/2 | 696 · 2/2 |
+| `git log -30` | 26803 · 1/1 | 6948 · 1/1 | 3008 · 1/1 | 3008 · 1/1 | 3034 · 1/1 |
+| `git log --stat -60` | 2155 · 1/1 | 2155 · 1/1 | 4054 · 1/1 | 4054 · 1/1 | 5984 · 1/1 |
+| `cat lib/response.js` | 25105 · 3/3 | 25105 · 3/3 | 25105 · 3/3 | 25105 · 3/3 | 25113 · 3/3 |
+| `sed -n '300,700p' lib/response.js` | 10155 · 2/2 | 10155 · 2/2 | 10155 · 2/2 | 10155 · 2/2 | 10163 · 2/2 |
+| `grep -rn 'res.send(' test` | 12216 · 3/3 | 10547 · 3/3 | 9624 · 3/3 | 9624 · 3/3 | 12224 · 3/3 |
+| `grep -rn 'deprecate' lib` | 245 · 1/1 | 245 · 1/1 | 245 · 1/1 | 245 · 1/1 | 253 · 1/1 |
+| `find . -name '*.js' -path './test/*'` | 2132 · 3/3 | 790 · 1/3 | 1363 · 3/3 | 1363 · 3/3 | 2140 · 3/3 |
+| `find node_modules -name package.json` | 18675 · 2/2 | 1706 · 0/2 | 7732 · 2/2 | 7732 · 2/2 | 4729 · 2/2 |
+| `ls -la node_modules` | 20865 · 2/2 | 918 · 1/2 | 3807 · 2/2 | 3807 · 2/2 | 3833 · 2/2 |
+| `npm ls --all` | 19309 · 2/2 | 19309 · 2/2 | 1407 · 2/2 | 1407 · 2/2 | 1390 · 2/2 |
+| `npm test` | 10040 · 1/3 | 10040 · 1/3 | 10040 · 1/3 | 481 · 3/3 | 514 · 3/3 |
+| `npx mocha --require test/support/env --reporter spec test/ test/acceptance/` | 10040 · 1/3 | 10040 · 0/3 | 10040 · 1/3 | 481 · 3/3 | 515 · 3/3 |
+| `npx eslint .` | 438 · 2/2 | 231 · 2/2 | 438 · 2/2 | 438 · 2/2 | 453 · 2/2 |
+| `node bench-crash.js` | 10040 · 0/3 | 10040 · 0/3 | 10040 · 0/3 | 10040 · 0/3 | 1242 · 3/3 |
+| `go test -v ./...` | 10040 · 0/3 | 211 · 3/3 | 10040 · 0/3 | 252 · 3/3 | 285 · 3/3 |
+| `go test ./...` | 7132 · 3/3 | 211 · 3/3 | 7132 · 3/3 | 305 · 3/3 | 337 · 3/3 |
+| `npx tsc --noEmit -p tsconfig.json` | 10040 · 6/6 | 10040 · 6/6 | 10040 · 6/6 | 4549 · 6/6 | 4583 · 6/6 |
+| **Total** | **196559 · 37/47** | **119312 · 34/47** | **125399 · 37/47** | **84175 · 44/47** | **77935 · 47/47** |
+
+- **Dónde rtk es más corto:** `git status`, `git diff`, `eslint`, `find`, `ls` y, por muy poco, las pruebas de Go. También reescribe salidas pequeñas. tersa no toca nada de menos de 6,000 caracteres, salvo para agrupar rutas y en los informes de pruebas que fallan y errores de compilación.
+- **Dónde tersa es mejor:** comandos que rtk deja casi como están, como `npm ls`, `npm test` y `tsc`.
+- **Aquí el hook solo no alcanza.** Seis de los comandos largos fallan, y Claude Code no le permite cambiar esos, así que su total es algo mayor que el de rtk. Con `--wrap` es 29% menor que el de rtk.
+- **Qué se perdió:** rtk quita nombres de archivo en `find` y `ls`, y no ayuda cuando falla mocha. `--wrap` solo pierde el error de `node bench-crash.js`, porque nunca envuelve tus propios programas; `run` no pierde nada.
+- Los dos guardan la salida completa de lo que recortan (`rtk recall`, `tersa show`).
+
+**Una salida más corta no es lo mismo que un costo menor.** [JetBrains midió rtk 0.43](https://blog.jetbrains.com/ai/2026/07/rtk-claude-code-token-savings/) en 80 tareas reales: salió 7.6% más caro con esfuerzo bajo e igual con esfuerzo alto, porque las sesiones daban más turnos. Por eso el hook de tersa no recorta el texto que Claude pidió leer (`cat`, `sed -n`, `git diff`). El costo real de los dos está en las secciones 4 a 6.
+
+## 4. Prueba A/B real en Claude Code
+
+[`bench/ab.sh`](bench/ab.sh) le da a Claude Code la misma tarea N veces sin tersa y N veces con tersa: arreglar una prueba que falla en Express y reportar cuántas dependencias hay y los últimos commits. Compara el `total_cost_usd` y el número de turnos que reporta el propio Claude Code. Cada corrida usa tu plan o crédito de Claude.
+
+```bash
+bench/ab.sh 3            # 3 corridas por lado, modelo sonnet
+MODEL=opus bench/ab.sh 5
+RTK=1 bench/ab.sh 3      # agrega un tercer lado con el hook de rtk
+MCP=1 bench/ab.sh 3      # tersa con sus herramientas MCP, no solo el hook
+```
+
+### Resultado: sin ahorro en esta tarea
+
+23 de diciembre de 2026, Claude Code 2.1.352, modelo sonnet, tersa 0.3.0 (hook y herramientas MCP), rtk 1.1.0. Costo en USD · turnos. Las nueve corridas arreglaron la prueba.
+
+| Ronda | Sin nada | Con tersa | Con el hook de rtk |
+|---|---:|---:|---:|
+| 1 (caché fría) | 0.144 · 5 | 0.146 · 4 | 0.139 · 4 |
+| 2 | 0.042 · 3 | 0.051 · 4 | 0.048 · 4 |
+| 3 | 0.042 · 3 | 0.081 · 7 (alterada) | 0.048 · 4 |
+
+- **No había nada que compactar.** Claude limitó la salida por su cuenta (`npm test 2>&1 \| tail -40`) y juntó comandos con `;` en una sola llamada a Bash. Ningún resultado pasó de 2,300 caracteres, así que ni el hook de tersa ni `run` tenían qué recortar, y `run_batch` no ahorró turnos.
+- **Las herramientas MCP tienen un precio fijo:** 1,034 tokens más en cada petición. El hook solo no agrega nada.
+- En la ronda 3 con tersa falló una vez otra prueba, sin relación, y Claude la investigó. Los lados corrían al mismo tiempo y probablemente se estorbaron; el script ahora los corre uno por uno. Una ronda anterior, un lado a la vez, costó 0.047 sin nada, 0.098 con tersa y 0.058 con rtk.
+- Tres rondas de una sola tarea no miden diferencias pequeñas. Sí muestran que el ahorro de las secciones 1 a 3 solo aparece cuando una salida larga de verdad llega a Claude.
+
+### La misma tarea con solo el hook
+
+El mismo día, tersa 0.4.0 como se instala por defecto, una corrida a la vez. Costo en USD · turnos. Las seis corridas arreglaron la prueba.
+
+| Ronda | Sin nada | Con el hook de tersa |
+|---|---:|---:|
+| 1 | 0.057 · 4 | 0.054 · 4 |
+| 2 | 0.041 · 3 | 0.040 · 3 |
+| 3 | 0.040 · 3 | 0.058 · 4 (caché fría) |
+| **Promedio** | **0.046** | **0.051** |
+
+El hook nunca intervino: el resultado más grande tuvo 1,883 caracteres. En las rondas 1 y 2 la primera petición midió lo mismo en los dos lados, así que el precio fijo de las herramientas MCP desapareció. La ronda 3 dio un turno más y encontró menos de su prompt en la caché, algo normal entre corridas. En una tarea así, no esperes ahorro.
+
+El mismo prompt puede tomar caminos distintos, así que 3 a 5 corridas por lado dan una dirección, no una cifra exacta. Los resultados de tu máquina son bienvenidos en un issue o pull request.
+
+## 5. Costo real cuando llegan salidas largas a Claude
+
+[`bench/ab-long.sh`](bench/ab-long.sh) le pide a Claude Code correr cinco comandos tal como están escritos y responder cinco preguntas. Cada herramienta se instala como lo hace su propio instalador, en su propia copia del proyecto: el hook de tersa, y el hook de rtk con su `RTK.md`. 23 de diciembre de 2026, Claude Code 2.1.357, modelo haiku, tersa 0.6.0, rtk 1.4.0, cinco corridas por lado. Costo promedio en USD · turnos. Las 60 respuestas fueron correctas.
+
+| Tarea | Sin nada | rtk | tersa | tersa contra nada | tersa contra rtk |
+|---|---:|---:|---:|---:|---:|
+| Express: `git log`, `npm ls`, `grep`, `ls`, `find` | 0.0110 · 6.0 | 0.0073 · 7.8 | **0.0041 · 6.2** | 63% menos | 43% menos |
+| Go: `go test -v`, `go doc`, `ls`, `grep`, `go list` | 0.0102 · 6.0 | 0.0060 · 7.2 | **0.0053 · 6.6** | 48% menos | 13% menos |
+| Flask: `git log --stat`, `grep`, `git diff --stat`, `pydoc`, `find` | 0.0089 · 6.2 | 0.0083 · 8.0 | **0.0054 · 6.0** | 40% menos | 35% menos |
+| Commander: `find`, `git log --stat`, `jest`, `grep`, `ls` | 0.0101 · 6.0 | 0.0072 · 8.4 | **0.0046 · 6.0** | 55% menos | 36% menos |
+
+- **Lo que cuesta es volver a mirar.** Con rtk, Claude corrió uno o dos comandos más en cada tarea para encontrar algo que rtk había quitado: el nombre de un archivo, un tamaño exacto, si existe una carpeta. Con tersa pasó en Go, en tres de cinco corridas, para leer qué devuelve `strings.Cut`: el esquema que tersa deja de `go doc` no lo dice.
+- **Qué tarea es justa.** Los comandos y preguntas de Commander se escribieron antes de ver qué hacía cada herramienta con ellos, y se midió antes de cambiar nada por esa tarea: 0.0101 sin nada, 0.0068 con rtk y 0.0050 con tersa (50% y 26% menos). Después arreglamos lo que Claude había tenido que buscar otra vez, y la tabla muestra el resultado. Los otros tres proyectos ya se habían usado para mejorar tersa.
+- **Compara dentro de una fila.** La misma tarea cuesta hasta 20% más o menos de una tanda a otra, por lo que ya está en la caché del prompt.
+- **Estas tareas fuerzan salidas largas.** Muestran lo que vale el hook cuando ocurren, no qué tan seguido ocurren: mira la sección 4.
+- Con tersa 0.5.0, el mismo día, el ahorro contra nada fue de 51% en Express, 39% en Go y 34% en Flask.
+
+## 6. Costo real cuando falla un comando largo
+
+[`bench/ab-fail.sh`](bench/ab-fail.sh) le pide a Claude Code correr un comando que falla. En Express y Cobra, una suite con una prueba rota: cuál, en qué archivo y línea, y qué esperaba. En Zod, una compilación con 181 errores después de renombrar un campo en un solo lugar: qué archivos rompió y qué errores tienen otra causa. Misma fecha, versiones y modelo que la sección 5, 5 corridas por lado. Costo promedio en USD · turnos · respuestas correctas.
+
+| Tarea | Sin nada | rtk | tersa | tersa `--wrap` |
+|---|---:|---:|---:|---:|
+| Express: `npm test` | 0.0026 · 3.4 · 4/5 | 0.0025 · 3.2 · 3/5 | 0.0026 · 3.4 · 4/5 | **0.0010 · 2.0 · 5/5** |
+| Cobra: `go test -v` | 0.0027 · 4.0 · 5/5 | 0.0012 · 2.4 · 5/5 | 0.0029 · 4.2 · 5/5 | **0.0010 · 2.0 · 5/5** |
+| Zod: `tsc` | 0.0049 · 4.2 · 5/5 | 0.0059 · 4.8 · 5/5 | **0.0032 · 4.2 · 5/5** | 0.0043 · 4.4 · 5/5 |
+
+- **Con `--wrap`, el comando corrió una sola vez en las 15 corridas.** Sin nada, Claude lo corrió 27 veces, y con rtk 21, porque la primera vez no vio lo que buscaba.
+- **Sin ayuda, a veces no encuentra el fallo.** Claude Code corta un comando que falla a 10,000 caracteres, y lo que pasa de los primeros 30,000 nunca llega. En Express ahí estaba el error: Claude volvió a correr las pruebas de otra forma, o dijo que no podía verlo (y rendirse sale más barato, lo que baja ese promedio). rtk deja `npm test` como está.
+- **Un hook que actúa después no lo arregla:** Claude Code no le permite cambiar la salida de un comando que falló, y por eso existe `--wrap`. En Zod el hook sí actuó, porque Claude terminó su línea con `; echo "EXIT:$?"`.
+- **Con Go, rtk y tersa quedan iguales:** los dos dejan el fallo en menos de 300 caracteres. En una tanda anterior, casi con la misma versión de tersa, la más barata por la misma diferencia fue rtk.
+- **En Zod las dos columnas de tersa reciben el mismo texto.** Lo que cambia es cuánto código leyó Claude después para explicar los errores.
+
+## 7. Otros agentes
+
+[`bench/agents.sh`](bench/agents.sh) instala cada herramienta en los programas reales de Claude Code 2.1.357, Codex 0.180.0, Gemini CLI 0.74.1, OpenCode 1.19.6, Antigravity CLI 1.6.3 y Copilot CLI 1.0.129, en carpetas temporales, y corre un comando. Un modelo simulado en la misma computadora pide el comando y registra lo que recibe, así que no necesita cuenta ni cuesta nada. Mide tamaño y datos, no costo. Caracteres recibidos · datos clave.
+
+**Comandos que fallan.** `go test` en Cobra y `npm test` en Express con una prueba rota; `tsc` en Zod con 181 errores, dos de ellos por otra causa. Son los proyectos que prepara `bench/ab-fail.sh`. Codex corrió `npm test` sin su sandbox, porque las pruebas de Express abren puertos de red.
+
+| Agente | | `go test -v` | `go test` | `npm test` | `tsc` |
+|---|---|---:|---:|---:|---:|
+| Claude Code | sin nada | 10,040 · 0/3 | 7,141 · 3/3 | 10,040 · 1/3 | 10,040 · 4/4 |
+|  | rtk | 222 · 3/3 | 222 · 3/3 | 10,040 · 1/3 | 10,040 · 4/4 |
+|  | tersa | 10,040 · 0/3 | 7,141 · 3/3 | 10,040 · 1/3 | 10,040 · 4/4 |
+|  | tersa `--wrap` | 264 · 3/3 | 317 · 3/3 | 493 · 3/3 | 4,538 · 4/4 |
+| Codex | sin nada | 10,211 · 0/3 | 7,235 · 3/3 | 9,859 · 3/3 | 10,208 · 4/4 |
+|  | rtk | 314 · 3/3 | 314 · 3/3 | 9,859 · 3/3 | 10,209 · 4/4 |
+|  | tersa | 356 · 3/3 | 409 · 3/3 | 586 · 3/3 | 4,632 · 4/4 |
+| Gemini CLI | sin nada | 41,286 · 0/3 | 7,559 · 3/3 | 41,748 · 3/3 | 21,990 · 4/4 |
+|  | rtk | 397 · 3/3 | 397 · 3/3 | 41,746 · 3/3 | 22,157 · 4/4 |
+|  | tersa | 440 · 3/3 | 493 · 3/3 | 682 · 3/3 | 4,750 · 4/4 |
+| OpenCode | sin nada | 51,470 · 3/3 | 7,130 · 3/3 | 49,677 · 3/3 | 21,700 · 4/4 |
+|  | rtk | 211 · 3/3 | 211 · 3/3 | 49,663 · 3/3 | 21,790 · 4/4 |
+|  | tersa | 266 · 3/3 | 319 · 3/3 | 496 · 3/3 | 4,540 · 4/4 |
+| Antigravity | sin nada | 10,657 · 0/3 | 8,111 · 3/3 | 10,625 · 3/3 | 10,900 · 4/4 |
+|  | rtk | 387 · 3/3 | 387 · 3/3 | 10,568 · 3/3 | 10,990 · 4/4 |
+|  | tersa | 428 · 3/3 | 481 · 3/3 | 1,314 · 3/3 | 5,383 · 4/4 |
+| Copilot CLI | sin nada | 1,046 · 0/3 | 7,169 · 3/3 | 1,046 · 0/3 | 1,046 · 2/4 |
+|  | rtk | 250 · 3/3 | 250 · 3/3 | 1,042 · 0/3 | 1,042 · 2/4 |
+|  | tersa | 292 · 3/3 | 345 · 3/3 | 521 · 3/3 | 4,566 · 4/4 |
+
+**Comandos que funcionan,** en Express:
+
+| Agente | | `git log -30` | `ls -la node_modules` |
+|---|---|---:|---:|
+| Claude Code | sin nada | 26,298 · 1/1 | 20,864 · 2/2 |
+|  | rtk | 6,654 · 1/1 | 917 · 1/2 |
+|  | tersa | 2,942 · 1/1 | 3,807 · 2/2 |
+|  | tersa `--wrap` | 2,942 · 1/1 | 3,807 · 2/2 |
+| Codex | sin nada | 10,208 · 1/1 | 10,208 · 1/2 |
+|  | rtk | 6,760 · 1/1 | 1,022 · 1/2 |
+|  | tersa | 3,047 · 1/1 | 3,912 · 2/2 |
+| Gemini CLI | sin nada | 26,991 · 1/1 | 21,264 · 2/2 |
+|  | rtk | 6,925 · 1/1 | 1,136 · 1/2 |
+|  | tersa | 3,148 · 1/1 | 3,996 · 2/2 |
+| OpenCode | sin nada | 26,299 · 1/1 | 20,865 · 2/2 |
+|  | rtk | 6,655 · 1/1 | 918 · 1/2 |
+|  | tersa | 2,942 · 1/1 | 3,807 · 2/2 |
+| Antigravity | sin nada | 10,653 · 1/1 | 10,545 · 1/2 |
+|  | rtk | 7,105 · 1/1 | 1,232 · 1/2 |
+|  | tersa | 3,100 · 1/1 | 3,890 · 2/2 |
+| Copilot CLI | sin nada | 1,046 · 1/1 | 1,046 · 0/2 |
+|  | rtk | 6,694 · 1/1 | 957 · 1/2 |
+|  | tersa | 2,982 · 1/1 | 3,847 · 2/2 |
+
+- **Los datos** son el nombre de la prueba rota, su archivo y línea, y la aserción; en Zod, el error con otra causa y tres archivos; en `ls`, dos paquetes.
+- **Con Go, rtk es un poco más corta que tersa,** con los mismos datos. Deja `npm test` y `tsc` casi como están.
+- **Claude Code necesita `--wrap`** para los comandos que fallan: no permite que un hook cambie su salida después.
+- **OpenCode no le dice al modelo que un comando falló.** El resultado de tersa es el único que muestra el código de salida.
+- **Lo que muestra cada agente por su cuenta** depende de dónde estén los datos. Codex conserva 10,000 caracteres del inicio y el final. Claude Code hace lo mismo con un comando que falla, pero solo de sus primeros 30,000. Copilot CLI da unos 1,000 del inicio y el nombre de un archivo con el resto.
+
+**Comandos que tardan.** Antigravity manda a segundo plano lo que tarda más de 10 segundos, y Copilot CLI lo que tarda más de 30 si el modelo no pide esperar más. Entregan la salida después por otra vía. Un `make` que imprime el `go test -v` fallido después de 14 y 34 segundos:
+
+| Agente | Tarda | Sin nada | rtk | tersa |
+|---|---:|---:|---:|---:|
+| Antigravity | 14 s | 11,252 · 0/3 | 3,159 · 0/3 | **1,445 · 3/3** |
+| Copilot CLI | 34 s | 1,334 · 0/3 | 2,295 · 0/3 | **624 · 3/3** |
+
+Aquí rtk solo ve `make`. Si el agente corre `go test` directamente, rtk también conserva el fallo.
+
+**Reglas de permisos.** En el CLI real de Antigravity: con una regla que permite `make`, tersa no lo envuelve y acorta su resultado después; con reglas para `make` y `tersa-wrap`, lo envuelve; una regla que lo prohíbe lo sigue prohibiendo; sin reglas, Antigravity pregunta o no igual que sin tersa.
+
+**Cursor** pide una cuenta hasta para arrancar, así que no pudimos correrlo. Leímos en el código de su CLI cómo usa la respuesta del hook y comprobamos que la de tersa tiene esa forma.
+
+**Terminales.** `TestRandomLinesDoTheSame` escribe líneas de comandos al azar (comillas, variables, comodines, `&&`, subshells) y compara lo que imprime cada una y su código de salida, con y sin `tersa-wrap`, en zsh, bash, sh, dash, ksh y tcsh. En una terminal real, Ctrl-C detiene un comando envuelto y no deja nada corriendo. fish y nushell no se probaron, y en Windows solo lo que cubren nuestro CI y Wine.
+
+## 8. fastsh con las salidas grabadas
+
+[fastsh](https://github.com/QwinkleTee/fastsh) (2.0.3) solo corre en Windows. Para compararla, [`bench/fastsh.py`](bench/fastsh.py) hace que su herramienta `run` ejecute un programa pequeño que imprime cada salida grabada de la sección 1 y termina con el mismo código. La corrimos bajo Wine. Caracteres · datos clave:
+
+| Salida | fastsh, como se instala | fastsh, compact, 8,000 bytes | fastsh, compact, 4,000 bytes | tersa `--wrap` | tersa `run` |
+|---|---:|---:|---:|---:|---:|
+| npm install (log detallado) | 16002 · 1/1 | 7676 · 1/1 | 3664 · 1/1 | 4070 · 1/1 | 6008 · 1/1 |
+| Pruebas de Express con 1 prueba fallida | 14679 · 2/5 | 7286 · 2/5 | 3605 · 2/5 | 481 · 5/5 | 506 · 5/5 |
+| git log --stat (120 commits) | 32657 · 1/1 | 7894 · 1/1 | 3893 · 1/1 | 3988 · 1/1 | 6051 · 1/1 |
+| find de archivos .go | 16347 · 2/2 | 7873 · 2/2 | 3887 · 2/2 | 3918 · 2/2 | 5816 · 2/2 |
+| go test -v (pasa) | 9448 · 1/1 | 768 · 1/1 | 769 · 1/1 | 113 · 1/1 | 136 · 1/1 |
+| go build con 2 errores | 99 · 2/2 | 99 · 2/2 | 99 · 2/2 | 72 · 2/2 | 80 · 2/2 |
+| pytest -v con 1 fallo | 752 · 3/3 | 752 · 3/3 | 751 · 3/3 | 758 · 3/3 | 783 · 3/3 |
+| log de 3,200 líneas que termina en error | 16178 · 2/3 | 7805 · 2/3 | 3778 · 2/3 | 10040 · 0/3 | 2097 · 3/3 |
+| npm ls --all | 12933 · 1/1 | 6079 · 1/1 | 3925 · 1/1 | 1342 · 1/1 | 1317 · 1/1 |
+| go list -json (JSON grande) | 9214 · 1/1 | 1138 · 1/1 | 1138 · 1/1 | 1197 · 1/1 | 1172 · 1/1 |
+| ls -la /usr/bin | 16160 · 1/1 | 7815 · 1/1 | 3813 · 1/1 | 3999 · 1/1 | 5954 · 1/1 |
+| git diff pequeño | 3384 · 0/0 | 3384 · 0/0 | 3384 · 0/0 | 3366 · 0/0 | 3373 · 0/0 |
+| **Total** | **147853 · 17/21** | **58569 · 17/21** | **32706 · 17/21** | **33344 · 18/21** | **33293 · 21/21** |
+
+- **Como se instala, corta en 16,384 caracteres** y conserva el inicio y el final. Con `compact` también junta líneas, y el límite se puede bajar.
+- **Es tan buena como tersa con pytest y Go.** En Express conserva la aserción, pero pierde el nombre de la prueba y los totales, y en el log largo pierde una advertencia que está en el medio. Ahí queda mejor que `--wrap`, que nunca toca tus propios programas.
+- **Sus herramientas van en cada petición:** 5,551 caracteres de definiciones, unos 725 tokens según su autor.
+- **Su ventaja principal no se mide aquí: la velocidad en Windows.** Sus [propias mediciones](https://github.com/QwinkleTee/fastsh/blob/main/BENCHMARKS.md) reportan 31% menos tiempo en trabajos con muchos lotes a un precio 5% mayor, y un precio 18% mayor en seis tareas cotidianas.

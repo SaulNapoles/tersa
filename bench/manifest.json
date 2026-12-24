@@ -1,0 +1,118 @@
+[
+ {
+  "file": "01-npm-install.txt",
+  "cmd": "npm install --loglevel verbose",
+  "desc": "npm install (verbose log)",
+  "exit": 0,
+  "facts": [
+   "added 403 packages"
+  ]
+ },
+ {
+  "file": "02-npm-test-fail.txt",
+  "cmd": "npm test",
+  "desc": "Express test suite with 1 failing test",
+  "exit": 1,
+  "facts": [
+   "1289 passing",
+   "1 failing",
+   "should default to false",
+   "false !== true",
+   "test/config.js:175"
+  ]
+ },
+ {
+  "file": "03-git-log-stat.txt",
+  "cmd": "git log --stat -120",
+  "desc": "git log --stat (120 commits)",
+  "exit": 0,
+  "facts": [
+   "commit 43fca52d28a422c8be48fd489cbd4f2d6152bab6"
+  ]
+ },
+ {
+  "file": "04-find-files.txt",
+  "cmd": "find /usr/local/go/src/net -name '*.go'",
+  "desc": "find of .go files",
+  "exit": 0,
+  "facts": [
+   "tcpsock_unix.go",
+   "print_test.go"
+  ]
+ },
+ {
+  "file": "05-go-test-verbose.txt",
+  "cmd": "go test -v strings",
+  "desc": "go test -v (passing)",
+  "exit": 0,
+  "facts": [
+   "ok  \tstrings"
+  ]
+ },
+ {
+  "file": "06-go-build-error.txt",
+  "cmd": "go build ./...",
+  "desc": "go build with 2 errors",
+  "exit": 1,
+  "facts": [
+   "declared and not used: x",
+   "undefined: y"
+  ]
+ },
+ {
+  "file": "07-pytest-fail.txt",
+  "cmd": "pytest -v",
+  "desc": "pytest -v with 1 failure",
+  "exit": 1,
+  "facts": [
+   "test_discount_full",
+   "assert 0.0 == 0.01",
+   "1 failed, 402 passed"
+  ]
+ },
+ {
+  "file": "08-python-traceback.txt",
+  "cmd": "python3 app.py",
+  "desc": "3,200-line app log ending in a crash",
+  "exit": 1,
+  "facts": [
+   "KeyError: 'amount'",
+   "line 6, in load",
+   "slow batch at 2500"
+  ]
+ },
+ {
+  "file": "09-npm-ls.txt",
+  "cmd": "npm ls --all",
+  "desc": "npm ls --all",
+  "exit": 0,
+  "facts": [
+   "express@5.3.0"
+  ]
+ },
+ {
+  "file": "10-go-list-json.txt",
+  "cmd": "go list -json net/http",
+  "desc": "go list -json (large JSON)",
+  "exit": 0,
+  "facts": [
+   "net/http"
+  ]
+ },
+ {
+  "file": "11-ls-usr-bin.txt",
+  "cmd": "ls -la /usr/bin",
+  "desc": "ls -la /usr/bin",
+  "exit": 0,
+  "facts": [
+   "znew"
+  ]
+ },
+ {
+  "file": "12-git-diff.txt",
+  "cmd": "git diff",
+  "desc": "small git diff",
+  "exit": 0,
+  "facts": []
+ }
+]

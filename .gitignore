@@ -1,0 +1,10 @@
+/dist/
+/tersa
+/tersa.exe
+*.test
+*.out
+/CLAUDE.local.md
+/bench/bin/
+/tersa-wrap
+/tersa-wrap.exe
+/.claude/settings.local.json

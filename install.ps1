@@ -1,0 +1,58 @@
+# tersa installer for Windows (PowerShell 5.1 or later).
+#
+#   irm https://raw.githubusercontent.com/SaulNapoles/tersa/main/install.ps1 | iex
+#
+# Environment: TERSA_VERSION (default latest), TERSA_INSTALL_DIR
+# (default %LOCALAPPDATA%\Programs\tersa), TERSA_INSTALL_ARGS (e.g. "--no-hook").
+$ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+$repo = 'SaulNapoles/tersa'
+$version = if ($env:TERSA_VERSION) { $env:TERSA_VERSION } else { 'latest' }
+$dir = if ($env:TERSA_INSTALL_DIR) { $env:TERSA_INSTALL_DIR } else { Join-Path $env:LOCALAPPDATA 'Programs\tersa' }
+$arch = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'arm64' } else { 'amd64' }
+$asset = "tersa-windows-$arch.exe"
+$base = if ($version -eq 'latest') { "https://github.com/$repo/releases/latest/download" } else { "https://github.com/$repo/releases/download/$version" }
+
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+$exe = Join-Path $dir 'tersa.exe'
+$tmp = Join-Path ([IO.Path]::GetTempPath()) ("tersa-" + [Guid]::NewGuid())
+New-Item -ItemType Directory -Path $tmp | Out-Null
+try {
+    $local = Join-Path $PSScriptRoot "dist\$asset"
+    if ($PSScriptRoot -and (Test-Path $local)) {
+        Write-Host "Using local build $local"
+        Copy-Item $local "$tmp\tersa.exe"
+        $sums = Join-Path $PSScriptRoot 'dist\SHA256SUMS'
+    } else {
+        Write-Host "Downloading $asset ($version)..."
+        Invoke-WebRequest "$base/$asset" -OutFile "$tmp\tersa.exe" -UseBasicParsing
+        Invoke-WebRequest "$base/SHA256SUMS" -OutFile "$tmp\SHA256SUMS" -UseBasicParsing
+        $sums = "$tmp\SHA256SUMS"
+    }
+    if (Test-Path $sums) {
+        $line = Get-Content $sums | Where-Object { $_ -match " $([Regex]::Escape($asset))$" } | Select-Object -First 1
+        if ($line) {
+            $want = ($line -split '\s+')[0].ToLower()
+            $got = (Get-FileHash "$tmp\tersa.exe" -Algorithm SHA256).Hash.ToLower()
+            if ($want -ne $got) { throw "checksum mismatch for $asset; not installing" }
+        }
+    }
+    Move-Item -Force "$tmp\tersa.exe" $exe
+} finally {
+    Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
+}
+Unblock-File $exe
+Write-Host "Installed $(& $exe version) to $exe"
+
+$userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+if (-not (($userPath -split ';') -contains $dir)) {
+    [Environment]::SetEnvironmentVariable('Path', (($userPath.TrimEnd(';') + ";$dir").TrimStart(';')), 'User')
+    Write-Host "Added $dir to your PATH (open a new terminal to use it)."
+}
+$env:Path = "$env:Path;$dir"
+
+$installArgs = @()
+if ($env:TERSA_INSTALL_ARGS) { $installArgs = $env:TERSA_INSTALL_ARGS -split '\s+' }
+& $exe install @installArgs

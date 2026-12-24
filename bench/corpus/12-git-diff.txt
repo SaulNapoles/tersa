@@ -1,0 +1,78 @@
+ .github/workflows/ci.yml               |    8 +-
+ .github/workflows/codeql.yml           |    4 +-
+ .github/workflows/legacy.yml           |    6 +-
+ .github/workflows/npm-publish.yml      |    2 +-
+ .github/workflows/scorecard.yml        |    6 +-
+ History.md                             | 1207 ++++++++++++++++----------------
+ Readme.md                              |    4 +-
+ examples/mvc/controllers/user/index.js |    2 +-
+ lib/request.js                         |    2 +-
+ lib/response.js                        |   11 +-
+ package.json                           |   10 +-
+ test/app.listen.js                     |   18 +
+ test/app.render.js                     |  188 +++++
+ test/app.router.js                     |    4 +-
+ test/fixtures/user.ejs                 |    1 +
+ test/req.is.js                         |  148 +++-
+ test/res.append.js                     |   16 +
+ test/res.jsonp.js                      |   59 ++
+ test/res.render.js                     |   24 +
+ test/res.sendFile.js                   |  106 +++
+ test/view.js                           |   12 +
+ 21 files changed, 1199 insertions(+), 639 deletions(-)
+diff --git a/lib/request.js b/lib/request.js
+index 1eb7f9c..c050633 100644
+--- a/lib/request.js
++++ b/lib/request.js
+@@ -330,7 +330,7 @@ defineGetter(req, 'secure', function secure(){
+ /**
+  * Return the remote address from the trusted proxy.
+  *
+- * The is the remote address on the socket unless
++ * This is the remote address on the socket unless
+  * "trust proxy" is set.
+  *
+  * @return {String}
+diff --git a/lib/response.js b/lib/response.js
+index e3c3097..0d5a4ae 100644
+--- a/lib/response.js
++++ b/lib/response.js
+@@ -364,7 +364,7 @@ res.sendStatus = function sendStatus(statusCode) {
+  *         if (yes) {
+  *           res.sendFile('/uploads/' + uid + '/' + file);
+  *         } else {
+- *           res.send(403, 'Sorry! you cant see that.');
++ *           res.send(403, 'Sorry! you can\'t see that.');
+  *         }
+  *       });
+  *     });
+@@ -449,7 +449,7 @@ res.download = function download (path, filename, options, callback) {
+     opts = null
+   }
+ 
+-  // support optional filename, where options may be in it's place
++  // support optional filename, where options may be in its place
+   if (typeof filename === 'object' &&
+     (typeof options === 'function' || options === undefined)) {
+     name = null
+@@ -488,7 +488,7 @@ res.download = function download (path, filename, options, callback) {
+ /**
+  * Set _Content-Type_ response header with `type` through `mime.contentType()`
+  * when it does not contain "/", or set the Content-Type to `type` otherwise.
+- * When no mapping is found though `mime.contentType()`, the type is set to
++ * When no mapping is found through `mime.contentType()`, the type is set to
+  * "application/octet-stream".
+  *
+  * Examples:
+@@ -517,8 +517,9 @@ res.type = function contentType(type) {
+  * Respond to the Acceptable formats using an `obj`
+  * of mime-type callbacks.
+  *
+- * This method uses `req.accepted`, an array of
+- * acceptable types ordered by their quality values.
++ * This method uses `req.accepts()`, which returns the
++ * best match from the acceptable types ordered by
++ * their quality values.
+  * When "Accept" is not present the _first_ callback
+  * is invoked, otherwise the first match is used. When
+  * no match is performed the server responds with

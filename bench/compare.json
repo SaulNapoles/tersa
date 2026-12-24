@@ -1,0 +1,147 @@
+[
+  {
+    "cmd": "git status",
+    "facts": [
+      "lib/response.js",
+      "notes.txt"
+    ]
+  },
+  {
+    "cmd": "git diff",
+    "facts": [
+      "lib/response.js",
+      "bench change"
+    ]
+  },
+  {
+    "cmd": "git log -30",
+    "facts": [
+      "body-parser@^2.4.0"
+    ]
+  },
+  {
+    "cmd": "git log --stat -60",
+    "facts": [
+      "body-parser@^2.4.0"
+    ]
+  },
+  {
+    "cmd": "cat lib/response.js",
+    "facts": [
+      "res.sendFile = function sendFile",
+      "function stringify",
+      "res.vary = function"
+    ]
+  },
+  {
+    "cmd": "sed -n '300,700p' lib/response.js",
+    "facts": [
+      "res.sendFile = function sendFile",
+      "res.download = function"
+    ]
+  },
+  {
+    "cmd": "grep -rn 'res.send(' test",
+    "facts": [
+      "app.router.js",
+      "res.send.js",
+      "req.stale.js"
+    ]
+  },
+  {
+    "cmd": "grep -rn 'deprecate' lib",
+    "facts": [
+      "response.js"
+    ]
+  },
+  {
+    "cmd": "find . -name '*.js' -path './test/*'",
+    "facts": [
+      "app.use.js",
+      "res.vary.js",
+      "utils.js"
+    ]
+  },
+  {
+    "cmd": "find node_modules -name package.json",
+    "facts": [
+      "mocha",
+      "body-parser"
+    ]
+  },
+  {
+    "cmd": "ls -la node_modules",
+    "facts": [
+      "body-parser",
+      "mocha"
+    ]
+  },
+  {
+    "cmd": "npm ls --all",
+    "facts": [
+      "mocha@",
+      "body-parser@"
+    ]
+  },
+  {
+    "cmd": "npm test",
+    "facts": [
+      "1 failing",
+      "should default to false",
+      "test/config.js"
+    ]
+  },
+  {
+    "cmd": "npx mocha --require test/support/env --reporter spec test/ test/acceptance/",
+    "facts": [
+      "1 failing",
+      "should default to false",
+      "test/config.js"
+    ]
+  },
+  {
+    "cmd": "npx eslint .",
+    "facts": [
+      "bench-lint.js",
+      "no-trailing-spaces"
+    ]
+  },
+  {
+    "cmd": "node bench-crash.js",
+    "facts": [
+      "rare warning at 2500",
+      "amount is undefined",
+      "bench-crash.js:"
+    ]
+  },
+  {
+    "dir": "../cobra",
+    "cmd": "go test -v ./...",
+    "facts": [
+      "TestChildCommand",
+      "command_test.go:115",
+      "got 2, want 3"
+    ]
+  },
+  {
+    "dir": "../cobra",
+    "cmd": "go test ./...",
+    "facts": [
+      "TestChildCommand",
+      "command_test.go:115",
+      "got 2, want 3"
+    ]
+  },
+  {
+    "dir": "../zod",
+    "cmd": "npx tsc --noEmit -p tsconfig.json",
+    "facts": [
+      "Property 'issues' does not exist",
+      "src/v4/core/to-json-schema.ts",
+      "692",
+      "TS2356",
+      "src/v4/core/api.ts",
+      "src/v4/classic/schemas.ts"
+    ]
+  }
+]

@@ -1,0 +1,2326 @@
+commit 43fca52d28a422c8be48fd489cbd4f2d6152bab6
+Author: Lazizbek Ergashev <uuuuu@example.com>
+Date:   Tue Nov 3 01:15:26 2026 +0500
+
+    deps: body-parser@^2.4.0 (#7563)
+
+ package.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 6389ae5e397acf28dd66765fbcd9c487f7a61e17
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Mon Nov 2 21:08:18 2026 +0100
+
+    build(deps): bump the github-actions group with 7 updates (#7575)
+    
+    Bumps the github-actions group with 7 updates:
+    
+    | Package | From | To |
+    | --- | --- | --- |
+    | [actions/setup-node](https://github.com/actions/setup-node) | `7.0.0` | `7.1.0` |
+    | [actions/upload-artifact](https://github.com/actions/upload-artifact) | `7.0.1` | `7.0.2` |
+    | [actions/download-artifact](https://github.com/actions/download-artifact) | `8.0.1` | `8.0.2` |
+    | [github/codeql-action/init](https://github.com/github/codeql-action) | `4.38.2` | `4.39.1` |
+    | [github/codeql-action/analyze](https://github.com/github/codeql-action) | `4.38.2` | `4.39.1` |
+    | [ossf/scorecard-action](https://github.com/ossf/scorecard-action) | `2.4.4` | `2.5.0` |
+    | [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) | `4.38.2` | `4.39.1` |
+    
+    
+    Updates `actions/setup-node` from 7.0.0 to 7.1.0
+    - [Release notes](https://github.com/actions/setup-node/releases)
+    - [Commits](https://github.com/actions/setup-node/compare/820762786026740c76f36085b0efc47a31fe5020...949feb2413d6458794dcd2491c4babbbce0c15c1)
+    
+    Updates `actions/upload-artifact` from 7.0.1 to 7.0.2
+    - [Release notes](https://github.com/actions/upload-artifact/releases)
+    - [Commits](https://github.com/actions/upload-artifact/compare/043fb46d1a93c77aae656e7c1c64a875d1fc6a0a...cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+    
+    Updates `actions/download-artifact` from 8.0.1 to 8.0.2
+    - [Release notes](https://github.com/actions/download-artifact/releases)
+    - [Commits](https://github.com/actions/download-artifact/compare/3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c...9000827ccba6bdab643e8b6fd33ac0654aef8333)
+    
+    Updates `github/codeql-action/init` from 4.38.2 to 4.39.1
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2...9b3254085494b55a0f7c4c2b3d2d52cc712ce370)
+    
+    Updates `github/codeql-action/analyze` from 4.38.2 to 4.39.1
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2...9b3254085494b55a0f7c4c2b3d2d52cc712ce370)
+    
+    Updates `ossf/scorecard-action` from 2.4.4 to 2.5.0
+    - [Release notes](https://github.com/ossf/scorecard-action/releases)
+    - [Changelog](https://github.com/ossf/scorecard-action/blob/main/RELEASE.md)
+    - [Commits](https://github.com/ossf/scorecard-action/compare/2d1146689b8cda280b9bc96326124645441f03bc...fa7117db83c52d787ae5a89f350999701505d78e)
+    
+    Updates `github/codeql-action/upload-sarif` from 4.38.2 to 4.39.1
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2...9b3254085494b55a0f7c4c2b3d2d52cc712ce370)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: actions/setup-node
+      dependency-version: 7.1.0
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+      dependency-group: github-actions
+    - dependency-name: actions/upload-artifact
+      dependency-version: 7.0.2
+      dependency-type: direct:production
+      update-type: version-update:semver-patch
+      dependency-group: github-actions
+    - dependency-name: actions/download-artifact
+      dependency-version: 8.0.2
+      dependency-type: direct:production
+      update-type: version-update:semver-patch
+      dependency-group: github-actions
+    - dependency-name: github/codeql-action/init
+      dependency-version: 4.39.1
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+      dependency-group: github-actions
+    - dependency-name: github/codeql-action/analyze
+      dependency-version: 4.39.1
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+      dependency-group: github-actions
+    - dependency-name: ossf/scorecard-action
+      dependency-version: 2.5.0
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+      dependency-group: github-actions
+    - dependency-name: github/codeql-action/upload-sarif
+      dependency-version: 4.39.1
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+      dependency-group: github-actions
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml          | 8 ++++----
+ .github/workflows/codeql.yml      | 4 ++--
+ .github/workflows/legacy.yml      | 6 +++---
+ .github/workflows/npm-publish.yml | 2 +-
+ .github/workflows/scorecard.yml   | 6 +++---
+ 5 files changed, 13 insertions(+), 13 deletions(-)
+
+commit bcc0551cb7a785b7772f77cb59ce55a2bc94975a
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Mon Nov 2 07:25:45 2026 +0100
+
+    build(deps-dev): bump hbs from 4.3.1 to 4.4.0 (#7580)
+    
+    Bumps [hbs](https://github.com/pillarjs/hbs) from 4.3.1 to 4.4.0.
+    - [Release notes](https://github.com/pillarjs/hbs/releases)
+    - [Changelog](https://github.com/pillarjs/hbs/blob/master/HISTORY.md)
+    - [Commits](https://github.com/pillarjs/hbs/compare/v4.3.1...v4.4.0)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: hbs
+      dependency-version: 4.4.0
+      dependency-type: direct:development
+      update-type: version-update:semver-minor
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ package.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 1c6f1b0fe4000977b9a7b4f34097e4d527dd9824
+Author: Bhavya Dhiman <uuuuuuuuuuu@example.com>
+Date:   Sat Oct 24 02:51:08 2026 +0530
+
+    test: expand coverage for request, response and view behavior (#7112)
+    
+    * achieve 100% test coverage in expressjs
+    
+    * test: remove redirect deprecation coverage cases
+    
+    * test: enhance req.is() tests with additional cases
+    
+    Signed-off-by: Sebastian Beltran <uuuuuuuuu@example.com>
+    (cherry picked from commit 786fbf417a4096dd25562c3f307c1a84e98d7eae)
+    
+    * fix lint error
+    
+    Signed-off-by: Sebastian Beltran <uuuuuuuuu@example.com>
+    (cherry picked from commit a865e5402d6a88458e820d7b981e79a849942072)
+    
+    * test: replace sendFile guard mocks with integration cases
+    
+    * test: strengthen request, response and view coverage
+    
+    Replace duplicate view tests with rendering and engine cache regressions. Exercise real toJSON serialization and error handling without overriding JSON.stringify.
+    
+    Verify req.is() behavior for missing content types, bodyless requests and overlapping matches, and ensure app.listen() tests close the server before asserting the callback count.
+    
+    * test: fix engine cache assertions on Windows
+    
+    Remove the trailing newline from the EJS fixture and update the expected output so checkout line-ending conversion does not affect the engine cache tests.
+    
+    ---------
+    
+    Signed-off-by: Sebastian Beltran <uuuuuuuuu@example.com>
+    Co-authored-by: Sebastian Beltran <uuuuuuuuu@example.com>
+
+ test/app.listen.js     |  18 +++++
+ test/app.render.js     | 188 +++++++++++++++++++++++++++++++++++++++++++++++++
+ test/fixtures/user.ejs |   1 +
+ test/req.is.js         | 148 +++++++++++++++++++++++++++++++++++---
+ test/res.append.js     |  16 +++++
+ test/res.jsonp.js      |  59 ++++++++++++++++
+ test/res.render.js     |  24 +++++++
+ test/res.sendFile.js   | 106 ++++++++++++++++++++++++++++
+ test/view.js           |  12 ++++
+ 9 files changed, 563 insertions(+), 9 deletions(-)
+
+commit 0dee2c52c7c873498f8ed7d8ee4ddd0a04d3ada8
+Author: Wasif <uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@example.com>
+Date:   Sat Oct 17 20:42:03 2026 +0400
+
+    docs: correct crossed names in the emeritus triagers list (#7529)
+    
+    The two entries between \jonchurch\ and \mastermatt\ have each other's names attached. \lekanikotun\ is listed as *Troy Goode*, which is the name of \  roygoode\ in the TC emeriti list above, and \marsonya\ is listed as *Lekan Ikotun*, which is \lekanikotun\'s name.
+    
+    This matches how both accounts are rendered elsewhere in the project: PR #4239 added \lekanikotun\ as *Lekan Ikotun*, and the GitHub profile for \marsonya\ is *akhil marsonya*. Docs only.
+
+ Readme.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit a419aa7350389a275ab45fde2e849ed1f02449ef
+Author: krzysdz <uuuuuuuuuuuuuuuuuuuuuuuuuuuuu@example.com>
+Date:   Fri Oct 9 16:24:38 2026 +0000
+
+    Revert "build(deps-dev): bump supertest from 6.3.0 to 7.3.0 (#7494)" (#7518)
+    
+    This reverts commit 6d2df035a95f3d1002be3e29997b7a4bfe976b5f.
+
+ package.json                 |  2 +-
+ test/acceptance/downloads.js |  4 ++--
+ test/express.static.js       | 15 ++++++++++-----
+ test/support/utils.js        | 15 ---------------
+ 4 files changed, 13 insertions(+), 23 deletions(-)
+
+commit 6d2df035a95f3d1002be3e29997b7a4bfe976b5f
+Author: Noritaka Kobayashi <uuuuuuuuuuuuuuuu@example.com>
+Date:   Sat Oct 10 00:54:30 2026 +0900
+
+    build(deps-dev): bump supertest from 6.3.0 to 7.3.0 (#7494)
+    
+    Signed-off-by: Noritaka Kobayashi <uuuuuuuuuuuuuuuu@example.com>
+
+ package.json                 |  2 +-
+ test/acceptance/downloads.js |  4 ++--
+ test/express.static.js       | 15 +++++----------
+ test/support/utils.js        | 15 +++++++++++++++
+ 4 files changed, 23 insertions(+), 13 deletions(-)
+
+commit cf6722bf89a86905281d9160b6482e08166b5ef0
+Author: Ulises Gascón <uuuuuuuuuuuuuuuuuu@example.com>
+Date:   Fri Oct 9 14:47:46 2026 +0200
+
+    5.3.0 (#7468)
+
+ History.md   | 1207 +++++++++++++++++++++++++++++-----------------------------
+ package.json |    2 +-
+ 2 files changed, 607 insertions(+), 602 deletions(-)
+
+commit 8c2fcfcb7d37c9c2e89363b7b86a092768c3a8a3
+Author: fmtappendf <uuuuuuuu@example.com>
+Date:   Fri Oct 9 19:53:54 2026 +0800
+
+    docs: fix typos and a stale API reference in lib comments (#7512)
+    
+    Signed-off-by: fmtappendf <uuuuuuuu@example.com>
+
+ lib/request.js  | 2 +-
+ lib/response.js | 7 ++++---
+ 2 files changed, 5 insertions(+), 4 deletions(-)
+
+commit 9efc29e280018dafc1f0617f3a3d28f4e463b7be
+Author: whoalin1 <uuuuuuuu@example.com>
+Date:   Wed Oct 7 00:19:38 2026 +0300
+
+    docs: fix pass-through typos (#7509)
+    
+    Co-authored-by: Cursor Agent <uuuuuuuuuu@example.com>
+    Co-authored-by: whoalin1 <uuuuuuuuuuuuuuuuuuuuu@example.com>
+
+ lib/response.js    | 2 +-
+ test/app.router.js | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 2717ae3cbf2bdc3f946d22ea6a4e0b5bd438b87b
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Tue Oct 6 23:16:14 2026 +0200
+
+    build(deps): bump the github-actions group with 3 updates (#7499)
+    
+    Bumps the github-actions group with 3 updates: [github/codeql-action/init](https://github.com/github/codeql-action), [github/codeql-action/analyze](https://github.com/github/codeql-action) and [github/codeql-action/upload-sarif](https://github.com/github/codeql-action).
+    
+    
+    Updates `github/codeql-action/init` from 4.37.9 to 4.38.2
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/cdf488f595d80d6e07e03d4674febd5ab45fa938...2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2)
+    
+    Updates `github/codeql-action/analyze` from 4.37.9 to 4.38.2
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/cdf488f595d80d6e07e03d4674febd5ab45fa938...2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2)
+    
+    Updates `github/codeql-action/upload-sarif` from 4.37.9 to 4.38.2
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/cdf488f595d80d6e07e03d4674febd5ab45fa938...2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: github/codeql-action/init
+      dependency-version: 4.38.2
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+      dependency-group: github-actions
+    - dependency-name: github/codeql-action/analyze
+      dependency-version: 4.38.2
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+      dependency-group: github-actions
+    - dependency-name: github/codeql-action/upload-sarif
+      dependency-version: 4.38.2
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+      dependency-group: github-actions
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/codeql.yml    | 4 ++--
+ .github/workflows/scorecard.yml | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit de777714df3fb1e81ac2d95f509c421478ab1e56
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Tue Oct 6 23:15:31 2026 +0200
+
+    build(deps-dev): bump hbs from 4.3.0 to 4.3.1 (#7500)
+    
+    Bumps [hbs](https://github.com/pillarjs/hbs) from 4.3.0 to 4.3.1.
+    - [Release notes](https://github.com/pillarjs/hbs/releases)
+    - [Changelog](https://github.com/pillarjs/hbs/blob/master/HISTORY.md)
+    - [Commits](https://github.com/pillarjs/hbs/compare/v4.3.0...v4.3.1)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: hbs
+      dependency-version: 4.3.1
+      dependency-type: direct:development
+      update-type: version-update:semver-patch
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ package.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 9169cbe1127ed1f9bc4f80a70b82c412467dd156
+Author: Chris Z <uuuu@example.com>
+Date:   Wed Oct 7 02:57:44 2026 +0800
+
+    docs: add missing apostrophe in example (#7483)
+    
+    Co-authored-by: haimingZZ <uuuuuuuuuuuuuuuuuuuuuu@example.com>
+
+ examples/mvc/controllers/user/index.js | 2 +-
+ lib/response.js                        | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+commit 7ef98448f8b38099ab1ded55e458538ad47a51e7
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Mon Sep 28 23:59:24 2026 -0500
+
+    build(deps-dev): bump morgan from 1.12.0 to 1.12.1 (#7493)
+    
+    Bumps [morgan](https://github.com/expressjs/morgan) from 1.12.0 to 1.12.1.
+    - [Release notes](https://github.com/expressjs/morgan/releases)
+    - [Changelog](https://github.com/expressjs/morgan/blob/master/HISTORY.md)
+    - [Commits](https://github.com/expressjs/morgan/compare/1.12.0...1.12.1)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: morgan
+      dependency-version: 1.12.1
+      dependency-type: direct:development
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ package.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 3b7e39fe74371ddabc77fed736dd22aa71c14f5c
+Author: Dave Tashner <uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@example.com>
+Date:   Mon Sep 28 21:34:58 2026 -0400
+
+    deps: bump qs minimum to 6.16.0 (#7478)
+    
+    Addresses CVE-2026-82417 (GHSA-4mjr-xmp4-gh2g) and
+    CVE-2026-82562 (GHSA-x5fp-wj9c-mxmx), both patched in qs 6.16.0.
+    
+    Signed-off-by: Dave Tashner <uuuuuuuuuuuu@example.com>
+    Co-authored-by: Claude Fable 5.1 <uuuuuuuuu@example.com>
+
+ package.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 98bd4cd96b250d25e1672c36f49cfc743bc801e7
+Author: Lazizbek Ergashev <uuuuu@example.com>
+Date:   Mon Sep 28 18:25:04 2026 +0500
+
+    deps: proxy-addr@^2.0.8 (#7474)
+
+ package.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 9a34acf03cb818ff3f8bc40e44176e277a25cbb9
+Author: cui fliter <uuuu@example.com>
+Date:   Wed Sep 16 01:52:26 2026 +0800
+
+    fix(res.send): preserve ETag generation with Transfer-Encoding (#7459)
+    
+    Signed-off-by: cuishuang <uuuu@example.com>
+
+ lib/response.js  | 10 ++++++----
+ test/res.send.js | 15 +++++++++++++++
+ 2 files changed, 21 insertions(+), 4 deletions(-)
+
+commit 3ce6d0eb86e9d93529ff3191c6bb5db8ce6e72c8
+Author: Ulises Gascón <uuuuuuuuuuuuuuuuuu@example.com>
+Date:   Sun Sep 13 13:55:13 2026 +0200
+
+    ci: add npm staged publication with dist-tag support (#7464)
+    
+    Co-authored-by: krzysdz <uuuuuuuuuuuuuuuuuuuuuuuuuuuuu@example.com>
+
+ .github/workflows/npm-publish.yml | 78 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 78 insertions(+)
+
+commit 53d4a0d606c0388f764f192b306ce0e90200e7e8
+Author: Kimkoungsoo <uuuuuuu@example.com>
+Date:   Fri Sep 11 20:54:15 2026 +0800
+
+    docs: fix capitalization of GitHub Discussions in Readme (#7426)
+    
+    Line was 'Github Discussions' while the entry above it correctly
+    reads 'GitHub Organization', making the branding inconsistent.
+
+ Readme.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit bed501c695a61886399ee622875f3be933c716d8
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Tue Sep 8 15:33:05 2026 +0200
+
+    build(deps-dev): bump morgan from 1.11.0 to 1.12.0 (#7461)
+    
+    Bumps [morgan](https://github.com/expressjs/morgan) from 1.11.0 to 1.12.0.
+    - [Release notes](https://github.com/expressjs/morgan/releases)
+    - [Changelog](https://github.com/expressjs/morgan/blob/master/HISTORY.md)
+    - [Commits](https://github.com/expressjs/morgan/compare/1.11.0...1.12.0)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: morgan
+      dependency-version: 1.12.0
+      dependency-type: direct:development
+      update-type: version-update:semver-minor
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ package.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 4e65ec983d332edc0dfc0e8b5efb7fa4fbb432d8
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Tue Sep 8 15:32:19 2026 +0200
+
+    build(deps): bump the github-actions group with 5 updates (#7462)
+    
+    Bumps the github-actions group with 5 updates:
+    
+    | Package | From | To |
+    | --- | --- | --- |
+    | [actions/setup-node](https://github.com/actions/setup-node) | `6.4.0` | `7.0.0` |
+    | [github/codeql-action/init](https://github.com/github/codeql-action) | `4.36.0` | `4.37.9` |
+    | [github/codeql-action/analyze](https://github.com/github/codeql-action) | `4.36.0` | `4.37.9` |
+    | [ossf/scorecard-action](https://github.com/ossf/scorecard-action) | `2.4.3` | `2.4.4` |
+    | [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) | `4.37.3` | `4.37.9` |
+    
+    
+    Updates `actions/setup-node` from 6.4.0 to 7.0.0
+    - [Release notes](https://github.com/actions/setup-node/releases)
+    - [Commits](https://github.com/actions/setup-node/compare/48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e...820762786026740c76f36085b0efc47a31fe5020)
+    
+    Updates `github/codeql-action/init` from 4.36.0 to 4.37.9
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/7211b7c8077ea37d8641b6271f6a365a22a5fbfa...cdf488f595d80d6e07e03d4674febd5ab45fa938)
+    
+    Updates `github/codeql-action/analyze` from 4.36.0 to 4.37.9
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/7211b7c8077ea37d8641b6271f6a365a22a5fbfa...cdf488f595d80d6e07e03d4674febd5ab45fa938)
+    
+    Updates `ossf/scorecard-action` from 2.4.3 to 2.4.4
+    - [Release notes](https://github.com/ossf/scorecard-action/releases)
+    - [Changelog](https://github.com/ossf/scorecard-action/blob/main/RELEASE.md)
+    - [Commits](https://github.com/ossf/scorecard-action/compare/4eaacf0543bb3f2c246792bd56e8cdeffafb205a...2d1146689b8cda280b9bc96326124645441f03bc)
+    
+    Updates `github/codeql-action/upload-sarif` from 4.37.3 to 4.37.9
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/e4fba868fa4b1b91e1fdab776edc8cfbe6e9fb81...cdf488f595d80d6e07e03d4674febd5ab45fa938)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: actions/setup-node
+      dependency-version: 7.0.0
+      dependency-type: direct:production
+      update-type: version-update:semver-major
+      dependency-group: github-actions
+    - dependency-name: github/codeql-action/init
+      dependency-version: 4.37.9
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+      dependency-group: github-actions
+    - dependency-name: github/codeql-action/analyze
+      dependency-version: 4.37.9
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+      dependency-group: github-actions
+    - dependency-name: ossf/scorecard-action
+      dependency-version: 2.4.4
+      dependency-type: direct:production
+      update-type: version-update:semver-patch
+      dependency-group: github-actions
+    - dependency-name: github/codeql-action/upload-sarif
+      dependency-version: 4.37.9
+      dependency-type: direct:production
+      update-type: version-update:semver-patch
+      dependency-group: github-actions
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml        | 4 ++--
+ .github/workflows/codeql.yml    | 4 ++--
+ .github/workflows/legacy.yml    | 2 +-
+ .github/workflows/scorecard.yml | 4 ++--
+ 4 files changed, 7 insertions(+), 7 deletions(-)
+
+commit 4fe723dad4c93de3a2c37f923563a06798d98db6
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Tue Sep 8 15:08:49 2026 +0200
+
+    build(deps-dev): bump hbs from 4.2.1 to 4.3.0 (#7450)
+    
+    Bumps [hbs](https://github.com/pillarjs/hbs) from 4.2.1 to 4.3.0.
+    - [Release notes](https://github.com/pillarjs/hbs/releases)
+    - [Changelog](https://github.com/pillarjs/hbs/blob/master/HISTORY.md)
+    - [Commits](https://github.com/pillarjs/hbs/compare/v4.2.1...v4.3.0)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: hbs
+      dependency-version: 4.3.0
+      dependency-type: direct:development
+      update-type: version-update:semver-minor
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ package.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit c35284ee7afddb267da747b8c1d66de71982c026
+Author: Phillip Barta <uuuuuuuuuuu@example.com>
+Date:   Tue Sep 8 15:07:34 2026 +0200
+
+    chore: group github actions updates (#7460)
+    
+    Configure dependabot to group all github actions version updates into a single PR to reduce noise and to avoid errors from version mismatches (e.g. https://github.com/expressjs/express/actions/runs/33495271692/job/99815876650?pr=7445).
+
+ .github/dependabot.yml | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+commit 023767fe9872e029271df1418f73401bff20ff40
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Sat Aug 22 15:59:54 2026 -0500
+
+    build(deps): bump github/codeql-action/upload-sarif (#7400)
+    
+    Bumps [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) from 4.36.0 to 4.37.3.
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/7211b7c8077ea37d8641b6271f6a365a22a5fbfa...e4fba868fa4b1b91e1fdab776edc8cfbe6e9fb81)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: github/codeql-action/upload-sarif
+      dependency-version: 4.37.3
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/scorecard.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 2574a53bbc52cbb3c2a68c080a931d8624fdb5c7
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Sat Aug 22 15:57:13 2026 -0500
+
+    build(deps): bump coverallsapp/github-action from 2.3.7 to 2.3.8 (#7399)
+    
+    Bumps [coverallsapp/github-action](https://github.com/coverallsapp/github-action) from 2.3.7 to 2.3.8.
+    - [Release notes](https://github.com/coverallsapp/github-action/releases)
+    - [Commits](https://github.com/coverallsapp/github-action/compare/5cbfd81b66ca5d10c19b062c04de0199c215fb6e...8d6379e14d29928660c4ba802d8e85393440b329)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: coverallsapp/github-action
+      dependency-version: 2.3.8
+      dependency-type: direct:production
+      update-type: version-update:semver-patch
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml     | 2 +-
+ .github/workflows/legacy.yml | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+commit 91d333b4cfea158c9798d32e6665d36bd8e37c3d
+Author: Nanasi <uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@example.com>
+Date:   Sun Aug 23 02:22:57 2026 +0530
+
+    docs(res.location): clean up deprecated back string references (#7406)
+
+ lib/response.js | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+commit 28f732e98f5414391a4de55081f8c1cf239de9fc
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Sat Aug 22 15:52:19 2026 -0500
+
+    build(deps): bump actions/checkout from 7.0.0 to 7.0.1 (#7403)
+    
+    Bumps [actions/checkout](https://github.com/actions/checkout) from 7.0.0 to 7.0.1.
+    - [Release notes](https://github.com/actions/checkout/releases)
+    - [Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/actions/checkout/compare/9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0...3d3c42e5aac5ba805825da76410c181273ba90b1)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: actions/checkout
+      dependency-version: 7.0.1
+      dependency-type: direct:production
+      update-type: version-update:semver-patch
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml        | 6 +++---
+ .github/workflows/codeql.yml    | 2 +-
+ .github/workflows/legacy.yml    | 4 ++--
+ .github/workflows/scorecard.yml | 2 +-
+ 4 files changed, 7 insertions(+), 7 deletions(-)
+
+commit 8ba0c07fdcb3d7931934942afd4ce6a73806af31
+Author: Mayvis <uuuuuuuu@example.com>
+Date:   Sun Aug 23 04:37:48 2026 +0800
+
+    deps: bump body-parser to ^2.3.0 to fix CVE-2026-12590 (#7390)
+    
+    body-parser < 2.3.0 silently disables request body size enforcement
+    when given an invalid `limit` option value (bytes.parse() returns null),
+    allowing a denial of service via arbitrarily large payloads
+    (CVE-2026-12590 / GHSA-v422-hmwv-36x6). 2.3.0 throws on invalid `limit`
+    values at parser initialization instead of failing open.
+    
+    Co-authored-by: Claude Opus 4.8 <uuuuuuuuu@example.com>
+
+ History.md   | 2 ++
+ package.json | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+commit a3714473feb3d2908add734d340e7755fd85e0a3
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Mon Jul 27 16:54:23 2026 -0500
+
+    build(deps-dev): bump hbs from 4.2.0 to 4.2.1 (#7152)
+    
+    Bumps [hbs](https://github.com/pillarjs/hbs) from 4.2.0 to 4.2.1.
+    - [Release notes](https://github.com/pillarjs/hbs/releases)
+    - [Changelog](https://github.com/pillarjs/hbs/blob/master/HISTORY.md)
+    - [Commits](https://github.com/pillarjs/hbs/compare/v4.2.0...v4.2.1)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: hbs
+      dependency-version: 4.2.1
+      dependency-type: direct:development
+      update-type: version-update:semver-patch
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ package.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit ae6dd37680e3a00618d6c8a3e522f0ee4eeba1a4
+Author: James Ross <uu@example.com>
+Date:   Sun Jul 12 19:22:00 2026 +0100
+
+    feat: allow conditional revalidation for QUERY requests (#7366)
+    
+    * feat: allow conditional revalidation for QUERY requests
+    
+    req.fresh only validated freshness for GET and HEAD, so QUERY responses never returned 304 despite a matching If-None-Match. QUERY is a safe, idempotent, cacheable method that supports conditional requests, so include it in the freshness check.
+    
+    * docs: include history
+    
+    ---------
+    
+    Co-authored-by: Sebastian Beltran <uuuuuuuuu@example.com>
+
+ History.md        | 10 ++++++++++
+ lib/request.js    |  4 ++--
+ test/req.fresh.js | 38 ++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 50 insertions(+), 2 deletions(-)
+
+commit ba006766fb964571723138708eacaba0f55759cd
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Mon Jul 6 17:04:47 2026 +0200
+
+    build(deps-dev): bump morgan from 1.10.1 to 1.11.0 (#7353)
+    
+    Bumps [morgan](https://github.com/expressjs/morgan) from 1.10.1 to 1.11.0.
+    - [Release notes](https://github.com/expressjs/morgan/releases)
+    - [Changelog](https://github.com/expressjs/morgan/blob/master/HISTORY.md)
+    - [Commits](https://github.com/expressjs/morgan/compare/1.10.1...1.11.0)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: morgan
+      dependency-version: 1.11.0
+      dependency-type: direct:development
+      update-type: version-update:semver-minor
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ package.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 5175d2f357e9c6fac998812b3fc22a1a90ead988
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Mon Jul 6 17:03:45 2026 +0200
+
+    build(deps): bump actions/checkout from 6.0.2 to 7.0.0 (#7345)
+    
+    Bumps [actions/checkout](https://github.com/actions/checkout) from 6.0.2 to 7.0.0.
+    - [Release notes](https://github.com/actions/checkout/releases)
+    - [Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/actions/checkout/compare/de0fac2e4500dabe0009e67214ff5f5447ce83dd...9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: actions/checkout
+      dependency-version: 7.0.0
+      dependency-type: direct:production
+      update-type: version-update:semver-major
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml        | 6 +++---
+ .github/workflows/codeql.yml    | 2 +-
+ .github/workflows/legacy.yml    | 4 ++--
+ .github/workflows/scorecard.yml | 2 +-
+ 4 files changed, 7 insertions(+), 7 deletions(-)
+
+commit 66878d3e70437ba7b887ec519a3e33edc5bca0c7
+Author: Sebastian Beltran <uuuuuuuuu@example.com>
+Date:   Sun Jul 5 14:03:11 2026 -0500
+
+    docs: use the new logo (#7316)
+
+ Readme.md | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+commit 18e5985b8a9d5e8423db0a9121f22bdaecd5b120
+Author: Yury Shkoda <uuuuuuuuu@example.com>
+Date:   Tue Jun 16 06:06:31 2026 +0300
+
+    fix(res.send): add Content-Length header only if Transfer-Encoding is not present (#4893)
+    
+    * fix(respond): add Content-Length header only if Transfer-Encoding is not present
+    
+    * fix(response): used get('Transfer-Encoding')
+    
+    * test(res.send): covered Transfer-Encoding and Content-Length headers logic
+    
+    * chore(response): removed comment
+    
+    * chore(res.redirect): revert changes to focus on res.send
+    
+    * test(res.send): added tests for all transfer encodings
+    
+    * docs: update History.md to include bug fix for HTTP header conflict in res.send()
+    
+    ---------
+    
+    Co-authored-by: Sebastian Beltran <uuuuuuuuu@example.com>
+
+ History.md       |  7 +++++++
+ lib/response.js  |  7 ++++---
+ test/res.send.js | 25 +++++++++++++++++++++++++
+ 3 files changed, 36 insertions(+), 3 deletions(-)
+
+commit 59e205a57a04fced6bb7b8ec0b5dec29461a9996
+Author: Blake Embrey <uuuuuuuuu@example.com>
+Date:   Mon Jun 15 19:45:22 2026 -0700
+
+    Upgrade `content-disposition` (#7233)
+    
+    * Upgrade content-disposition
+    
+    * Better backward compat
+    
+    * chore: upgrade content-disposition to 2.0.1 and update History.md
+    
+    * test: add case for encoding latin1 file names with ASCII fallback in attachment
+    
+    * test: add cases for quoting invalid file names and handling empty file names in attachment
+    
+    ---------
+    
+    Co-authored-by: Sebastian Beltran <uuuuuuuuu@example.com>
+
+ History.md                   |  8 ++++++++
+ lib/response.js              | 10 ++++++----
+ package.json                 |  2 +-
+ test/acceptance/downloads.js |  4 ++--
+ test/res.attachment.js       | 42 +++++++++++++++++++++++++++++++++++++++++-
+ test/res.download.js         | 28 ++++++++++++++--------------
+ 6 files changed, 72 insertions(+), 22 deletions(-)
+
+commit b3004cb8c825321279efa48d6ad115d91a6c1b83
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Mon Jun 15 21:36:46 2026 -0500
+
+    build(deps): bump github/codeql-action from 4.35.2 to 4.36.0 (#7297)
+    
+    Bumps [github/codeql-action](https://github.com/github/codeql-action) from 4.35.2 to 4.36.0.
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/95e58e9a2cdfd71adc6e0353d5c52f41a045d225...7211b7c8077ea37d8641b6271f6a365a22a5fbfa)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: github/codeql-action
+      dependency-version: 4.36.0
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/codeql.yml    | 4 ++--
+ .github/workflows/scorecard.yml | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 9d8223d92ee81137a50a28eb6ad55a096791091d
+Author: TEJ <uuuuuuuu@example.com>
+Date:   Tue Jun 16 08:04:06 2026 +0530
+
+    fix: replace deprecated trimRight() with trimEnd() (#7265)
+
+ lib/request.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 90ec6206d3275fdf2787f2028c6f48a2d92e8042
+Author: Nitin Mohapatra <uuuuuuuuuuuuuu@example.com>
+Date:   Tue Jun 16 02:06:43 2026 +0530
+
+    Improve error logging by logging full error object (#6464)
+    
+    * Improved error logging: log full error object instead of stack trace
+    
+    * docs: update History.md to reflect changes in error logging behavior
+    
+    ---------
+    
+    Co-authored-by: Sebastian Beltran <uuuuuuuuu@example.com>
+
+ History.md         | 2 ++
+ lib/application.js | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+commit cb19f04170fc815321d40dcd3bc620ae03c828cd
+Author: Blake Embrey <uuuuuuuuu@example.com>
+Date:   Mon Jun 15 12:49:53 2026 -0700
+
+    Upgrade `content-type` (#7234)
+    
+    * Upgrade content-type
+    
+    * Bump type-is
+    
+    * test: add tests for content-type handling in res.send()
+    
+    ---------
+    
+    Co-authored-by: Sebastian Beltran <uuuuuuuuu@example.com>
+
+ History.md       |  7 +++++++
+ package.json     |  4 ++--
+ test/res.send.js | 26 ++++++++++++++++++++++++++
+ 3 files changed, 35 insertions(+), 2 deletions(-)
+
+commit a08da78e64a7fdc610d453fb7771754091d8ed3b
+Author: Rayan Salhab <uuuuuuuuuuuuuuuuuuu@example.com>
+Date:   Sun Jun 14 20:02:34 2026 +0300
+
+    deps: bump qs minimum to 6.15.2 (#7305)
+    
+    Signed-off-by: cyphercodes <uuuuuuuuuuuuuuuuuuuuuuuu@example.com>
+    Co-authored-by: cyphercodes <uuuuuuuuuuuuuuuuuuuuuuuu@example.com>
+
+ package.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit dae209ae6559c29cfca2a1f4414c51d89ea643d5
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Sun May 17 09:48:32 2026 -0500
+
+    build(deps): bump github/codeql-action from 4.35.1 to 4.35.2 (#7212)
+    
+    Bumps [github/codeql-action](https://github.com/github/codeql-action) from 4.35.1 to 4.35.2.
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/c10b8064de6f491fea524254123dbe5e09572f13...95e58e9a2cdfd71adc6e0353d5c52f41a045d225)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: github/codeql-action
+      dependency-version: 4.35.2
+      dependency-type: direct:production
+      update-type: version-update:semver-patch
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/codeql.yml    | 4 ++--
+ .github/workflows/scorecard.yml | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 777001a0f52aaf761f8b95afc02bee19c87a0158
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Sun May 17 09:46:35 2026 -0500
+
+    build(deps): bump actions/upload-artifact from 7.0.0 to 7.0.1 (#7211)
+    
+    Bumps [actions/upload-artifact](https://github.com/actions/upload-artifact) from 7.0.0 to 7.0.1.
+    - [Release notes](https://github.com/actions/upload-artifact/releases)
+    - [Commits](https://github.com/actions/upload-artifact/compare/bbbca2ddaa5d8feaa63e36b76fdaad77386f024f...043fb46d1a93c77aae656e7c1c64a875d1fc6a0a)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: actions/upload-artifact
+      dependency-version: 7.0.1
+      dependency-type: direct:production
+      update-type: version-update:semver-patch
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml        | 2 +-
+ .github/workflows/legacy.yml    | 2 +-
+ .github/workflows/scorecard.yml | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 64576bde91c6fbe8214006207f56cb84e7ab9274
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Sun May 17 09:43:59 2026 -0500
+
+    build(deps): bump actions/setup-node from 6.3.0 to 6.4.0 (#7210)
+    
+    Bumps [actions/setup-node](https://github.com/actions/setup-node) from 6.3.0 to 6.4.0.
+    - [Release notes](https://github.com/actions/setup-node/releases)
+    - [Commits](https://github.com/actions/setup-node/compare/53b83947a5a98c8d113130e565377fae1a50d02f...48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: actions/setup-node
+      dependency-version: 6.4.0
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml     | 4 ++--
+ .github/workflows/legacy.yml | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit f5c159b112e8ac6e3b2b022eff03ad727d4ff98a
+Author: Shivam Sharma <uuuuuuuu@example.com>
+Date:   Sun May 17 20:13:12 2026 +0530
+
+    ci: build express with node.js v26 (#7218)
+
+ .github/workflows/ci.yml | 2 +-
+ package.json             | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+commit 2eae22b1e12df345e314a4db483052a780e0ba0b
+Author: Jean Burellier <uuuuuuuuuuuuuuuuuuu@example.com>
+Date:   Sun May 17 16:42:10 2026 +0200
+
+    chore: ensure safe config in the npmrc (#7144)
+
+ .npmrc | 3 +++
+ 1 file changed, 3 insertions(+)
+
+commit f873ac23124ffcff8c040b4bd257b32c29828d53
+Author: Open Source Zeal <uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@example.com>
+Date:   Mon May 4 10:53:41 2026 +0200
+
+    fixed typo in history.md (#7191)
+
+ History.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit 6340c1eaaedc0ddcae8be8df2cdb1d2e961cbf2f
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Thu Apr 23 19:50:02 2026 +0200
+
+    build(deps): bump github/codeql-action from 4.32.4 to 4.35.1 (#7150)
+    
+    Bumps [github/codeql-action](https://github.com/github/codeql-action) from 4.32.4 to 4.35.1.
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/89a39a4e59826350b863aa6b6252a07ad50cf83e...c10b8064de6f491fea524254123dbe5e09572f13)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: github/codeql-action
+      dependency-version: 4.35.1
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/codeql.yml    | 4 ++--
+ .github/workflows/scorecard.yml | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 8cc3afa8e35e1a62ccf48276d456278455eb784d
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Thu Apr 23 19:49:19 2026 +0200
+
+    build(deps): bump actions/setup-node from 6.2.0 to 6.3.0 (#7149)
+    
+    Bumps [actions/setup-node](https://github.com/actions/setup-node) from 6.2.0 to 6.3.0.
+    - [Release notes](https://github.com/actions/setup-node/releases)
+    - [Commits](https://github.com/actions/setup-node/compare/6044e13b5dc448c55e2357c09f80417699197238...53b83947a5a98c8d113130e565377fae1a50d02f)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: actions/setup-node
+      dependency-version: 6.3.0
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml     | 4 ++--
+ .github/workflows/legacy.yml | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit e7fd63a3878596154dd0693e92a8e5e41a45647c
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Thu Apr 23 19:48:35 2026 +0200
+
+    build(deps): bump actions/download-artifact from 8.0.0 to 8.0.1 (#7148)
+    
+    Bumps [actions/download-artifact](https://github.com/actions/download-artifact) from 8.0.0 to 8.0.1.
+    - [Release notes](https://github.com/actions/download-artifact/releases)
+    - [Commits](https://github.com/actions/download-artifact/compare/70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3...3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: actions/download-artifact
+      dependency-version: 8.0.1
+      dependency-type: direct:production
+      update-type: version-update:semver-patch
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml     | 2 +-
+ .github/workflows/legacy.yml | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+commit 8e022edc9185f540a3fcecaf5e56b850d919cdac
+Author: Vansh Sharma <uuuuuuuuu@example.com>
+Date:   Tue Apr 7 02:28:04 2026 +0530
+
+    docs: update npm install docs URL in Readme.md (#7159)
+    
+    The link for the npm install command pointed to the old/broken URL path (/getting-started/installing-npm-packages-locally). Updated to the current correct URL (/downloading-and-installing-packages-locally).
+
+ Readme.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit e5099198b292a565f8583d70caf12d7afed3607f
+Author: Ayush Shukla <uuuuuuuuuuuuu@example.com>
+Date:   Tue Mar 31 10:09:23 2026 +0530
+
+    docs: remove dead link from Readme (#7136)
+    
+    * docs: remove dead link for import-brain
+    
+    * Update Readme.md
+    
+    Co-authored-by: krzysdz <uuuuuuuuuuuuuuuuuuuuuuuuuuuuu@example.com>
+    
+    ---------
+    
+    Co-authored-by: Sebastian Beltran <uuuuuuuuu@example.com>
+    Co-authored-by: krzysdz <uuuuuuuuuuuuuuuuuuuuuuuuuuuuu@example.com>
+
+ Readme.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 6c4249feec8ab40631817c8e7001baf2ed022224
+Author: Sam Tucker-Davis <uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@example.com>
+Date:   Sun Mar 1 13:55:02 2026 +0000
+
+    docs: replace dummy with placeholder in example comments (#7064)
+    
+    * docs: replace 'dummy' with 'placeholder' in example comments
+    
+    Use more inclusive language in code comments across example files.
+    The term 'dummy' can be replaced with the clearer, more neutral
+    term 'placeholder' without any change in meaning.
+    
+    Files changed:
+    - examples/ejs/index.js
+    - examples/route-middleware/index.js
+    - examples/auth/index.js
+    
+    * ci: re-trigger coverage after transient coveralls.io error
+    
+    ---------
+    
+    Co-authored-by: stuckvgn <uuuuuuuuuuuuuuuuuuuuu@example.com>
+
+ examples/auth/index.js             | 2 +-
+ examples/ejs/index.js              | 2 +-
+ examples/route-middleware/index.js | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 06e2367f91490f241e8932b56ffda042ec0debb5
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Sun Mar 1 11:24:13 2026 +0100
+
+    build(deps): bump actions/upload-artifact from 6.0.0 to 7.0.0 (#7074)
+    
+    Bumps [actions/upload-artifact](https://github.com/actions/upload-artifact) from 6.0.0 to 7.0.0.
+    - [Release notes](https://github.com/actions/upload-artifact/releases)
+    - [Commits](https://github.com/actions/upload-artifact/compare/b7c566a772e6b6bfb58ed0dc250532a479d7789f...bbbca2ddaa5d8feaa63e36b76fdaad77386f024f)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: actions/upload-artifact
+      dependency-version: 7.0.0
+      dependency-type: direct:production
+      update-type: version-update:semver-major
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml        | 2 +-
+ .github/workflows/legacy.yml    | 2 +-
+ .github/workflows/scorecard.yml | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+commit e3b962c558cc1c24fb69da285f42c3aa0c1c1da2
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Sun Mar 1 11:23:27 2026 +0100
+
+    build(deps): bump actions/download-artifact from 7.0.0 to 8.0.0 (#7073)
+    
+    Bumps [actions/download-artifact](https://github.com/actions/download-artifact) from 7.0.0 to 8.0.0.
+    - [Release notes](https://github.com/actions/download-artifact/releases)
+    - [Commits](https://github.com/actions/download-artifact/compare/37930b1c2abaa49bbe596cd826c3c89aef350131...70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: actions/download-artifact
+      dependency-version: 8.0.0
+      dependency-type: direct:production
+      update-type: version-update:semver-major
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml     | 2 +-
+ .github/workflows/legacy.yml | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+commit 411061d94e7180343ebf1c86afd30dfb8746cbe7
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Sun Mar 1 11:21:45 2026 +0100
+
+    build(deps): bump github/codeql-action from 4.32.0 to 4.32.4 (#7072)
+    
+    Bumps [github/codeql-action](https://github.com/github/codeql-action) from 4.32.0 to 4.32.4.
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/b20883b0cd1f46c72ae0ba6d1090936928f9fa30...89a39a4e59826350b863aa6b6252a07ad50cf83e)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: github/codeql-action
+      dependency-version: 4.32.4
+      dependency-type: direct:production
+      update-type: version-update:semver-patch
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/codeql.yml    | 4 ++--
+ .github/workflows/scorecard.yml | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit b4ab7d65d7724d9309b6faaaf82ad492da2a6d35
+Author: Ishita Singh <uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@example.com>
+Date:   Mon Feb 23 15:28:26 2026 +0530
+
+    test: include edge case tests for `res.type()` (#7037)
+
+ test/res.type.js | 69 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 69 insertions(+)
+
+commit c4cc78bdf55ae657536239aad2077425f7d79045
+Author: Pavan Shinde <uuuuuu@example.com>
+Date:   Sun Feb 22 08:45:11 2026 +0530
+
+    docs: fix README security policy link (#7029)
+
+ Readme.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 925a1dff1e42f1b393c977b8b77757fcf633e09f
+Author: Dave Tashner <uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@example.com>
+Date:   Sat Feb 21 22:11:08 2026 -0500
+
+    fix: bump qs minimum to ^6.14.2 for CVE-2026-2391 (#7057)
+    
+    qs versions before 6.14.2 have an arrayLimit bypass in comma parsing
+    that allows denial of service (GHSA-w7fw-mjwx-w883).
+    
+    While the existing ^6.14.1 semver range allows 6.14.2 on fresh
+    installs, bumping the minimum ensures the vulnerable version cannot
+    be resolved.
+    
+    Signed-off-by: davetashner <uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@example.com>
+    Co-authored-by: Claude Opus 4.6 <uuuuuuuuu@example.com>
+
+ package.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 9c85a25c02e83ad16e1561d02c8ede652f0ef15b
+Author: Murat Kirazkaya <uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@example.com>
+Date:   Sat Feb 14 20:25:36 2026 +0300
+
+    Remove duplicate tests in res.location and res.jsonp (#6996)
+    
+    * test: remove duplicated tests
+    
+    * test: fix typo in data URI encoding test description
+
+ test/res.jsonp.js    | 14 --------------
+ test/res.location.js | 14 +-------------
+ 2 files changed, 1 insertion(+), 27 deletions(-)
+
+commit 1140301f6a0ed5a05bc1ef38d48294f75a49580c
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Tue Feb 10 00:10:13 2026 +0100
+
+    build(deps): bump github/codeql-action from 4.31.9 to 4.32.0 (#7013)
+    
+    * build(deps): bump github/codeql-action from 4.31.9 to 4.32.0
+    
+    Bumps [github/codeql-action](https://github.com/github/codeql-action) from 4.31.9 to 4.32.0.
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/5d4e8d1aca955e8d8589aabd499c5cae939e33c7...b20883b0cd1f46c72ae0ba6d1090936928f9fa30)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: github/codeql-action
+      dependency-version: 4.32.0
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    
+    * chore: fix version tag comments
+    
+    ---------
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+    Co-authored-by: Phillip Barta <uuuuuuuuuuu@example.com>
+
+ .github/workflows/codeql.yml    | 4 ++--
+ .github/workflows/scorecard.yml | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit c76ed5ae05a0b4174374482a6534ce96023597bf
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Tue Feb 10 00:05:17 2026 +0100
+
+    build(deps): bump actions/setup-node from 6.1.0 to 6.2.0 (#7012)
+    
+    Bumps [actions/setup-node](https://github.com/actions/setup-node) from 6.1.0 to 6.2.0.
+    - [Release notes](https://github.com/actions/setup-node/releases)
+    - [Commits](https://github.com/actions/setup-node/compare/395ad3262231945c25e8478fd5baf05154b1d79f...6044e13b5dc448c55e2357c09f80417699197238)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: actions/setup-node
+      dependency-version: 6.2.0
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml     | 4 ++--
+ .github/workflows/legacy.yml | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 2d4192ebb325315c6dd7bb2743ea65a7eb30a049
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Tue Feb 10 00:04:00 2026 +0100
+
+    build(deps): bump actions/checkout from 6.0.1 to 6.0.2 (#7011)
+    
+    Bumps [actions/checkout](https://github.com/actions/checkout) from 6.0.1 to 6.0.2.
+    - [Release notes](https://github.com/actions/checkout/releases)
+    - [Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/actions/checkout/compare/8e8c483db84b4bee98b60c0593521ed34d9990e8...de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: actions/checkout
+      dependency-version: 6.0.2
+      dependency-type: direct:production
+      update-type: version-update:semver-patch
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml        | 6 +++---
+ .github/workflows/codeql.yml    | 2 +-
+ .github/workflows/legacy.yml    | 4 ++--
+ .github/workflows/scorecard.yml | 2 +-
+ 4 files changed, 7 insertions(+), 7 deletions(-)
+
+commit 66404b347a1690c0b783f47a8cf04a37caea8de5
+Author: Sebastian Beltran <uuuuuuuuu@example.com>
+Date:   Sun Feb 1 07:04:08 2026 -0500
+
+    docs: Add @GroophyLifefor to the triage team (#6995)
+
+ Readme.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit d12772393c8249666e0fcc11e298f48ce4632a11
+Author: Viny Brun Kriesang <uuuuuuuuuuuuuu@example.com>
+Date:   Sun Feb 1 03:12:23 2026 +0000
+
+    fix: search example to support Redis v4+ and Express 4/5 (#6274)
+    
+    * Fix Redis example to support Redis v4+ and Express 4/5
+    
+    * update optional route syntax to /{:query} and refactor Redis initialization into dedicated function to guarantee that it is complete before server starts
+    
+    ---------
+    
+    Co-authored-by: Sebastian Beltran <uuuuuuuuu@example.com>
+
+ examples/search/index.js | 60 +++++++++++++++++++++++++++++++++---------------
+ 1 file changed, 41 insertions(+), 19 deletions(-)
+
+commit 6b7ccfcf120e77f20aa22ff96ccf98a994c7d35b
+Author: Ayoub Mabrouk <uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@example.com>
+Date:   Sun Feb 1 03:53:38 2026 +0100
+
+    test: add test for normalizeType fallback when mime lookup fails (#6894)
+    
+    Add test to verify that utils.normalizeType correctly defaults to
+    'application/octet-stream' when mime.lookup() returns null/undefined
+    for unknown file extensions. This covers the fallback behavior on
+    line 64 of lib/utils.js and ensures proper handling of unrecognized
+    MIME types.
+    
+    Co-authored-by: bjohansebas <uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@example.com>
+
+ test/utils.js | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+commit c9ecf7b658388ccaa2b8470aabad92aabde458a2
+Author: AkaHarshit <uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@example.com>
+Date:   Sun Feb 1 08:21:17 2026 +0530
+
+    feat: Allow passing null or undefined as the value for options in app.render (#6903)
+    
+    * fix: allow null options in app.render
+    
+    * fix: ensure options are initialized to an empty object in app.render
+    
+    * docs: add history entry
+    
+    ---------
+    
+    Co-authored-by: Sebastian Beltran <uuuuuuuuu@example.com>
+
+ History.md         |  6 ++++++
+ lib/application.js |  2 +-
+ test/app.render.js | 18 ++++++++++++++++++
+ 3 files changed, 25 insertions(+), 1 deletion(-)
+
+commit a479419b16f5b97eb20f5dbae5848708ff30ce2d
+Author: Sebastian Beltran <uuuuuuuuu@example.com>
+Date:   Mon Jan 19 09:56:53 2026 -0500
+
+    feat: do not modify the Content-Type twice when sending strings (#6991)
+    
+    * fix: improve content-type handling in res.send method
+    
+    * fix: ensure content-type is a string before setting charset in res.send
+    
+    * fix: refactor content-type handling in res.send to use const and improve clarity
+    
+    * Apply suggestion from @bjohansebas
+    
+    * docs: update History.md
+
+ History.md      |  6 +++++-
+ lib/response.js | 19 ++++++-------------
+ 2 files changed, 11 insertions(+), 14 deletions(-)
+
+commit 5a4568abfe05f71d5559e1db9321627af501ebe3
+Author: Sebastian Beltran <uuuuuuuuu@example.com>
+Date:   Sat Jan 17 17:36:22 2026 -0500
+
+    chore: remove benchmarks directory (#6992)
+
+ benchmarks/Makefile      | 17 -----------------
+ benchmarks/README.md     | 34 ----------------------------------
+ benchmarks/middleware.js | 20 --------------------
+ benchmarks/run           | 18 ------------------
+ 4 files changed, 89 deletions(-)
+
+commit 912893c07cac79cc0b761f3a0c1061b8e8cde87e
+Author: sukdev24 <uuuuuuuuuu@example.com>
+Date:   Sat Jan 17 03:27:22 2026 +0100
+
+    test: added unit tests for utils.compileETag to cover valid and invalid inputs (#6534)
+    
+    * Added unit tests for utils.compileETag to cover valid and invalid inputs
+    
+    * test: enhance compileETag tests for various input types
+    
+    ---------
+    
+    Co-authored-by: sucem029 <uuuuuuuuuuuuuuuuu@example.com>
+    Co-authored-by: Sebastian Beltran <uuuuuuuuu@example.com>
+
+ test/utils.js | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+commit ae265a90c7f6534231b621a846be6c60c54658f5
+Author: Marcos Molina <uuuuuuuuuu@example.com>
+Date:   Fri Jan 16 23:19:39 2026 +0200
+
+    docs: fix JSDoc for req.accepts() return value and parameter format (#6936)
+    
+    * fixed request accept jsdoc
+    
+    * reverted format
+    
+    * reverted format
+    
+    * updated jsdoc
+    
+    * updated the rest of the documentation
+
+ lib/request.js | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
+
+commit 9a3f7ff4120d7920a2d13809ff5ae78648c8a3d6
+Author: Bernice Wu <uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@example.com>
+Date:   Fri Jan 16 23:29:01 2026 +0800
+
+    Polish HTML structure of the response in the res.redirect() function (#5167)
+    
+    * structure the DOM body
+    
+    * structure the DOM body
+    
+    * test: add html title to redirect test
+    
+    * fix: update HTML structure for include body and head tags
+    
+    * docs: improve HTML structure in res.redirect() responses for better browser compatibility
+    
+    ---------
+    
+    Co-authored-by: Sebastian Beltran <uuuuuuuuu@example.com>
+
+ History.md           | 6 ++++++
+ lib/response.js      | 3 ++-
+ test/res.redirect.js | 8 ++++----
+ 3 files changed, 12 insertions(+), 5 deletions(-)
+
+commit 2cd372e34cd6613f4d00836c2ee122f28bddfcb3
+Author: Sebastian Beltran <uuuuuuuuu@example.com>
+Date:   Mon Jan 12 04:28:54 2026 -0500
+
+    docs: add @krzysdz to the triage team (#6482)
+
+ Readme.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 04d3a4997607f78afacd3ed6e5f0145336c4fe39
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Wed Jan 7 09:48:47 2026 -0500
+
+    build(deps): bump actions/setup-node from 6.0.0 to 6.1.0 (#6962)
+    
+    Bumps [actions/setup-node](https://github.com/actions/setup-node) from 6.0.0 to 6.1.0.
+    - [Release notes](https://github.com/actions/setup-node/releases)
+    - [Commits](https://github.com/actions/setup-node/compare/2028fbc5c25fe9cf00d9f06a71cc4710d4507903...395ad3262231945c25e8478fd5baf05154b1d79f)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: actions/setup-node
+      dependency-version: 6.1.0
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml     | 4 ++--
+ .github/workflows/legacy.yml | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit bc7d155f53ef6457140dc2070b0b959869dd36da
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Wed Jan 7 09:47:41 2026 -0500
+
+    build(deps): bump actions/checkout from 6.0.0 to 6.0.1 (#6963)
+    
+    Bumps [actions/checkout](https://github.com/actions/checkout) from 6.0.0 to 6.0.1.
+    - [Release notes](https://github.com/actions/checkout/releases)
+    - [Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/actions/checkout/compare/1af3b93b6815bc44a9784bd300feb67ff0d1eeb3...8e8c483db84b4bee98b60c0593521ed34d9990e8)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: actions/checkout
+      dependency-version: 6.0.1
+      dependency-type: direct:production
+      update-type: version-update:semver-patch
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml        | 6 +++---
+ .github/workflows/codeql.yml    | 2 +-
+ .github/workflows/legacy.yml    | 4 ++--
+ .github/workflows/scorecard.yml | 2 +-
+ 4 files changed, 7 insertions(+), 7 deletions(-)
+
+commit 00bb633ca6d1970e02d9ea893384efa155f15513
+Author: Gabriel Alves <uuuuuu@example.com>
+Date:   Wed Jan 7 11:46:37 2026 -0300
+
+    deps: qs@^6.14.1
+
+ package.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 3c0ad4e8dcae078dcd73c7118eeca3b1de485415
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Wed Jan 7 09:46:20 2026 -0500
+
+    build(deps): bump github/codeql-action from 4.31.6 to 4.31.9 (#6964)
+    
+    Bumps [github/codeql-action](https://github.com/github/codeql-action) from 4.31.6 to 4.31.9.
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/fe4161a26a8629af62121b670040955b330f9af2...5d4e8d1aca955e8d8589aabd499c5cae939e33c7)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: github/codeql-action
+      dependency-version: 4.31.9
+      dependency-type: direct:production
+      update-type: version-update:semver-patch
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/codeql.yml    | 4 ++--
+ .github/workflows/scorecard.yml | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 4ae96bdf5e981fab914237120d6df8aa98f8c5ca
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Wed Jan 7 09:45:47 2026 -0500
+
+    build(deps): bump actions/upload-artifact from 5.0.0 to 6.0.0 (#6965)
+    
+    Bumps [actions/upload-artifact](https://github.com/actions/upload-artifact) from 5.0.0 to 6.0.0.
+    - [Release notes](https://github.com/actions/upload-artifact/releases)
+    - [Commits](https://github.com/actions/upload-artifact/compare/330a01c490aca151604b8cf639adc76d48f6c5d4...b7c566a772e6b6bfb58ed0dc250532a479d7789f)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: actions/upload-artifact
+      dependency-version: 6.0.0
+      dependency-type: direct:production
+      update-type: version-update:semver-major
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml        | 2 +-
+ .github/workflows/legacy.yml    | 2 +-
+ .github/workflows/scorecard.yml | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 6cd404eb28ff861180f435b3015f8d0c8c0b44d4
+Author: AbdelMonaam Aouini <uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@example.com>
+Date:   Wed Jan 7 15:41:34 2026 +0100
+
+    fix: enhance req.acceptsCharsets method (#6088)
+    
+    * fix: enhance req.acceptsCharsets method
+    
+    * Update req.acceptsCharsets.js
+    
+    ---------
+    
+    Co-authored-by: Monaam Aouini <uuuuuuuuuuuuuuuu@example.com>
+    Co-authored-by: Sebastian Beltran <uuuuuuuuu@example.com>
+
+ lib/request.js              | 31 ++++++++++++++++++++++++-------
+ test/req.acceptsCharsets.js | 13 +++++++++++++
+ 2 files changed, 37 insertions(+), 7 deletions(-)
+
+commit 3e81873b52e107898ed7ba45874959fb0546df3f
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Wed Jan 7 09:38:53 2026 -0500
+
+    build(deps): bump actions/download-artifact from 6.0.0 to 7.0.0 (#6961)
+    
+    Bumps [actions/download-artifact](https://github.com/actions/download-artifact) from 6.0.0 to 7.0.0.
+    - [Release notes](https://github.com/actions/download-artifact/releases)
+    - [Commits](https://github.com/actions/download-artifact/compare/018cc2cf5baa6db3ef3c5f8a56943fffe632ef53...37930b1c2abaa49bbe596cd826c3c89aef350131)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: actions/download-artifact
+      dependency-version: 7.0.0
+      dependency-type: direct:production
+      update-type: version-update:semver-major
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml     | 2 +-
+ .github/workflows/legacy.yml | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+commit b5aae87594502d543e8ac393847a6f091e9b8321
+Author: Jon Church <uuuu@example.com>
+Date:   Mon Jan 5 17:51:23 2026 -0500
+
+    doc: fix security.md link to point to security tab
+
+ Readme.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit b8fc000f3116237b2bcc0df41b5b999f95da37ae
+Author: Ulises Gascon <uuuuuuuuuuuuuuuuuu@example.com>
+Date:   Fri Jun 13 11:29:27 2025 +0200
+
+    docs: use global Security policy
+    
+    We should inherit https://github.com/expressjs/.github/blob/master/SECURITY.md directly.
+
+ SECURITY.md | 56 --------------------------------------------------------
+ 1 file changed, 56 deletions(-)
+
+commit c2fb76e99f7379b706a5510b4b2dd08a1b710b7b
+Author: Rick Markins <uuuuuu@example.com>
+Date:   Fri Dec 19 02:44:49 2025 -0700
+
+    docs: add @rxmarbles to triagers (#6953)
+
+ Readme.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit 9eb700151b688c5d6c9c26b8194220b45dbf12ce
+Author: ctcpip <uuuuuuuuuuuuuuuuuuu@example.com>
+Date:   Wed Dec 3 16:08:09 2025 -0600
+
+    📝 add note to history
+
+ History.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit dbac741a49a5a64336b70c06e85c2e2706e36336
+Author: Ulises Gascon <uuuuuuuuuuuuuuuuuu@example.com>
+Date:   Mon Dec 1 19:35:03 2025 +0100
+
+    5.2.1
+
+ History.md   | 5 +++++
+ package.json | 2 +-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+commit 697547cde621d8b0a47b4fff6e98b29337f8c980
+Author: Ulises Gascon <uuuuuuuuuuuuuuuuuu@example.com>
+Date:   Mon Dec 1 19:33:09 2025 +0100
+
+    Revert "sec: security patch for CVE-2024-51999"
+    
+    This reverts commit 2f64f68c37c64ae333e41ff38032d21860f22255.
+
+ lib/utils.js      |  2 +-
+ test/req.query.js | 91 ++-----------------------------------------------------
+ 2 files changed, 3 insertions(+), 90 deletions(-)
+
+commit 4007ad103ba29f6426b2ec9eccfb1ceb792682a8
+Author: Ulises Gascón <uuuuuuuuuuuuuuuuuu@example.com>
+Date:   Mon Dec 1 17:17:31 2025 +0100
+
+    Release: 5.2.0 (#6920)
+
+ History.md   | 6 ++++--
+ package.json | 2 +-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+commit 2f64f68c37c64ae333e41ff38032d21860f22255
+Author: Chris de Almeida <uuuuuuuuuuuuuuuuuuu@example.com>
+Date:   Mon Dec 1 10:12:41 2025 -0600
+
+    sec: security patch for CVE-2024-51999
+
+ lib/utils.js      |  2 +-
+ test/req.query.js | 91 +++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 90 insertions(+), 3 deletions(-)
+
+commit ed0ba3f1dc905d6b62eabf23bd383abcae4901ba
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Mon Dec 1 13:13:45 2025 +0100
+
+    build(deps): bump actions/checkout from 5.0.0 to 6.0.0 (#6928)
+    
+    Bumps [actions/checkout](https://github.com/actions/checkout) from 5.0.0 to 6.0.0.
+    - [Release notes](https://github.com/actions/checkout/releases)
+    - [Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/actions/checkout/compare/08c6903cd8c0fde910a37f88322edcfb5dd907a8...1af3b93b6815bc44a9784bd300feb67ff0d1eeb3)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: actions/checkout
+      dependency-version: 6.0.0
+      dependency-type: direct:production
+      update-type: version-update:semver-major
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml        | 6 +++---
+ .github/workflows/codeql.yml    | 2 +-
+ .github/workflows/legacy.yml    | 4 ++--
+ .github/workflows/scorecard.yml | 2 +-
+ 4 files changed, 7 insertions(+), 7 deletions(-)
+
+commit 8eace4603cb2547608578a4fbb259dc984216f71
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Mon Dec 1 13:12:52 2025 +0100
+
+    build(deps): bump github/codeql-action from 4.31.2 to 4.31.6 (#6929)
+    
+    Bumps [github/codeql-action](https://github.com/github/codeql-action) from 4.31.2 to 4.31.6.
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/0499de31b99561a6d14a36a5f662c2a54f91beee...fe4161a26a8629af62121b670040955b330f9af2)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: github/codeql-action
+      dependency-version: 4.31.6
+      dependency-type: direct:production
+      update-type: version-update:semver-patch
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/codeql.yml    | 4 ++--
+ .github/workflows/scorecard.yml | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 30bae810279b2ea162bed5b14ce6c35a110a87f5
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Mon Dec 1 13:12:08 2025 +0100
+
+    build(deps): bump coverallsapp/github-action from 2.3.6 to 2.3.7 (#6930)
+    
+    Bumps [coverallsapp/github-action](https://github.com/coverallsapp/github-action) from 2.3.6 to 2.3.7.
+    - [Release notes](https://github.com/coverallsapp/github-action/releases)
+    - [Commits](https://github.com/coverallsapp/github-action/compare/648a8eb78e6d50909eff900e4ec85cab4524a45b...5cbfd81b66ca5d10c19b062c04de0199c215fb6e)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: coverallsapp/github-action
+      dependency-version: 2.3.7
+      dependency-type: direct:production
+      update-type: version-update:semver-patch
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml     | 2 +-
+ .github/workflows/legacy.yml | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+commit 758d4355d45322b4c8cd347ebcefbf3b154c7e7f
+Author: Shivam Sharma <uuuuuuuu@example.com>
+Date:   Wed Nov 26 19:49:57 2025 +0530
+
+    deps: body-parser@^2.2.1 (#6922)
+    
+    Includes the security patch for CVE-2025-13466
+
+ History.md   | 5 +++++
+ package.json | 2 +-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+commit 77bcd5274a87047e5b3fe2f17f6c342db3909c53
+Author: Sebastian Beltran <uuuuuuuuu@example.com>
+Date:   Tue Nov 25 05:32:32 2025 -0500
+
+    docs: update emeritus triagers (#6890)
+    
+    * docs: update emeritus triagers
+    ---------
+    
+    Co-authored-by: Ulises Gascón <uuuuuuuuuuuuuuuuuu@example.com>
+
+ Readme.md | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+commit f33caf1f89a028f0ea98ff5a156a68e65a2eabdd
+Author: Sebastian Beltran <uuuuuuuuu@example.com>
+Date:   Mon Nov 24 22:32:28 2025 -0500
+
+    Nominate to @efekrskl for triage team (#6888)
+    
+    * Nominate to @efekrskl for triage team
+    
+    * Update Readme.md
+
+ Readme.md | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+commit 54af593b739ea44674e4a445efa15b8024f093da
+Author: TheMysterious <uuuuuuuuuuuuuuuuuuuuuuuuuuuu@example.com>
+Date:   Mon Nov 24 04:52:16 2025 +0500
+
+    refactor: use cached slice in app.listen (#6897)
+    
+    Signed-off-by: Tacit1 <uuuuuu@example.com>
+
+ lib/application.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 2551a7d8afd82e41b9282bd0235190a847a59f44
+Author: Phillip Barta <uuuuuuuuuuu@example.com>
+Date:   Tue Nov 18 10:42:56 2025 +0100
+
+    docs: switch badges from badgen.net to shields.io (#6900)
+
+ Readme.md | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+commit 4453d83ccaed5c80f0c10a23d01216eff612ee56
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Sat Nov 1 10:46:37 2025 +0100
+
+    build(deps): bump actions/upload-artifact from 4.6.2 to 5.0.0 (#6868)
+    
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml        | 2 +-
+ .github/workflows/legacy.yml    | 2 +-
+ .github/workflows/scorecard.yml | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+commit db507669ca5dc559309eabe4f6df03bb28345078
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Sat Nov 1 10:45:51 2025 +0100
+
+    build(deps): bump github/codeql-action from 3.30.5 to 4.31.2 (#6869)
+    
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/codeql.yml    | 4 ++--
+ .github/workflows/scorecard.yml | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 374fc1a0f9a8e4fe8e9c4993bf9f4814eff5bf9c
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Sat Nov 1 10:45:07 2025 +0100
+
+    build(deps): bump actions/setup-node from 5.0.0 to 6.0.0 (#6870)
+    
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml     | 4 ++--
+ .github/workflows/legacy.yml | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 1b196c8b82af8df18d40c66c30d958448ab5e2d1
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Sat Nov 1 10:44:12 2025 +0100
+
+    build(deps): bump actions/download-artifact from 5.0.0 to 6.0.0 (#6871)
+    
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml     | 2 +-
+ .github/workflows/legacy.yml | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+commit 64e7373d6976dd3ec32a92dbc31ff19700fe152a
+Author: Phillip Barta <uuuuuuuuuuu@example.com>
+Date:   Thu Oct 16 13:51:39 2025 +0200
+
+    ci: add node.js 25 to test matrix (#6843)
+
+ .github/workflows/ci.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit e4fb370ad8c2965783b997ac8bfcfad63648453c
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Fri Oct 3 14:44:02 2025 +0200
+
+    build(deps): bump actions/download-artifact from 4.3.0 to 5.0.0 (#6793)
+    
+    Bumps [actions/download-artifact](https://github.com/actions/download-artifact) from 4.3.0 to 5.0.0.
+    - [Release notes](https://github.com/actions/download-artifact/releases)
+    - [Commits](https://github.com/actions/download-artifact/compare/d3f86a106a0bac45b974a628896c90dbdf5c8093...634f93cb2916e3fdff6788551b99b062d0335ce0)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: actions/download-artifact
+      dependency-version: 5.0.0
+      dependency-type: direct:production
+      update-type: version-update:semver-major
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml     | 2 +-
+ .github/workflows/legacy.yml | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+commit 60d4c16cc992c80dc27763efa5362723b39ae00f
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Fri Oct 3 14:43:54 2025 +0200
+
+    build(deps): bump actions/setup-node from 4.4.0 to 5.0.0 (#6794)
+    
+    Bumps [actions/setup-node](https://github.com/actions/setup-node) from 4.4.0 to 5.0.0.
+    - [Release notes](https://github.com/actions/setup-node/releases)
+    - [Commits](https://github.com/actions/setup-node/compare/49933ea5288caeca8642d1e84afbd3f7d6820020...a0853c24544627f65ddf259abe73b1d18a591444)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: actions/setup-node
+      dependency-version: 5.0.0
+      dependency-type: direct:production
+      update-type: version-update:semver-major
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml     | 4 ++--
+ .github/workflows/legacy.yml | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 9e6760e186286f737b7211b46e705344b3ad5804
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Fri Oct 3 14:43:45 2025 +0200
+
+    build(deps): bump ossf/scorecard-action from 2.4.2 to 2.4.3 (#6795)
+    
+    Bumps [ossf/scorecard-action](https://github.com/ossf/scorecard-action) from 2.4.2 to 2.4.3.
+    - [Release notes](https://github.com/ossf/scorecard-action/releases)
+    - [Changelog](https://github.com/ossf/scorecard-action/blob/main/RELEASE.md)
+    - [Commits](https://github.com/ossf/scorecard-action/compare/05b42c624433fc40578a4040d5cf5e36ddca8cde...4eaacf0543bb3f2c246792bd56e8cdeffafb205a)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: ossf/scorecard-action
+      dependency-version: 2.4.3
+      dependency-type: direct:production
+      update-type: version-update:semver-patch
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/scorecard.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit ffa89f2ccfe45f7203aa52e9c5ee67ebd6d3a84e
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Fri Oct 3 14:40:08 2025 +0200
+
+    build(deps): bump github/codeql-action from 3.29.7 to 3.30.5 (#6796)
+    
+    Bumps [github/codeql-action](https://github.com/github/codeql-action) from 3.29.7 to 3.30.5.
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/51f77329afa6477de8c49fc9c7046c15b9a4e79d...3599b3baa15b485a2e49ef411a7a4bb2452e7f93)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: github/codeql-action
+      dependency-version: 3.30.5
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/codeql.yml    | 4 ++--
+ .github/workflows/scorecard.yml | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit b9b9f52b2f7c7642b2325320edf633ec44d189a1
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Fri Oct 3 14:34:25 2025 +0200
+
+    build(deps): bump actions/checkout from 4.2.2 to 5.0.0 (#6797)
+    
+    Bumps [actions/checkout](https://github.com/actions/checkout) from 4.2.2 to 5.0.0.
+    - [Release notes](https://github.com/actions/checkout/releases)
+    - [Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/actions/checkout/compare/11bd71901bbe5b1630ceea73d27597364c9af683...08c6903cd8c0fde910a37f88322edcfb5dd907a8)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: actions/checkout
+      dependency-version: 5.0.0
+      dependency-type: direct:production
+      update-type: version-update:semver-major
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/ci.yml        | 6 +++---
+ .github/workflows/codeql.yml    | 2 +-
+ .github/workflows/legacy.yml    | 4 ++--
+ .github/workflows/scorecard.yml | 2 +-
+ 4 files changed, 7 insertions(+), 7 deletions(-)
+
+commit 9a7afb2886247603ebd69a1c8ee5d2f29542a6c0
+Author: Jean Burellier <uuuuuuuuuuuuuuuuuuu@example.com>
+Date:   Thu Sep 25 07:20:45 2025 +0200
+
+    chore: remove history.md from being packaged on publish (#6780)
+
+ package.json | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit 2eb42059f33d9be6ead3bb813d05aa975283d592
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Sun Sep 14 09:39:32 2025 -0500
+
+    build(deps): bump github/codeql-action from 3.29.2 to 3.29.5 (#6675)
+    
+    Bumps [github/codeql-action](https://github.com/github/codeql-action) from 3.29.2 to 3.29.5.
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/181d5eefc20863364f96762470ba6f862bdef56b...51f77329afa6477de8c49fc9c7046c15b9a4e79d)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: github/codeql-action
+      dependency-version: 3.29.5
+      dependency-type: direct:production
+      update-type: version-update:semver-patch
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+    
+    Co-authored-by: bjohansebas <uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@example.com>
+
+ .github/workflows/codeql.yml    | 4 ++--
+ .github/workflows/scorecard.yml | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit aa907945cd1727483a888a0a6481f9f4861593f8
+Author: Shivam Sharma <uuuuuuuu@example.com>
+Date:   Fri Aug 22 12:42:09 2025 +0530
+
+    doc: update express app example (#6718)
+
+ Readme.md | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+commit 89f198c6a50ab0cb65b741767791dd1b647e3b2c
+Author: Sebastian Beltran <uuuuuuuuu@example.com>
+Date:   Thu Aug 21 10:05:29 2025 -0500
+
+    lib: use req.socket over deprecated req.connection (#6705)
+    
+    Signed-off-by: Sebastian Beltran <uuuuuuuuu@example.com>
+
+ lib/request.js       | 6 +++---
+ test/req.protocol.js | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+commit d9a62f983390da932c4f2e21e67a55fa33c164f4
+Author: Shivam Sharma <uuuuuuuu@example.com>
+Date:   Wed Aug 20 18:48:36 2025 +0530
+
+    chore: update git rules to ignore `yarn.lock` file (#6588)
+    
+    Co-authored-by: Ulises Gascón <uuuuuuuuuuuuuuuuuu@example.com>
+
+ .gitignore | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+commit 8f21493cc57dc32fe059d47abb4210d5b383cc31
+Author: Shivam Sharma <uuuuuuuu@example.com>
+Date:   Wed Aug 13 04:28:13 2025 +0530
+
+    lint: add --fix flag to automatic fix linting issue (#6644)
+    
+    * lint: add --fix flag to automatic fix linting issue
+    
+    * add dedicated lint script
+
+ package.json | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit 6616e39d4dbce495c83bc71501b627f454d1858f
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Tue Aug 5 20:24:48 2025 -0500
+
+    build(deps-dev): bump cookie-session from 2.1.0 to 2.1.1 (#6678)
+    
+    Bumps [cookie-session](https://github.com/expressjs/cookie-session) from 2.1.0 to 2.1.1.
+    - [Release notes](https://github.com/expressjs/cookie-session/releases)
+    - [Changelog](https://github.com/expressjs/cookie-session/blob/master/HISTORY.md)
+    - [Commits](https://github.com/expressjs/cookie-session/compare/v2.1.0...v2.1.1)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: cookie-session
+      dependency-version: 2.1.1
+      dependency-type: direct:development
+      update-type: version-update:semver-patch
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ package.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit ed64290e4a8a546be7b3fbe39edd4c3c03e46384
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Tue Aug 5 20:24:22 2025 -0500
+
+    build(deps-dev): bump morgan from 1.10.0 to 1.10.1 (#6679)
+    
+    Bumps [morgan](https://github.com/expressjs/morgan) from 1.10.0 to 1.10.1.
+    - [Release notes](https://github.com/expressjs/morgan/releases)
+    - [Changelog](https://github.com/expressjs/morgan/blob/master/HISTORY.md)
+    - [Commits](https://github.com/expressjs/morgan/compare/1.10.0...1.10.1)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: morgan
+      dependency-version: 1.10.1
+      dependency-type: direct:development
+      update-type: version-update:semver-patch
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ package.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit b52ff7ca60103673367b2e04c3b48cfd09751388
+Author: shubham oulkar <uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu@example.com>
+Date:   Wed Jul 30 19:11:53 2025 +0530
+
+    update contributing and COC links (#6601)
+
+ Readme.md | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+commit 9420cd3f9b5ee9ff5956db1173aff87eb7aa0316
+Author: Jon Church <uuuu@example.com>
+Date:   Mon Jul 21 19:14:33 2025 -0400
+
+    doc: fix the Contributing.md link (#6653)
+
+ Readme.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit ef5f2e13ef64a1575ce8c2d77b180d593644ccfa
+Author: Sebastian Beltran <uuuuuuuuu@example.com>
+Date:   Tue Jul 15 21:27:50 2025 -0500
+
+    ci: run CI when the markdown changes (#6632)
+
+ .github/workflows/ci.yml | 2 --
+ 1 file changed, 2 deletions(-)
+
+commit c5b8d55a6a941fb5f8c783f7734a32f40142c4d9
+Author: Sebastian Beltran <uuuuuuuuu@example.com>
+Date:   Mon Jul 14 22:18:10 2025 -0500
+
+    feat: add deprecation warnings for redirect arguments undefined (#6405)
+
+ lib/response.js | 13 +++++++++++++
+ package.json    |  1 +
+ 2 files changed, 14 insertions(+)
+
+commit 7a9311216adf81c49812eb8e645c4a3774424189
+Author: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Date:   Wed Jul 9 10:27:41 2025 +0200
+
+    build(deps): bump github/codeql-action from 3.28.18 to 3.29.2 (#6618)
+    
+    Bumps [github/codeql-action](https://github.com/github/codeql-action) from 3.28.18 to 3.29.2.
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/ff0a06e83cb2de871e5a09832bc6a81e7276941f...181d5eefc20863364f96762470ba6f862bdef56b)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: github/codeql-action
+      dependency-version: 3.29.2
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+    ...
+    
+    Signed-off-by: dependabot[bot] <uuuuuu@example.com>
+    Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+ .github/workflows/codeql.yml    | 4 ++--
+ .github/workflows/scorecard.yml | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit b0ed15b4525cd68d4a94d1a71d1a34da6f2961d3
+Author: mountdisk <uuuuuuuu@example.com>
+Date:   Fri Jul 4 23:47:31 2025 +0900
+
+    chore: fix typo (#6609)
+    
+    Signed-off-by: mountdisk <uuuuuuuu@example.com.>
+
+ test/res.append.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 3910323d09809f3b553af47ffd7b568d8dfd9fd6
+Author: Shivam Sharma <uuuuuuuu@example.com>
+Date:   Thu Jul 3 08:03:10 2025 +0530
+
+    chore: use node protocol for node builtin module (#6520)
+    
+    Co-authored-by: Sebastian Beltran <uuuuuuuuu@example.com>
+
+ lib/utils.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)

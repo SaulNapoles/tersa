@@ -1,0 +1,1150 @@
+total 637676
+drwxr-xr-x  2 root root       36864 Jan  2  1980 .
+drwxr-xr-x 12 root root        4096 Jan  2  1980 ..
+-rwxr-xr-x  1 root root          97 Oct 26 15:28 2to3-3.11
+lrwxrwxrwx  1 root root           1 Apr  8  2024 X11 -> .
+-rwxr-xr-x  1 root root     2064864 Jul 15 00:17 Xvfb
+-rwxr-xr-x  1 root root       55744 Aug 25 15:09 [
+lrwxrwxrwx  1 root root          25 Feb  1  2024 aclocal -> /etc/alternatives/aclocal
+-rwxr-xr-x  1 root root       36020 Feb  1  2024 aclocal-1.16
+-rwxr-xr-x  1 root root        4934 Aug  3  2024 activate-global-python-argcomplete
+-rwxr-xr-x  1 root root         359 Dec 19 13:57 add-apt-repository
+-rwxr-xr-x  1 root root       14720 Nov 23 19:53 addpart
+lrwxrwxrwx  1 root root          26 Dec 11 18:42 addr2line -> x86_64-linux-gnu-addr2line
+-rwxr-xr-x  1 root root     3836776 Jun 19  2025 age
+-rwxr-xr-x  1 root root     2105944 Jun 19  2025 age-keygen
+lrwxrwxrwx  1 root root          30 May 27  2024 amdgpu-arch-18 -> ../lib/llvm-18/bin/amdgpu-arch
+lrwxrwxrwx  1 root root          32 May 27  2024 analyze-build-18 -> ../lib/llvm-18/bin/analyze-build
+lrwxrwxrwx  1 root root          25 Mar 31  2024 animate -> /etc/alternatives/animate
+lrwxrwxrwx  1 root root          29 Mar 31  2024 animate-im6 -> /etc/alternatives/animate-im6
+-rwxr-xr-x  1 root root       14656 Mar 31  2024 animate-im6.q16
+-rwxr-xr-x  1 root root       18824 Nov  2 12:55 apt
+lrwxrwxrwx  1 root root          18 Jan  5  2026 apt-add-repository -> add-apt-repository
+-rwxr-xr-x  1 root root       88544 Nov  2 12:55 apt-cache
+-rwxr-xr-x  1 root root       27104 Nov  2 12:55 apt-cdrom
+-rwxr-xr-x  1 root root       31120 Nov  2 12:55 apt-config
+-rwxr-xr-x  1 root root       51680 Nov  2 12:55 apt-get
+-rwxr-xr-x  1 root root       28664 Nov  2 12:55 apt-key
+-rwxr-xr-x  1 root root       55776 Nov  2 12:55 apt-mark
+lrwxrwxrwx  1 root root          19 Dec 11 18:42 ar -> x86_64-linux-gnu-ar
+-rwxr-xr-x  1 root root       35336 Aug 25 15:09 arch
+lrwxrwxrwx  1 root root          19 Dec 11 18:42 as -> x86_64-linux-gnu-as
+lrwxrwxrwx  1 root root          17 Mar 30  2024 asan_symbolize -> asan_symbolize-18
+-rwxr-xr-x  1 root root       42995 May 27  2024 asan_symbolize-18
+-rwxr-xr-x  1 root root       15204 Jan 14  2023 autoconf
+-rwxr-xr-x  1 root root        9034 Jan 14  2023 autoheader
+-rwxr-xr-x  1 root root       33475 Jan 14  2023 autom4te
+lrwxrwxrwx  1 root root          26 Feb  1  2024 automake -> /etc/alternatives/automake
+-rwxr-xr-x  1 root root      262055 Feb  1  2024 automake-1.16
+-rwxr-xr-x  1 root root       26934 Jan 14  2023 autoreconf
+-rwxr-xr-x  1 root root       17177 Jan 14  2023 autoscan
+-rwxr-xr-x  1 root root       34017 Jan 14  2023 autoupdate
+lrwxrwxrwx  1 root root          21 Apr  8  2024 awk -> /etc/alternatives/awk
+-rwxr-xr-x  1 root root       55816 Aug 25 15:09 b2sum
+-rwxr-xr-x  1 root root       39432 Aug 25 15:09 base32
+-rwxr-xr-x  1 root root       39432 Aug 25 15:09 base64
+-rwxr-xr-x  1 root root       35336 Aug 25 15:09 basename
+-rwxr-xr-x  1 root root       47624 Aug 25 15:09 basenc
+-rwxr-xr-x  1 root root     1446024 Mar 31  2024 bash
+-rwxr-xr-x  1 root root        6988 Mar 31  2024 bashbug
+-rwxr-xr-x  1 root root       93000 Apr  8  2024 bc
+-rwxr-xr-x  1 root root       43272 Apr  8  2024 bdftopcf
+-rwxr-xr-x  1 root root       14488 Apr  8  2024 bdftruncate
+-rwxr-xr-x  1 root root      504656 Sep 16 13:14 bison
+-rwxr-xr-x  1 root root        4214 Sep 16 13:14 bison.yacc
+lrwxrwxrwx  1 root root          27 Mar 30  2024 bugpoint -> ../lib/llvm-18/bin/bugpoint
+lrwxrwxrwx  1 root root          27 May 27  2024 bugpoint-18 -> ../lib/llvm-18/bin/bugpoint
+-rwxr-xr-x  3 root root       39296 Aug 27 04:05 bunzip2
+-rwxr-xr-x  1 root root       96864 Oct 15 15:58 busctl
+-rwxr-xr-x  3 root root       39296 Aug 27 04:05 bzcat
+lrwxrwxrwx  1 root root           6 Aug 27 04:05 bzcmp -> bzdiff
+-rwxr-xr-x  1 root root        2225 Aug 27 04:05 bzdiff
+lrwxrwxrwx  1 root root           6 Aug 27 04:05 bzegrep -> bzgrep
+-rwxr-xr-x  1 root root        4893 Nov 27  2021 bzexe
+lrwxrwxrwx  1 root root           6 Aug 27 04:05 bzfgrep -> bzgrep
+-rwxr-xr-x  1 root root        3775 Aug 27 04:05 bzgrep
+-rwxr-xr-x  3 root root       39296 Aug 27 04:05 bzip2
+-rwxr-xr-x  1 root root       18736 Aug 27 04:05 bzip2recover
+lrwxrwxrwx  1 root root           6 Aug 27 04:05 bzless -> bzmore
+-rwxr-xr-x  1 root root        1297 Aug 27 04:05 bzmore
+lrwxrwxrwx  1 root root          21 Mar 30  2024 c++ -> /etc/alternatives/c++
+lrwxrwxrwx  1 root root          24 Dec 11 18:42 c++filt -> x86_64-linux-gnu-c++filt
+lrwxrwxrwx  1 root root          31 May 27  2024 c-index-test-18 -> ../lib/llvm-18/bin/c-index-test
+lrwxrwxrwx  1 root root          21 Nov 17  2020 c89 -> /etc/alternatives/c89
+-rwxr-xr-x  1 root root         428 Nov 17  2020 c89-gcc
+lrwxrwxrwx  1 root root          21 Nov 17  2020 c99 -> /etc/alternatives/c99
+-rwxr-xr-x  1 root root         454 Nov 17  2020 c99-gcc
+-rwxr-xr-x  1 root root        6841 Dec  1 22:55 c_rehash
+-rwxr-xr-x  1 root root       44669 Apr  8  2024 callgrind_annotate
+-rwxr-xr-x  1 root root       13033 Apr  8  2024 callgrind_control
+lrwxrwxrwx  1 root root           3 Aug 31 11:36 captoinfo -> tic
+-rwxr-xr-x  1 root root       39384 Aug 25 15:09 cat
+lrwxrwxrwx  1 root root          20 Jan 31  2024 cc -> /etc/alternatives/cc
+-rwxr-xr-x  1 root root      179048 Oct 20 23:09 certutil
+-rwxr-xr-x  1 root root       43583 Apr  8  2024 cg_annotate
+-rwxr-xr-x  1 root root       11630 Apr  8  2024 cg_diff
+-rwxr-xr-x  1 root root       10510 Apr  8  2024 cg_merge
+-rwxr-sr-x  1 root shadow     71832 Dec 16 18:32 chage
+-rwxr-xr-x  1 root root       14656 Apr 28  2024 chattr
+-rwxr-xr-x  1 root root       59912 Aug 25 15:09 chcon
+-rwsr-xr-x  1 root root       72504 Dec 16 18:32 chfn
+-rwxr-xr-x  1 root root       59912 Aug 25 15:09 chgrp
+-rwxr-xr-x  1 root root       14648 Oct 20 23:09 chktest
+-rwxr-xr-x  1 root root       55816 Aug 25 15:09 chmod
+-rwxr-xr-x  1 root root       22912 Nov 23 19:53 choom
+-rwxr-xr-x  1 root root       59912 Aug 25 15:09 chown
+-rwxr-xr-x  1 root root       31104 Nov 23 19:53 chrt
+-rwsr-xr-x  1 root root       44632 Dec 16 18:32 chsh
+-rwxr-xr-x  1 root root      104984 Aug 25 15:09 cksum
+lrwxrwxrwx  1 root root          24 Mar 30  2024 clang -> ../lib/llvm-18/bin/clang
+lrwxrwxrwx  1 root root          26 Mar 30  2024 clang++ -> ../lib/llvm-18/bin/clang++
+lrwxrwxrwx  1 root root          26 May 27  2024 clang++-18 -> ../lib/llvm-18/bin/clang++
+lrwxrwxrwx  1 root root          24 May 27  2024 clang-18 -> ../lib/llvm-18/bin/clang
+lrwxrwxrwx  1 root root          43 May 27  2024 clang-apply-replacements-18 -> ../lib/llvm-18/bin/clang-apply-replacements
+lrwxrwxrwx  1 root root          41 May 27  2024 clang-change-namespace-18 -> ../lib/llvm-18/bin/clang-change-namespace
+lrwxrwxrwx  1 root root          30 May 27  2024 clang-check-18 -> ../lib/llvm-18/bin/clang-check
+lrwxrwxrwx  1 root root          27 May 27  2024 clang-cl-18 -> ../lib/llvm-18/bin/clang-cl
+lrwxrwxrwx  1 root root          28 May 27  2024 clang-cpp-18 -> ../lib/llvm-18/bin/clang-cpp
+lrwxrwxrwx  1 root root          28 May 27  2024 clang-doc-18 -> ../lib/llvm-18/bin/clang-doc
+lrwxrwxrwx  1 root root          39 May 27  2024 clang-extdef-mapping-18 -> ../lib/llvm-18/bin/clang-extdef-mapping
+lrwxrwxrwx  1 root root          15 Mar 30  2024 clang-format -> clang-format-18
+lrwxrwxrwx  1 root root          31 May 27  2024 clang-format-18 -> ../lib/llvm-18/bin/clang-format
+lrwxrwxrwx  1 root root          20 Mar 30  2024 clang-format-diff -> clang-format-diff-18
+-rwxr-xr-x  1 root root        6273 May 27  2024 clang-format-diff-18
+lrwxrwxrwx  1 root root          40 May 27  2024 clang-include-cleaner-18 -> ../lib/llvm-18/bin/clang-include-cleaner
+lrwxrwxrwx  1 root root          38 May 27  2024 clang-include-fixer-18 -> ../lib/llvm-18/bin/clang-include-fixer
+lrwxrwxrwx  1 root root          39 May 27  2024 clang-linker-wrapper-18 -> ../lib/llvm-18/bin/clang-linker-wrapper
+lrwxrwxrwx  1 root root          29 May 27  2024 clang-move-18 -> ../lib/llvm-18/bin/clang-move
+lrwxrwxrwx  1 root root          40 May 27  2024 clang-offload-bundler-18 -> ../lib/llvm-18/bin/clang-offload-bundler
+lrwxrwxrwx  1 root root          41 May 27  2024 clang-offload-packager-18 -> ../lib/llvm-18/bin/clang-offload-packager
+lrwxrwxrwx  1 root root          31 May 27  2024 clang-pseudo-18 -> ../lib/llvm-18/bin/clang-pseudo
+lrwxrwxrwx  1 root root          30 May 27  2024 clang-query-18 -> ../lib/llvm-18/bin/clang-query
+lrwxrwxrwx  1 root root          33 May 27  2024 clang-refactor-18 -> ../lib/llvm-18/bin/clang-refactor
+lrwxrwxrwx  1 root root          31 May 27  2024 clang-rename-18 -> ../lib/llvm-18/bin/clang-rename
+lrwxrwxrwx  1 root root          39 May 27  2024 clang-reorder-fields-18 -> ../lib/llvm-18/bin/clang-reorder-fields
+lrwxrwxrwx  1 root root          29 May 27  2024 clang-repl-18 -> ../lib/llvm-18/bin/clang-repl
+lrwxrwxrwx  1 root root          34 May 27  2024 clang-scan-deps-18 -> ../lib/llvm-18/bin/clang-scan-deps
+lrwxrwxrwx  1 root root          31 May 27  2024 clang-tblgen-18 -> ../lib/llvm-18/bin/clang-tblgen
+lrwxrwxrwx  1 root root          29 Mar 30  2024 clang-tidy -> ../lib/llvm-18/bin/clang-tidy
+lrwxrwxrwx  1 root root          29 May 27  2024 clang-tidy-18 -> ../lib/llvm-18/bin/clang-tidy
+lrwxrwxrwx  1 root root          21 Mar 30  2024 clang-tidy-diff -> clang-tidy-diff-18.py
+lrwxrwxrwx  1 root root          45 May 27  2024 clang-tidy-diff-18.py -> ../lib/llvm-18/share/clang/clang-tidy-diff.py
+-rwxr-xr-x  1 root root       14656 Aug 31 11:36 clear
+-rwxr-xr-x  1 root root       14568 Mar 31  2024 clear_console
+lrwxrwxrwx  1 root root          37 Aug  9  2024 clusterdb -> ../share/postgresql-common/pg_wrapper
+-rwxr-xr-x  1 root root    11796472 Apr 15  2024 cmake
+-rwxr-xr-x  1 root root       43408 Aug 26 18:15 cmp
+-rwxr-xr-x  1 root root       47424 Oct 20 23:09 cmsutil
+-rwxr-xr-x  1 root root       39440 Aug 25 15:09 comm
+lrwxrwxrwx  1 root root          25 Mar 31  2024 compare -> /etc/alternatives/compare
+lrwxrwxrwx  1 root root          29 Mar 31  2024 compare-im6 -> /etc/alternatives/compare-im6
+-rwxr-xr-x  1 root root       14656 Mar 31  2024 compare-im6.q16
+lrwxrwxrwx  1 root root          27 Mar 31  2024 composite -> /etc/alternatives/composite
+lrwxrwxrwx  1 root root          31 Mar 31  2024 composite-im6 -> /etc/alternatives/composite-im6
+-rwxr-xr-x  1 root root       14656 Mar 31  2024 composite-im6.q16
+lrwxrwxrwx  1 root root          25 Mar 31  2024 conjure -> /etc/alternatives/conjure
+lrwxrwxrwx  1 root root          29 Mar 31  2024 conjure-im6 -> /etc/alternatives/conjure-im6
+-rwxr-xr-x  1 root root       14656 Mar 31  2024 conjure-im6.q16
+-rwxr-xr-x  1 root root    44410632 Dec 10 14:03 containerd
+-rwxr-xr-x  1 root root     8491832 Dec 10 14:03 containerd-shim-runc-v2
+lrwxrwxrwx  1 root root          25 Mar 31  2024 convert -> /etc/alternatives/convert
+lrwxrwxrwx  1 root root          29 Mar 31  2024 convert-im6 -> /etc/alternatives/convert-im6
+-rwxr-xr-x  1 root root       14656 Mar 31  2024 convert-im6.q16
+-rwxr-xr-x  1 root root       15375 Dec 17 12:41 corelist
+-rwxr-xr-x  1 root root      141848 Aug 25 15:09 cp
+-rwxr-xr-x  1 root root    12189752 Apr 15  2024 cpack
+-rwxr-xr-x  1 root root        8360 Dec 17 12:41 cpan
+-rwxr-xr-x  1 root root        8381 Dec 17 12:41 cpan5.38-x86_64-linux-gnu
+lrwxrwxrwx  1 root root           6 Jan 31  2024 cpp -> cpp-13
+lrwxrwxrwx  1 root root          23 Dec  9 13:00 cpp-13 -> x86_64-linux-gnu-cpp-13
+lrwxrwxrwx  1 root root          37 Aug  9  2024 createdb -> ../share/postgresql-common/pg_wrapper
+lrwxrwxrwx  1 root root          37 Aug  9  2024 createlang -> ../share/postgresql-common/pg_wrapper
+lrwxrwxrwx  1 root root          37 Aug  9  2024 createuser -> ../share/postgresql-common/pg_wrapper
+-rwxr-xr-x  1 root root       88472 Oct 20 23:09 crlutil
+-rwxr-xr-x  1 root root       51720 Aug 25 15:09 csplit
+-rwxr-xr-x  1 root root    13276728 Apr 15  2024 ctest
+-rwxr-xr-x  1 root root    26548096 Dec 10 14:03 ctr
+-rwxr-xr-x  1 root root      297288 Dec 17 15:11 curl
+-rwxr-xr-x  1 root root       39432 Aug 25 15:09 cut
+-rwxr-xr-x  1 root root      328808 Dec 14 16:38 cvtsudoers
+-rwxr-xr-x  1 root root      129784 Mar 31  2024 dash
+-rwxr-xr-x  1 root root      109064 Aug 25 15:09 date
+-rwxr-xr-x  1 root root       14632 Dec  3 18:59 dbus-cleanup-sockets
+-rwxr-xr-x  1 root root      236208 Dec  3 18:59 dbus-daemon
+-rwxr-xr-x  1 root root       26928 Dec  3 18:59 dbus-monitor
+-rwxr-xr-x  1 root root       14640 Dec  3 18:59 dbus-run-session
+-rwxr-xr-x  1 root root       31016 Dec  3 18:59 dbus-send
+-rwxr-xr-x  1 root root       14632 Dec  3 18:59 dbus-update-activation-environment
+-rwxr-xr-x  1 root root       14632 Dec  3 18:59 dbus-uuidgen
+-rwxr-xr-x  1 root root       72232 Aug 25 15:09 dd
+-rwxr-xr-x  1 root root       24358 Dec  6  2023 deb-systemd-helper
+-rwxr-xr-x  1 root root        7135 Dec  6  2023 deb-systemd-invoke
+-rwxr-xr-x  1 root root        2870 Apr 12  2024 debconf
+-rwxr-xr-x  1 root root       11846 Apr 12  2024 debconf-apt-progress
+-rwxr-xr-x  1 root root         623 Apr 12  2024 debconf-communicate
+-rwxr-xr-x  1 root root        1718 Apr 12  2024 debconf-copydb
+-rwxr-xr-x  1 root root         668 Apr 12  2024 debconf-escape
+-rwxr-xr-x  1 root root        3216 Apr 12  2024 debconf-set-selections
+-rwxr-xr-x  1 root root        1825 Apr 12  2024 debconf-show
+-rwxr-xr-x  1 root root       14720 Nov 23 19:53 delpart
+-rwxr-xr-x  1 root root       22920 Oct 20 23:09 derdump
+-rwxr-xr-x  1 root root       89168 Aug 25 15:09 df
+-rwxr-xr-x  1 root root        1836 Jan 31  2022 dh_autotools-dev_restoreconfig
+-rwxr-xr-x  1 root root        1850 Jan 31  2022 dh_autotools-dev_updateconfig
+-rwxr-xr-x  1 root root        9444 Dec 12  2023 dh_installxmlcatalogs
+lrwxrwxrwx  1 root root          27 May 27  2024 diagtool-18 -> ../lib/llvm-18/bin/diagtool
+-rwxr-xr-x  1 root root      137776 Aug 26 18:15 diff
+-rwxr-xr-x  1 root root       59920 Aug 26 18:15 diff3
+-rwxr-xr-x  1 root root      142312 Aug 25 15:09 dir
+-rwxr-xr-x  1 root root       47632 Aug 25 15:09 dircolors
+-rwxr-xr-x  1 root root      485136 Nov  6 04:52 dirmngr
+-rwxr-xr-x  1 root root       56240 Nov  6 04:52 dirmngr-client
+-rwxr-xr-x  1 root root       35208 Aug 25 15:09 dirname
+lrwxrwxrwx  1 root root          25 Mar 31  2024 display -> /etc/alternatives/display
+lrwxrwxrwx  1 root root          29 Mar 31  2024 display-im6 -> /etc/alternatives/display-im6
+-rwxr-xr-x  1 root root       14656 Mar 31  2024 display-im6.q16
+-rwxr-xr-x  1 root root       70288 Nov 23 19:53 dmesg
+lrwxrwxrwx  1 root root           8 Apr  8  2024 dnsdomainname -> hostname
+-rwxr-xr-x  1 root root    37945998 Dec 10 20:26 docker
+-rwxr-xr-x  1 root root     3145214 Dec 10 20:26 docker-proxy
+-rwxr-xr-x  1 root root   111585181 Dec 10 20:26 dockerd
+lrwxrwxrwx  1 root root           8 Apr  8  2024 domainname -> hostname
+-rwxr-xr-x  1 root root      318176 Nov 27 14:35 dpkg
+-rwxr-xr-x  1 root root       15202 Nov 27 14:35 dpkg-architecture
+-rwxr-xr-x  1 root root        1835 Nov 27 14:35 dpkg-buildapi
+-rwxr-xr-x  1 root root        8334 Nov 27 14:35 dpkg-buildflags
+-rwxr-xr-x  1 root root       35017 Nov 27 14:35 dpkg-buildpackage
+-rwxr-xr-x  1 root root        1928 Nov 27 14:35 dpkg-buildtree
+-rwxr-xr-x  1 root root        7624 Nov 27 14:35 dpkg-checkbuilddeps
+-rwxr-xr-x  1 root root      146000 Nov 27 14:35 dpkg-deb
+-rwxr-xr-x  1 root root        2783 Nov 27 14:35 dpkg-distaddfile
+-rwxr-xr-x  1 root root      121416 Nov 27 14:35 dpkg-divert
+-rwxr-xr-x  1 root root       18981 Nov 27 14:35 dpkg-genbuildinfo
+-rwxr-xr-x  1 root root       18353 Nov 27 14:35 dpkg-genchanges
+-rwxr-xr-x  1 root root       14630 Nov 27 14:35 dpkg-gencontrol
+-rwxr-xr-x  1 root root       10919 Nov 27 14:35 dpkg-gensymbols
+-rwxr-xr-x  1 root root       21205 Nov 27 14:35 dpkg-maintscript-helper
+-rwxr-xr-x  1 root root        9082 Nov 27 14:35 dpkg-mergechangelogs
+-rwxr-xr-x  1 root root        6772 Nov 27 14:35 dpkg-name
+-rwxr-xr-x  1 root root        4947 Nov 27 14:35 dpkg-parsechangelog
+-rwxr-xr-x  1 root root      137792 Nov 27 14:35 dpkg-query
+-rwxr-xr-x  1 root root        4185 Nov 27 14:35 dpkg-realpath
+-rwxr-xr-x  1 root root        8656 Nov 27 14:35 dpkg-scanpackages
+-rwxr-xr-x  1 root root        9320 Nov 27 14:35 dpkg-scansources
+-rwxr-xr-x  1 root root       32219 Nov 27 14:35 dpkg-shlibdeps
+-rwxr-xr-x  1 root root       23604 Nov 27 14:35 dpkg-source
+-rwxr-xr-x  1 root root      100896 Nov 27 14:35 dpkg-split
+-rwxr-xr-x  1 root root       51592 Nov 27 14:35 dpkg-statoverride
+-rwxr-xr-x  1 root root       43552 Nov 27 14:35 dpkg-trigger
+-rwxr-xr-x  1 root root        3256 Nov 27 14:35 dpkg-vendor
+lrwxrwxrwx  1 root root          37 Aug  9  2024 dropdb -> ../share/postgresql-common/pg_wrapper
+lrwxrwxrwx  1 root root          37 Aug  9  2024 droplang -> ../share/postgresql-common/pg_wrapper
+lrwxrwxrwx  1 root root          37 Aug  9  2024 dropuser -> ../share/postgresql-common/pg_wrapper
+lrwxrwxrwx  1 root root          27 Mar 30  2024 dsymutil -> ../lib/llvm-18/bin/dsymutil
+lrwxrwxrwx  1 root root          27 May 27  2024 dsymutil-18 -> ../lib/llvm-18/bin/dsymutil
+-rwxr-xr-x  1 root root      100872 Aug 25 15:09 du
+lrwxrwxrwx  1 root root          20 Dec 11 18:42 dwp -> x86_64-linux-gnu-dwp
+-rwxr-xr-x  1 root root       35208 Aug 25 15:09 echo
+lrwxrwxrwx  1 root root          24 Jun  3  2026 editor -> /etc/alternatives/editor
+-rwxr-xr-x  1 root root          41 Apr  8  2024 egrep
+lrwxrwxrwx  1 root root          24 Dec 11 18:42 elfedit -> x86_64-linux-gnu-elfedit
+-rwxr-xr-x  1 root root       41947 Dec 17 12:41 enc2xs
+-rwxr-xr-x  1 root root        3069 Dec 17 12:41 encguess
+-rwxr-xr-x  1 root root       48072 Aug 25 15:09 env
+lrwxrwxrwx  1 root root          20 Dec 16 01:39 ex -> /etc/alternatives/ex
+-rwxr-xr-x  1 root root       35360 Aug 25 15:09 expand
+-rwxr-sr-x  1 root shadow     27152 Dec 16 18:32 expiry
+-rwxr-xr-x  1 root root       43432 Aug 25 15:09 expr
+-rwxr-xr-x  1 root root       64008 Aug 25 15:09 factor
+-rwxr-xr-x  1 root root       22920 Dec 16 18:32 faillog
+-rwxr-xr-x  1 root root       27008 Nov 23 19:53 fallocate
+-rwxr-xr-x  1 root root       26936 Aug 25 15:09 false
+-rwxr-xr-x  1 root root       22912 Mar 31  2024 fc-cache
+-rwxr-xr-x  1 root root       18816 Mar 31  2024 fc-cat
+-rwxr-xr-x  1 root root       14720 Mar 31  2024 fc-conflist
+-rwxr-xr-x  1 root root       14720 Mar 31  2024 fc-list
+-rwxr-xr-x  1 root root       14720 Mar 31  2024 fc-match
+-rwxr-xr-x  1 root root       14720 Mar 31  2024 fc-pattern
+-rwxr-xr-x  1 root root       14720 Mar 31  2024 fc-query
+-rwxr-xr-x  1 root root       14720 Mar 31  2024 fc-scan
+-rwxr-xr-x  1 root root       14720 Mar 31  2024 fc-validate
+-rwxr-xr-x  1 root root      342488 Apr  5  2024 ffmpeg
+-rwxr-xr-x  1 root root      149984 Apr  5  2024 ffplay
+-rwxr-xr-x  1 root root      191888 Apr  5  2024 ffprobe
+-rwxr-xr-x  1 root root          41 Apr  8  2024 fgrep
+-rwxr-xr-x  1 root root       31336 Mar 31  2024 file
+-rwxr-xr-x  1 root root      204264 Apr  8  2024 find
+lrwxrwxrwx  1 root root          35 May 27  2024 find-all-symbols-18 -> ../lib/llvm-18/bin/find-all-symbols
+-rwxr-xr-x  1 root root       69280 Nov 23 19:53 findmnt
+-rwxr-xr-x  1 root root       23024 Nov 23 19:53 flock
+-rwxr-xr-x  1 root root       39432 Aug 25 15:09 fmt
+-rwxr-xr-x  1 root root       35336 Aug 25 15:09 fold
+-rwxr-xr-x  1 root root       39080 Apr  8  2024 fonttosfnt
+-rwxr-xr-x  1 root root       27008 Jul 13 14:43 free
+-rwxr-xr-x  1 root root       26928 Oct  2  2024 funzip
+-rwxr-xr-x  1 root root       40288 Mar 31  2024 fuser
+lrwxrwxrwx  1 root root          21 Dec 19 13:57 g++ -> /etc/alternatives/g++
+lrwxrwxrwx  1 root root          23 Dec  9 13:00 g++-13 -> x86_64-linux-gnu-g++-13
+-rwxr-xr-x  1 root root       22920 Sep 23 15:16 gapplication
+lrwxrwxrwx  1 root root          21 Dec 19 13:57 gcc -> /etc/alternatives/gcc
+lrwxrwxrwx  1 root root          23 Dec  9 13:00 gcc-13 -> x86_64-linux-gnu-gcc-13
+lrwxrwxrwx  1 root root           9 Jan 31  2024 gcc-ar -> gcc-ar-13
+lrwxrwxrwx  1 root root          26 Dec  9 13:00 gcc-ar-13 -> x86_64-linux-gnu-gcc-ar-13
+lrwxrwxrwx  1 root root           9 Jan 31  2024 gcc-nm -> gcc-nm-13
+lrwxrwxrwx  1 root root          26 Dec  9 13:00 gcc-nm-13 -> x86_64-linux-gnu-gcc-nm-13
+lrwxrwxrwx  1 root root          13 Jan 31  2024 gcc-ranlib -> gcc-ranlib-13
+lrwxrwxrwx  1 root root          30 Dec  9 13:00 gcc-ranlib-13 -> x86_64-linux-gnu-gcc-ranlib-13
+-rwxr-xr-x  1 root root        3511 Feb  5  2026 gcore
+lrwxrwxrwx  1 root root           7 Jan 31  2024 gcov -> gcov-13
+lrwxrwxrwx  1 root root          24 Dec  9 13:00 gcov-13 -> x86_64-linux-gnu-gcov-13
+lrwxrwxrwx  1 root root          12 Jan 31  2024 gcov-dump -> gcov-dump-13
+lrwxrwxrwx  1 root root          29 Dec  9 13:00 gcov-dump-13 -> x86_64-linux-gnu-gcov-dump-13
+lrwxrwxrwx  1 root root          12 Jan 31  2024 gcov-tool -> gcov-tool-13
+lrwxrwxrwx  1 root root          29 Dec  9 13:00 gcov-tool-13 -> x86_64-linux-gnu-gcov-tool-13
+-rwxr-xr-x  1 root root     8920528 Feb  5  2026 gdb
+-rwxr-xr-x  1 root root        4627 Feb  5  2026 gdb-add-index
+-rwxr-xr-x  1 root root         126 Feb  5  2026 gdbtui
+-rwxr-xr-x  1 root root       51592 Sep 23 15:16 gdbus
+-rwxr-xr-x  1 root root        2039 Sep 23 15:16 gdbus-codegen
+-rwxr-xr-x  1 root root       27072 Dec  2 18:34 gencat
+-rwxr-xr-x  1 root root       26992 Dec  2 18:34 getconf
+-rwxr-xr-x  1 root root       39648 Dec  2 18:34 getent
+-rwxr-xr-x  1 root root       22912 Nov 23 19:53 getopt
+lrwxrwxrwx  1 root root          54 Sep 23 15:16 gi-compile-repository -> ../lib/x86_64-linux-gnu/glib-2.0/gi-compile-repository
+lrwxrwxrwx  1 root root          53 Sep 23 15:16 gi-decompile-typelib -> ../lib/x86_64-linux-gnu/glib-2.0/gi-decompile-typelib
+lrwxrwxrwx  1 root root          51 Sep 23 15:16 gi-inspect-typelib -> ../lib/x86_64-linux-gnu/glib-2.0/gi-inspect-typelib
+-rwxr-xr-x  1 root root      104856 Sep 23 15:16 gio
+lrwxrwxrwx  1 root root          49 Sep 23 15:16 gio-querymodules -> ../lib/x86_64-linux-gnu/glib-2.0/gio-querymodules
+-rwxr-xr-x  1 root root     4066096 Jan  2  1980 git
+lrwxrwxrwx  1 root root          19 Mar 30  2024 git-clang-format -> git-clang-format-18
+lrwxrwxrwx  1 root root          35 May 27  2024 git-clang-format-18 -> ../lib/llvm-18/bin/git-clang-format
+-rwxr-xr-x  1 root root    13979772 Dec 19 13:57 git-lfs
+lrwxrwxrwx  1 root root           3 Nov 30 14:02 git-receive-pack -> git
+-rwxr-xr-x  1 root root      639808 Nov 30 14:02 git-shell
+lrwxrwxrwx  1 root root           3 Nov 30 14:02 git-upload-archive -> git
+lrwxrwxrwx  1 root root           3 Nov 30 14:02 git-upload-pack -> git
+-rwxr-xr-x  1 root root       51520 Sep 23 15:16 glib-compile-resources
+lrwxrwxrwx  1 root root          53 Sep 23 15:16 glib-compile-schemas -> ../lib/x86_64-linux-gnu/glib-2.0/glib-compile-schemas
+-rwxr-xr-x  1 root root       41104 Sep 23 15:16 glib-genmarshal
+-rwxr-xr-x  1 root root        5433 Sep 23 15:16 glib-gettextize
+-rwxr-xr-x  1 root root       31432 Sep 23 15:16 glib-mkenums
+lrwxrwxrwx  1 root root           4 Apr  8  2024 gmake -> make
+-rwxr-xr-x  1 root root       14656 Sep 23 15:16 gobject-query
+lrwxrwxrwx  1 root root          21 Dec 11 18:42 gold -> x86_64-linux-gnu-gold
+lrwxrwxrwx  1 root root          27 Dec 11 18:42 gp-archive -> x86_64-linux-gnu-gp-archive
+lrwxrwxrwx  1 root root          31 Dec 11 18:42 gp-collect-app -> x86_64-linux-gnu-gp-collect-app
+lrwxrwxrwx  1 root root          32 Dec 11 18:42 gp-display-html -> x86_64-linux-gnu-gp-display-html
+lrwxrwxrwx  1 root root          31 Dec 11 18:42 gp-display-src -> x86_64-linux-gnu-gp-display-src
+lrwxrwxrwx  1 root root          32 Dec 11 18:42 gp-display-text -> x86_64-linux-gnu-gp-display-text
+-rwsr-xr-x  1 root root       75928 Dec 16 18:32 gpasswd
+-rwxr-xr-x  1 root root     1147800 Nov  6 04:52 gpg
+-rwxr-xr-x  1 root root      366096 Nov  6 04:52 gpg-agent
+-rwxr-xr-x  1 root root       89400 Nov  6 04:52 gpg-connect-agent
+lrwxrwxrwx  1 root root           3 Nov  6 04:52 gpg2 -> gpg
+-rwxr-xr-x  1 root root      118128 Nov  6 04:52 gpgconf
+-rwxr-xr-x  1 root root       35200 Nov  6 04:52 gpgparsemail
+-rwxr-xr-x  1 root root      513400 Nov  6 04:52 gpgsm
+-rwxr-xr-x  1 root root       27256 Nov  6 04:52 gpgsplit
+-rwxr-xr-x  1 root root       69456 Nov  6 04:52 gpgtar
+-rwxr-xr-x  1 root root      310416 Nov  6 04:52 gpgv
+lrwxrwxrwx  1 root root          22 Dec 11 18:42 gprof -> x86_64-linux-gnu-gprof
+lrwxrwxrwx  1 root root          24 Dec 11 18:42 gprofng -> x86_64-linux-gnu-gprofng
+-rwxr-xr-x  1 root root      186824 Apr  8  2024 grep
+-rwxr-xr-x  1 root root       22840 Sep 23 15:16 gresource
+-rwxr-xr-x  1 root root       35336 Aug 25 15:09 groups
+-rwxr-xr-x  1 root root       31032 Sep 23 15:16 gsettings
+-rwxr-xr-x  1 root root       31056 Sep 23 15:16 gtester
+-rwxr-xr-x  1 root root       19091 Sep 23 15:16 gtester-report
+-rwxr-xr-x  1 root root       39496 Jan 27  2025 gtk-update-icon-cache
+-rwxr-xr-x  2 root root        2346 Jul  3 11:53 gunzip
+-rwxr-xr-x  1 root root        6480 Jul  3 11:53 gzexe
+-rwxr-xr-x  1 root root       93424 Jul  3 11:53 gzip
+-rwxr-xr-x  1 root root       29227 Dec 17 12:41 h2ph
+-rwxr-xr-x  1 root root       60934 Dec 17 12:41 h2xs
+-rwxr-xr-x  1 root root       47600 Nov 23 19:53 hardlink
+-rwxr-xr-x  1 root root       43528 Aug 25 15:09 head
+-rwxr-xr-x  1 root root        2514 Jun 15  2026 helpztags
+lrwxrwxrwx  1 root root          27 May 27  2024 hmaptool-18 -> ../lib/llvm-18/bin/hmaptool
+-rwxr-xr-x  1 root root       35336 Aug 25 15:09 hostid
+-rwxr-xr-x  1 root root       22760 Apr  8  2024 hostname
+-rwxr-xr-x  1 root root       31184 Oct 15 15:58 hostnamectl
+-rwxr-xr-x  1 root root       39248 Oct 20 23:09 httpserv
+lrwxrwxrwx  1 root root          48 May 27  2024 hwasan_symbolize-18 -> ../lib/llvm-18/lib/clang/18/bin/hwasan_symbolize
+lrwxrwxrwx  1 root root           7 Nov 23 19:53 i386 -> setarch
+-rwxr-xr-x  1 root root       68072 Dec  2 18:34 iconv
+-rwxr-xr-x  1 root root       39432 Aug 25 15:09 id
+lrwxrwxrwx  1 root root          26 Mar 31  2024 identify -> /etc/alternatives/identify
+lrwxrwxrwx  1 root root          30 Mar 31  2024 identify-im6 -> /etc/alternatives/identify-im6
+-rwxr-xr-x  1 root root       14656 Mar 31  2024 identify-im6.q16
+-rwxr-xr-x  1 root root        4183 Jan 14  2023 ifnames
+lrwxrwxrwx  1 root root          24 Mar 31  2024 import -> /etc/alternatives/import
+lrwxrwxrwx  1 root root          28 Mar 31  2024 import-im6 -> /etc/alternatives/import-im6
+-rwxr-xr-x  1 root root       14656 Mar 31  2024 import-im6.q16
+-rwxr-xr-x  1 root root       67968 Aug 31 11:36 infocmp
+lrwxrwxrwx  1 root root           3 Aug 31 11:36 infotocap -> tic
+-rwxr-xr-x  1 root root      145944 Aug 25 15:09 install
+-rwxr-xr-x  1 root root        4373 Dec 17 12:41 instmodsh
+lrwxrwxrwx  1 root root          34 May 27  2024 intercept-build-18 -> ../lib/llvm-18/bin/intercept-build
+-rwxr-xr-x  1 root root       18816 Nov 23 19:53 ionice
+-rwxr-xr-x  1 root root       22984 Nov 23 19:53 ipcmk
+-rwxr-xr-x  1 root root       18816 Nov 23 19:53 ipcrm
+-rwxr-xr-x  1 root root       39296 Nov 23 19:53 ipcs
+lrwxrwxrwx  1 root root          28 Apr  8  2024 iptables-xml -> ../sbin/xtables-legacy-multi
+-rwxr-xr-x  1 root root       14824 Mar 31  2024 ischroot
+lrwxrwxrwx  1 root root          21 Nov 18 05:03 jar -> /etc/alternatives/jar
+lrwxrwxrwx  1 root root          27 Nov 18 05:03 jarsigner -> /etc/alternatives/jarsigner
+lrwxrwxrwx  1 root root          22 Nov 18 05:03 java -> /etc/alternatives/java
+lrwxrwxrwx  1 root root          23 Nov 18 05:03 javac -> /etc/alternatives/javac
+lrwxrwxrwx  1 root root          25 Nov 18 05:03 javadoc -> /etc/alternatives/javadoc
+lrwxrwxrwx  1 root root          23 Nov 18 05:03 javap -> /etc/alternatives/javap
+lrwxrwxrwx  1 root root          22 Nov 18 05:03 jcmd -> /etc/alternatives/jcmd
+lrwxrwxrwx  1 root root          26 Nov 18 05:03 jconsole -> /etc/alternatives/jconsole
+lrwxrwxrwx  1 root root          21 Nov 18 05:03 jdb -> /etc/alternatives/jdb
+lrwxrwxrwx  1 root root          27 Nov 18 05:03 jdeprscan -> /etc/alternatives/jdeprscan
+lrwxrwxrwx  1 root root          23 Nov 18 05:03 jdeps -> /etc/alternatives/jdeps
+lrwxrwxrwx  1 root root          23 Nov 18 05:03 jexec -> /etc/alternatives/jexec
+lrwxrwxrwx  1 root root          21 Nov 18 05:03 jfr -> /etc/alternatives/jfr
+lrwxrwxrwx  1 root root          23 Nov 18 05:03 jhsdb -> /etc/alternatives/jhsdb
+lrwxrwxrwx  1 root root          24 Nov 18 05:03 jimage -> /etc/alternatives/jimage
+lrwxrwxrwx  1 root root          23 Nov 18 05:03 jinfo -> /etc/alternatives/jinfo
+lrwxrwxrwx  1 root root          23 Nov 18 05:03 jlink -> /etc/alternatives/jlink
+lrwxrwxrwx  1 root root          22 Nov 18 05:03 jmap -> /etc/alternatives/jmap
+lrwxrwxrwx  1 root root          22 Nov 18 05:03 jmod -> /etc/alternatives/jmod
+-rwxr-xr-x  1 root root       51760 Aug 25 15:09 join
+-rwxr-xr-x  1 root root       80800 Oct 15 15:58 journalctl
+lrwxrwxrwx  1 root root          26 Nov 18 05:03 jpackage -> /etc/alternatives/jpackage
+lrwxrwxrwx  1 root root          21 Nov 18 05:03 jps -> /etc/alternatives/jps
+-rwxr-xr-x  1 root root       30872 Nov 30 06:15 jq
+lrwxrwxrwx  1 root root          28 Nov 18 05:03 jrunscript -> /etc/alternatives/jrunscript
+lrwxrwxrwx  1 root root          24 Nov 18 05:03 jshell -> /etc/alternatives/jshell
+-rwxr-xr-x  1 root root        4992 Dec 17 12:41 json_pp
+lrwxrwxrwx  1 root root          24 Nov 18 05:03 jstack -> /etc/alternatives/jstack
+lrwxrwxrwx  1 root root          23 Nov 18 05:03 jstat -> /etc/alternatives/jstat
+lrwxrwxrwx  1 root root          24 Nov 18 05:03 jstatd -> /etc/alternatives/jstatd
+lrwxrwxrwx  1 root root          28 Nov 18 05:03 jwebserver -> /etc/alternatives/jwebserver
+-rwxr-xr-x  1 root root       64336 Nov  6 04:52 kbxutil
+-rwxr-xr-x  1 root root       55984 Oct 15 15:58 kernel-install
+lrwxrwxrwx  1 root root          25 Nov 18 05:03 keytool -> /etc/alternatives/keytool
+-rwxr-xr-x  1 root root       22912 Jul 13 14:43 kill
+-rwxr-xr-x  1 root root       32096 Mar 31  2024 killall
+-rwxr-xr-x  1 root root       35200 Nov 23 19:53 last
+lrwxrwxrwx  1 root root           4 Nov 23 19:53 lastb -> last
+-rwxr-xr-x  1 root root       28456 Dec 16 18:32 lastlog
+-rwxr-xr-x  1 root root        7784 Jan 27  2023 lcf
+lrwxrwxrwx  1 root root          19 Dec 11 18:42 ld -> x86_64-linux-gnu-ld
+lrwxrwxrwx  1 root root          23 Dec 11 18:42 ld.bfd -> x86_64-linux-gnu-ld.bfd
+lrwxrwxrwx  1 root root          24 Dec 11 18:42 ld.gold -> x86_64-linux-gnu-ld.gold
+lrwxrwxrwx  1 root root           9 Mar 30  2024 ld.lld -> ld.lld-18
+lrwxrwxrwx  1 root root          25 May 27  2024 ld.lld-18 -> ../lib/llvm-18/bin/ld.lld
+lrwxrwxrwx  1 root root          29 Dec  2 18:34 ld.so -> ../lib64/ld-linux-x86-64.so.2
+lrwxrwxrwx  1 root root          27 May 27  2024 ld64.lld-18 -> ../lib/llvm-18/bin/ld64.lld
+-rwxr-xr-x  1 root root        5383 Dec  2 18:34 ldd
+-rwxr-xr-x  1 root root      194952 Apr 28  2024 less
+-rwxr-xr-x  1 root root       14656 Apr 28  2024 lessecho
+lrwxrwxrwx  1 root root           8 Apr 28  2024 lessfile -> lesspipe
+-rwxr-xr-x  1 root root       24272 Apr 28  2024 lesskey
+-rwxr-xr-x  1 root root        9047 Feb 12  2023 lesspipe
+-rwxr-xr-x  1 root root       15778 Dec 17 12:41 libnetcfg
+lrwxrwxrwx  1 root root          15 Oct  5 21:37 libpng-config -> libpng16-config
+-rwxr-xr-x  1 root root        2471 Oct  5 21:37 libpng16-config
+lrwxrwxrwx  1 root root          34 Sep 28 08:35 libreoffice -> ../lib/libreoffice/program/soffice
+-rwxr-xr-x  1 root root      136308 Apr  8  2024 libtoolize
+-rwxr-xr-x  1 root root       35336 Aug 25 15:09 link
+lrwxrwxrwx  1 root root           7 Nov 23 19:53 linux32 -> setarch
+lrwxrwxrwx  1 root root           7 Nov 23 19:53 linux64 -> setarch
+lrwxrwxrwx  1 root root          22 Mar 30  2024 llc -> ../lib/llvm-18/bin/llc
+lrwxrwxrwx  1 root root          22 May 27  2024 llc-18 -> ../lib/llvm-18/bin/llc
+lrwxrwxrwx  1 root root           6 Mar 30  2024 lld -> lld-18
+lrwxrwxrwx  1 root root          22 May 27  2024 lld-18 -> ../lib/llvm-18/bin/lld
+lrwxrwxrwx  1 root root          11 Mar 30  2024 lld-link -> lld-link-18
+lrwxrwxrwx  1 root root          27 May 27  2024 lld-link-18 -> ../lib/llvm-18/bin/lld-link
+lrwxrwxrwx  1 root root           7 Mar 30  2024 lldb -> lldb-18
+lrwxrwxrwx  1 root root          23 May 27  2024 lldb-18 -> ../lib/llvm-18/bin/lldb
+lrwxrwxrwx  1 root root          17 Mar 30  2024 lldb-argdumper -> lldb-argdumper-18
+lrwxrwxrwx  1 root root          33 May 27  2024 lldb-argdumper-18 -> ../lib/llvm-18/bin/lldb-argdumper
+lrwxrwxrwx  1 root root          27 May 27  2024 lldb-dap-18 -> ../lib/llvm-18/bin/lldb-dap
+lrwxrwxrwx  1 root root          29 May 27  2024 lldb-instr-18 -> ../lib/llvm-18/bin/lldb-instr
+lrwxrwxrwx  1 root root          14 Mar 30  2024 lldb-server -> lldb-server-18
+lrwxrwxrwx  1 root root          30 May 27  2024 lldb-server-18 -> ../lib/llvm-18/bin/lldb-server
+lrwxrwxrwx  1 root root          22 Mar 30  2024 lli -> ../lib/llvm-18/bin/lli
+lrwxrwxrwx  1 root root          22 May 27  2024 lli-18 -> ../lib/llvm-18/bin/lli
+lrwxrwxrwx  1 root root          35 May 27  2024 lli-child-target-18 -> ../lib/llvm-18/bin/lli-child-target
+lrwxrwxrwx  1 root root          38 Mar 30  2024 llvm-PerfectShuffle -> ../lib/llvm-18/bin/llvm-PerfectShuffle
+lrwxrwxrwx  1 root root          38 May 27  2024 llvm-PerfectShuffle-18 -> ../lib/llvm-18/bin/llvm-PerfectShuffle
+lrwxrwxrwx  1 root root          33 Mar 30  2024 llvm-addr2line -> ../lib/llvm-18/bin/llvm-addr2line
+lrwxrwxrwx  1 root root          33 May 27  2024 llvm-addr2line-18 -> ../lib/llvm-18/bin/llvm-addr2line
+lrwxrwxrwx  1 root root          26 Mar 30  2024 llvm-ar -> ../lib/llvm-18/bin/llvm-ar
+lrwxrwxrwx  1 root root          26 May 27  2024 llvm-ar-18 -> ../lib/llvm-18/bin/llvm-ar
+lrwxrwxrwx  1 root root          26 Mar 30  2024 llvm-as -> ../lib/llvm-18/bin/llvm-as
+lrwxrwxrwx  1 root root          26 May 27  2024 llvm-as-18 -> ../lib/llvm-18/bin/llvm-as
+lrwxrwxrwx  1 root root          34 Mar 30  2024 llvm-bcanalyzer -> ../lib/llvm-18/bin/llvm-bcanalyzer
+lrwxrwxrwx  1 root root          34 May 27  2024 llvm-bcanalyzer-18 -> ../lib/llvm-18/bin/llvm-bcanalyzer
+lrwxrwxrwx  1 root root          37 May 27  2024 llvm-bitcode-strip-18 -> ../lib/llvm-18/bin/llvm-bitcode-strip
+lrwxrwxrwx  1 root root          30 Mar 30  2024 llvm-c-test -> ../lib/llvm-18/bin/llvm-c-test
+lrwxrwxrwx  1 root root          30 May 27  2024 llvm-c-test-18 -> ../lib/llvm-18/bin/llvm-c-test
+lrwxrwxrwx  1 root root          27 Mar 30  2024 llvm-cat -> ../lib/llvm-18/bin/llvm-cat
+lrwxrwxrwx  1 root root          27 May 27  2024 llvm-cat-18 -> ../lib/llvm-18/bin/llvm-cat
+lrwxrwxrwx  1 root root          34 Mar 30  2024 llvm-cfi-verify -> ../lib/llvm-18/bin/llvm-cfi-verify
+lrwxrwxrwx  1 root root          34 May 27  2024 llvm-cfi-verify-18 -> ../lib/llvm-18/bin/llvm-cfi-verify
+lrwxrwxrwx  1 root root          30 Mar 30  2024 llvm-config -> ../lib/llvm-18/bin/llvm-config
+lrwxrwxrwx  1 root root          30 May 27  2024 llvm-config-18 -> ../lib/llvm-18/bin/llvm-config
+lrwxrwxrwx  1 root root          27 Mar 30  2024 llvm-cov -> ../lib/llvm-18/bin/llvm-cov
+lrwxrwxrwx  1 root root          27 May 27  2024 llvm-cov-18 -> ../lib/llvm-18/bin/llvm-cov
+lrwxrwxrwx  1 root root          30 Mar 30  2024 llvm-cvtres -> ../lib/llvm-18/bin/llvm-cvtres
+lrwxrwxrwx  1 root root          30 May 27  2024 llvm-cvtres-18 -> ../lib/llvm-18/bin/llvm-cvtres
+lrwxrwxrwx  1 root root          31 Mar 30  2024 llvm-cxxdump -> ../lib/llvm-18/bin/llvm-cxxdump
+lrwxrwxrwx  1 root root          31 May 27  2024 llvm-cxxdump-18 -> ../lib/llvm-18/bin/llvm-cxxdump
+lrwxrwxrwx  1 root root          31 Mar 30  2024 llvm-cxxfilt -> ../lib/llvm-18/bin/llvm-cxxfilt
+lrwxrwxrwx  1 root root          31 May 27  2024 llvm-cxxfilt-18 -> ../lib/llvm-18/bin/llvm-cxxfilt
+lrwxrwxrwx  1 root root          30 May 27  2024 llvm-cxxmap-18 -> ../lib/llvm-18/bin/llvm-cxxmap
+lrwxrwxrwx  1 root root          42 May 27  2024 llvm-debuginfo-analyzer-18 -> ../lib/llvm-18/bin/llvm-debuginfo-analyzer
+lrwxrwxrwx  1 root root          34 May 27  2024 llvm-debuginfod-18 -> ../lib/llvm-18/bin/llvm-debuginfod
+lrwxrwxrwx  1 root root          39 May 27  2024 llvm-debuginfod-find-18 -> ../lib/llvm-18/bin/llvm-debuginfod-find
+lrwxrwxrwx  1 root root          28 Mar 30  2024 llvm-diff -> ../lib/llvm-18/bin/llvm-diff
+lrwxrwxrwx  1 root root          28 May 27  2024 llvm-diff-18 -> ../lib/llvm-18/bin/llvm-diff
+lrwxrwxrwx  1 root root          27 Mar 30  2024 llvm-dis -> ../lib/llvm-18/bin/llvm-dis
+lrwxrwxrwx  1 root root          27 May 27  2024 llvm-dis-18 -> ../lib/llvm-18/bin/llvm-dis
+lrwxrwxrwx  1 root root          31 Mar 30  2024 llvm-dlltool -> ../lib/llvm-18/bin/llvm-dlltool
+lrwxrwxrwx  1 root root          31 May 27  2024 llvm-dlltool-18 -> ../lib/llvm-18/bin/llvm-dlltool
+lrwxrwxrwx  1 root root          33 Mar 30  2024 llvm-dwarfdump -> ../lib/llvm-18/bin/llvm-dwarfdump
+lrwxrwxrwx  1 root root          33 May 27  2024 llvm-dwarfdump-18 -> ../lib/llvm-18/bin/llvm-dwarfdump
+lrwxrwxrwx  1 root root          33 May 27  2024 llvm-dwarfutil-18 -> ../lib/llvm-18/bin/llvm-dwarfutil
+lrwxrwxrwx  1 root root          27 Mar 30  2024 llvm-dwp -> ../lib/llvm-18/bin/llvm-dwp
+lrwxrwxrwx  1 root root          27 May 27  2024 llvm-dwp-18 -> ../lib/llvm-18/bin/llvm-dwp
+lrwxrwxrwx  1 root root          32 Mar 30  2024 llvm-exegesis -> ../lib/llvm-18/bin/llvm-exegesis
+lrwxrwxrwx  1 root root          32 May 27  2024 llvm-exegesis-18 -> ../lib/llvm-18/bin/llvm-exegesis
+lrwxrwxrwx  1 root root          31 Mar 30  2024 llvm-extract -> ../lib/llvm-18/bin/llvm-extract
+lrwxrwxrwx  1 root root          31 May 27  2024 llvm-extract-18 -> ../lib/llvm-18/bin/llvm-extract
+lrwxrwxrwx  1 root root          32 May 27  2024 llvm-gsymutil-18 -> ../lib/llvm-18/bin/llvm-gsymutil
+lrwxrwxrwx  1 root root          27 May 27  2024 llvm-ifs-18 -> ../lib/llvm-18/bin/llvm-ifs
+lrwxrwxrwx  1 root root          41 May 27  2024 llvm-install-name-tool-18 -> ../lib/llvm-18/bin/llvm-install-name-tool
+lrwxrwxrwx  1 root root          31 May 27  2024 llvm-jitlink-18 -> ../lib/llvm-18/bin/llvm-jitlink
+lrwxrwxrwx  1 root root          40 May 27  2024 llvm-jitlink-executor-18 -> ../lib/llvm-18/bin/llvm-jitlink-executor
+lrwxrwxrwx  1 root root          27 Mar 30  2024 llvm-lib -> ../lib/llvm-18/bin/llvm-lib
+lrwxrwxrwx  1 root root          27 May 27  2024 llvm-lib-18 -> ../lib/llvm-18/bin/llvm-lib
+lrwxrwxrwx  1 root root          38 May 27  2024 llvm-libtool-darwin-18 -> ../lib/llvm-18/bin/llvm-libtool-darwin
+lrwxrwxrwx  1 root root          28 Mar 30  2024 llvm-link -> ../lib/llvm-18/bin/llvm-link
+lrwxrwxrwx  1 root root          28 May 27  2024 llvm-link-18 -> ../lib/llvm-18/bin/llvm-link
+lrwxrwxrwx  1 root root          28 May 27  2024 llvm-lipo-18 -> ../lib/llvm-18/bin/llvm-lipo
+lrwxrwxrwx  1 root root          27 Mar 30  2024 llvm-lto -> ../lib/llvm-18/bin/llvm-lto
+lrwxrwxrwx  1 root root          27 May 27  2024 llvm-lto-18 -> ../lib/llvm-18/bin/llvm-lto
+lrwxrwxrwx  1 root root          28 Mar 30  2024 llvm-lto2 -> ../lib/llvm-18/bin/llvm-lto2
+lrwxrwxrwx  1 root root          28 May 27  2024 llvm-lto2-18 -> ../lib/llvm-18/bin/llvm-lto2
+lrwxrwxrwx  1 root root          26 Mar 30  2024 llvm-mc -> ../lib/llvm-18/bin/llvm-mc
+lrwxrwxrwx  1 root root          26 May 27  2024 llvm-mc-18 -> ../lib/llvm-18/bin/llvm-mc
+lrwxrwxrwx  1 root root          27 Mar 30  2024 llvm-mca -> ../lib/llvm-18/bin/llvm-mca
+lrwxrwxrwx  1 root root          27 May 27  2024 llvm-mca-18 -> ../lib/llvm-18/bin/llvm-mca
+lrwxrwxrwx  1 root root          26 May 27  2024 llvm-ml-18 -> ../lib/llvm-18/bin/llvm-ml
+lrwxrwxrwx  1 root root          34 Mar 30  2024 llvm-modextract -> ../lib/llvm-18/bin/llvm-modextract
+lrwxrwxrwx  1 root root          34 May 27  2024 llvm-modextract-18 -> ../lib/llvm-18/bin/llvm-modextract
+lrwxrwxrwx  1 root root          26 Mar 30  2024 llvm-mt -> ../lib/llvm-18/bin/llvm-mt
+lrwxrwxrwx  1 root root          26 May 27  2024 llvm-mt-18 -> ../lib/llvm-18/bin/llvm-mt
+lrwxrwxrwx  1 root root          26 Mar 30  2024 llvm-nm -> ../lib/llvm-18/bin/llvm-nm
+lrwxrwxrwx  1 root root          26 May 27  2024 llvm-nm-18 -> ../lib/llvm-18/bin/llvm-nm
+lrwxrwxrwx  1 root root          31 Mar 30  2024 llvm-objcopy -> ../lib/llvm-18/bin/llvm-objcopy
+lrwxrwxrwx  1 root root          31 May 27  2024 llvm-objcopy-18 -> ../lib/llvm-18/bin/llvm-objcopy
+lrwxrwxrwx  1 root root          31 Mar 30  2024 llvm-objdump -> ../lib/llvm-18/bin/llvm-objdump
+lrwxrwxrwx  1 root root          31 May 27  2024 llvm-objdump-18 -> ../lib/llvm-18/bin/llvm-objdump
+lrwxrwxrwx  1 root root          34 Mar 30  2024 llvm-opt-report -> ../lib/llvm-18/bin/llvm-opt-report
+lrwxrwxrwx  1 root root          34 May 27  2024 llvm-opt-report-18 -> ../lib/llvm-18/bin/llvm-opt-report
+lrwxrwxrwx  1 root root          29 May 27  2024 llvm-otool-18 -> ../lib/llvm-18/bin/llvm-otool
+lrwxrwxrwx  1 root root          31 Mar 30  2024 llvm-pdbutil -> ../lib/llvm-18/bin/llvm-pdbutil
+lrwxrwxrwx  1 root root          31 May 27  2024 llvm-pdbutil-18 -> ../lib/llvm-18/bin/llvm-pdbutil
+lrwxrwxrwx  1 root root          32 Mar 30  2024 llvm-profdata -> ../lib/llvm-18/bin/llvm-profdata
+lrwxrwxrwx  1 root root          32 May 27  2024 llvm-profdata-18 -> ../lib/llvm-18/bin/llvm-profdata
+lrwxrwxrwx  1 root root          31 May 27  2024 llvm-profgen-18 -> ../lib/llvm-18/bin/llvm-profgen
+lrwxrwxrwx  1 root root          30 Mar 30  2024 llvm-ranlib -> ../lib/llvm-18/bin/llvm-ranlib
+lrwxrwxrwx  1 root root          30 May 27  2024 llvm-ranlib-18 -> ../lib/llvm-18/bin/llvm-ranlib
+lrwxrwxrwx  1 root root          26 Mar 30  2024 llvm-rc -> ../lib/llvm-18/bin/llvm-rc
+lrwxrwxrwx  1 root root          26 May 27  2024 llvm-rc-18 -> ../lib/llvm-18/bin/llvm-rc
+lrwxrwxrwx  1 root root          31 Mar 30  2024 llvm-readelf -> ../lib/llvm-18/bin/llvm-readelf
+lrwxrwxrwx  1 root root          31 May 27  2024 llvm-readelf-18 -> ../lib/llvm-18/bin/llvm-readelf
+lrwxrwxrwx  1 root root          31 Mar 30  2024 llvm-readobj -> ../lib/llvm-18/bin/llvm-readobj
+lrwxrwxrwx  1 root root          31 May 27  2024 llvm-readobj-18 -> ../lib/llvm-18/bin/llvm-readobj
+lrwxrwxrwx  1 root root          32 May 27  2024 llvm-readtapi-18 -> ../lib/llvm-18/bin/llvm-readtapi
+lrwxrwxrwx  1 root root          30 Mar 30  2024 llvm-reduce -> ../lib/llvm-18/bin/llvm-reduce
+lrwxrwxrwx  1 root root          30 May 27  2024 llvm-reduce-18 -> ../lib/llvm-18/bin/llvm-reduce
+lrwxrwxrwx  1 root root          34 May 27  2024 llvm-remarkutil-18 -> ../lib/llvm-18/bin/llvm-remarkutil
+lrwxrwxrwx  1 root root          30 Mar 30  2024 llvm-rtdyld -> ../lib/llvm-18/bin/llvm-rtdyld
+lrwxrwxrwx  1 root root          30 May 27  2024 llvm-rtdyld-18 -> ../lib/llvm-18/bin/llvm-rtdyld
+lrwxrwxrwx  1 root root          27 May 27  2024 llvm-sim-18 -> ../lib/llvm-18/bin/llvm-sim
+lrwxrwxrwx  1 root root          28 Mar 30  2024 llvm-size -> ../lib/llvm-18/bin/llvm-size
+lrwxrwxrwx  1 root root          28 May 27  2024 llvm-size-18 -> ../lib/llvm-18/bin/llvm-size
+lrwxrwxrwx  1 root root          29 Mar 30  2024 llvm-split -> ../lib/llvm-18/bin/llvm-split
+lrwxrwxrwx  1 root root          29 May 27  2024 llvm-split-18 -> ../lib/llvm-18/bin/llvm-split
+lrwxrwxrwx  1 root root          30 Mar 30  2024 llvm-stress -> ../lib/llvm-18/bin/llvm-stress
+lrwxrwxrwx  1 root root          30 May 27  2024 llvm-stress-18 -> ../lib/llvm-18/bin/llvm-stress
+lrwxrwxrwx  1 root root          31 Mar 30  2024 llvm-strings -> ../lib/llvm-18/bin/llvm-strings
+lrwxrwxrwx  1 root root          31 May 27  2024 llvm-strings-18 -> ../lib/llvm-18/bin/llvm-strings
+lrwxrwxrwx  1 root root          29 Mar 30  2024 llvm-strip -> ../lib/llvm-18/bin/llvm-strip
+lrwxrwxrwx  1 root root          29 May 27  2024 llvm-strip-18 -> ../lib/llvm-18/bin/llvm-strip
+lrwxrwxrwx  1 root root          34 Mar 30  2024 llvm-symbolizer -> ../lib/llvm-18/bin/llvm-symbolizer
+lrwxrwxrwx  1 root root          34 May 27  2024 llvm-symbolizer-18 -> ../lib/llvm-18/bin/llvm-symbolizer
+lrwxrwxrwx  1 root root          30 Mar 30  2024 llvm-tblgen -> ../lib/llvm-18/bin/llvm-tblgen
+lrwxrwxrwx  1 root root          30 May 27  2024 llvm-tblgen-18 -> ../lib/llvm-18/bin/llvm-tblgen
+lrwxrwxrwx  1 root root          35 May 27  2024 llvm-tli-checker-18 -> ../lib/llvm-18/bin/llvm-tli-checker
+lrwxrwxrwx  1 root root          31 Mar 30  2024 llvm-undname -> ../lib/llvm-18/bin/llvm-undname
+lrwxrwxrwx  1 root root          31 May 27  2024 llvm-undname-18 -> ../lib/llvm-18/bin/llvm-undname
+lrwxrwxrwx  1 root root          31 May 27  2024 llvm-windres-18 -> ../lib/llvm-18/bin/llvm-windres
+lrwxrwxrwx  1 root root          28 Mar 30  2024 llvm-xray -> ../lib/llvm-18/bin/llvm-xray
+lrwxrwxrwx  1 root root          28 May 27  2024 llvm-xray-18 -> ../lib/llvm-18/bin/llvm-xray
+-rwxr-xr-x  1 root root       55816 Aug 25 15:09 ln
+-rwxr-xr-x  1 root root          59 Sep 28 08:35 localc
+-rwxr-xr-x  1 root root       50824 Dec  2 18:34 locale
+-rwxr-xr-x  1 root root       14488 Sep  6 14:29 locale-check
+-rwxr-xr-x  1 root root       27080 Oct 15 15:58 localectl
+-rwxr-xr-x  1 root root      326752 Dec  2 18:34 localedef
+-rwxr-xr-x  1 root root          59 Sep 28 08:35 lodraw
+-rwxr-xr-x  1 root root          53 Sep 28 08:35 loffice
+-rwxr-xr-x  1 root root          64 Sep 28 08:35 lofromtemplate
+-rwxr-xr-x  1 root root       39904 Nov 23 19:53 logger
+-rwxr-xr-x  1 root root       53056 Dec 16 18:32 login
+-rwxr-xr-x  1 root root       68176 Oct 15 15:58 loginctl
+-rwxr-xr-x  1 root root       35336 Aug 25 15:09 logname
+-rwxr-xr-x  1 root root          62 Sep 28 08:35 loimpress
+-rwxr-xr-x  1 root root          58 Sep 28 08:35 loweb
+-rwxr-xr-x  1 root root          61 Sep 28 08:35 lowriter
+-rwxr-xr-x  1 root root       59544 Oct 15  2024 lp_solve
+-rwxr-xr-x  1 root root      142312 Aug 25 15:09 ls
+-rwxr-xr-x  1 root root       14656 Apr 28  2024 lsattr
+-rwxr-xr-x  1 root root        2651 Jul  5  2023 lsb_release
+-rwxr-xr-x  1 root root      149896 Nov 23 19:53 lsblk
+-rwxr-xr-x  1 root root      113032 Nov 23 19:53 lscpu
+-rwxr-xr-x  1 root root       51584 Nov 23 19:53 lsipc
+-rwxr-xr-x  1 root root       31504 Nov 23 19:53 lslocks
+-rwxr-xr-x  1 root root       51584 Nov 23 19:53 lslogins
+-rwxr-xr-x  1 root root       39296 Nov 23 19:53 lsmem
+-rwxr-xr-x  1 root root       43400 Nov 23 19:53 lsns
+-rwxr-xr-x  1 root root      175784 Mar 31  2024 lsof
+-rwxr-xr-x  1 root root        1081 Apr  4  2023 lspgpot
+lrwxrwxrwx  1 root root          11 Jan 31  2024 lto-dump -> lto-dump-13
+lrwxrwxrwx  1 root root          28 Dec  9 13:00 lto-dump-13 -> x86_64-linux-gnu-lto-dump-13
+lrwxrwxrwx  1 root root          23 Oct  9 15:54 lzcat -> /etc/alternatives/lzcat
+lrwxrwxrwx  1 root root          23 Oct  9 15:54 lzcmp -> /etc/alternatives/lzcmp
+lrwxrwxrwx  1 root root          24 Oct  9 15:54 lzdiff -> /etc/alternatives/lzdiff
+lrwxrwxrwx  1 root root          25 Oct  9 15:54 lzegrep -> /etc/alternatives/lzegrep
+lrwxrwxrwx  1 root root          25 Oct  9 15:54 lzfgrep -> /etc/alternatives/lzfgrep
+lrwxrwxrwx  1 root root          24 Oct  9 15:54 lzgrep -> /etc/alternatives/lzgrep
+lrwxrwxrwx  1 root root          24 Oct  9 15:54 lzless -> /etc/alternatives/lzless
+lrwxrwxrwx  1 root root          22 Oct  9 15:54 lzma -> /etc/alternatives/lzma
+-rwxr-xr-x  1 root root       14720 Oct  9 15:54 lzmainfo
+lrwxrwxrwx  1 root root          24 Oct  9 15:54 lzmore -> /etc/alternatives/lzmore
+-rwxr-xr-x  1 root root      244088 Apr  8  2024 m4
+-rwxr-xr-x  1 root root      259808 Apr  8  2024 make
+-rwxr-xr-x  1 root root        4905 Apr  8  2024 make-first-existing-target
+-rwxr-xr-x  1 root root         320 Jan  2  1980 man
+-rwxr-xr-x  1 root root      170768 Apr  8  2024 mawk
+-rwxr-xr-x  1 root root       27080 Nov 23 19:53 mcookie
+-rwxr-xr-x  1 root root       39336 Aug 25 15:09 md5sum
+lrwxrwxrwx  1 root root           6 Aug 25 15:09 md5sum.textutils -> md5sum
+-rwxr-xr-x  1 root root       14720 Nov 23 19:53 mesg
+-rwxr-xr-x  1 root root        3093 Nov  6 04:52 migrate-pubring-from-classic-gpg
+-rwxr-xr-x  1 root root       76296 Aug 25 15:09 mkdir
+-rwxr-xr-x  1 root root       43528 Aug 25 15:09 mkfifo
+-rwxr-xr-x  1 root root          65 Apr  8  2024 mkfontdir
+-rwxr-xr-x  1 root root       43696 Apr  8  2024 mkfontscale
+-rwxr-xr-x  1 root root       43528 Aug 25 15:09 mknod
+-rwxr-xr-x  1 root root       35336 Aug 25 15:09 mktemp
+lrwxrwxrwx  1 root root          29 May 27  2024 modularize-18 -> ../lib/llvm-18/bin/modularize
+-rwxr-xr-x  1 root root       92584 Oct 20 23:09 modutil
+lrwxrwxrwx  1 root root          25 Mar 31  2024 mogrify -> /etc/alternatives/mogrify
+lrwxrwxrwx  1 root root          29 Mar 31  2024 mogrify-im6 -> /etc/alternatives/mogrify-im6
+-rwxr-xr-x  1 root root       14656 Mar 31  2024 mogrify-im6.q16
+lrwxrwxrwx  1 root root          25 Mar 31  2024 montage -> /etc/alternatives/montage
+lrwxrwxrwx  1 root root          29 Mar 31  2024 montage-im6 -> /etc/alternatives/montage-im6
+-rwxr-xr-x  1 root root       14656 Mar 31  2024 montage-im6.q16
+-rwxr-xr-x  1 root root       47496 Nov 23 19:53 more
+-rwsr-xr-x  1 root root       51584 Nov 23 19:53 mount
+-rwxr-xr-x  1 root root       18816 Nov 23 19:53 mountpoint
+-rwxr-xr-x  1 root root       24327 Apr  8  2024 ms_print
+-rwxr-xr-x  1 root root      137752 Aug 25 15:09 mv
+-rwxr-xr-x  1 root root       22912 Nov 23 19:53 namei
+-rwxr-xr-x  1 root root      279040 Jun  3  2026 nano
+-rwxr-xr-x  1 root root     1944312 Apr 22  2024 nasm
+lrwxrwxrwx  1 root root          22 Apr  8  2024 nawk -> /etc/alternatives/nawk
+lrwxrwxrwx  1 root root          20 Apr  8  2024 nc -> /etc/alternatives/nc
+-rwxr-xr-x  1 root root       39560 Apr  8  2024 nc.openbsd
+-rwxr-xr-x  1 root root        8480 Aug 31 11:36 ncurses6-config
+-rwxr-xr-x  1 root root        8483 Aug 31 11:36 ncursesw6-config
+-rwxr-xr-x  1 root root     1440112 Apr 22  2024 ndisasm
+lrwxrwxrwx  1 root root          24 Apr  8  2024 netcat -> /etc/alternatives/netcat
+-rwxr-xr-x  1 root root      125520 Oct 15 15:58 networkctl
+-rwsr-xr-x  1 root root       40664 Dec 16 18:32 newgrp
+-rwxr-xr-x  1 root root       35336 Aug 25 15:09 nice
+-rwxr-xr-x  1 root root      248040 Sep  3  2023 ninja
+lrwxrwxrwx  1 root root           8 Apr  8  2024 nisdomainname -> hostname
+-rwxr-xr-x  1 root root       39528 Aug 25 15:09 nl
+lrwxrwxrwx  1 root root          19 Dec 11 18:42 nm -> x86_64-linux-gnu-nm
+-rwxr-xr-x  1 root root       35240 Aug 25 15:09 nohup
+-rwxr-xr-x  1 root root       35336 Aug 25 15:09 nproc
+-rwxr-xr-x  1 root root       31336 Nov 23 19:53 nsenter
+-rwxr-xr-x  1 root root       31344 Oct 20 23:09 nss-addbuiltin
+-rwxr-xr-x  1 root root       22928 Oct 20 23:09 nss-dbtest
+-rwxr-xr-x  1 root root       76168 Oct 20 23:09 nss-pp
+-rwxr-xr-x  1 root root       59944 Aug 25 15:09 numfmt
+lrwxrwxrwx  1 root root          29 May 27  2024 nvptx-arch-18 -> ../lib/llvm-18/bin/nvptx-arch
+lrwxrwxrwx  1 root root          27 Mar 30  2024 obj2yaml -> ../lib/llvm-18/bin/obj2yaml
+lrwxrwxrwx  1 root root          27 May 27  2024 obj2yaml-18 -> ../lib/llvm-18/bin/obj2yaml
+lrwxrwxrwx  1 root root          24 Dec 11 18:42 objcopy -> x86_64-linux-gnu-objcopy
+lrwxrwxrwx  1 root root          24 Dec 11 18:42 objdump -> x86_64-linux-gnu-objdump
+-rwxr-xr-x  1 root root       67976 Oct 20 23:09 ocspclnt
+-rwxr-xr-x  1 root root       72200 Aug 25 15:09 od
+-rwxr-xr-x  1 root root     1005368 Dec  1 22:55 openssl
+lrwxrwxrwx  1 root root          22 Mar 30  2024 opt -> ../lib/llvm-18/bin/opt
+lrwxrwxrwx  1 root root          22 May 27  2024 opt-18 -> ../lib/llvm-18/bin/opt
+-rwxr-xr-x  1 root root       22848 Oct 20 23:09 p7content
+-rwxr-xr-x  1 root root       18744 Oct 20 23:09 p7env
+-rwxr-xr-x  1 root root       22848 Oct 20 23:09 p7sign
+-rwxr-xr-x  1 root root       22840 Oct 20 23:09 p7verify
+lrwxrwxrwx  1 root root          23 Nov 23 19:53 pager -> /etc/alternatives/pager
+-rwxr-xr-x  1 root root   199114624 Jan  7  2024 pandoc
+-rwxr-xr-x  1 root root       63880 Nov 23 19:53 partx
+-rwsr-xr-x  1 root root       63640 Dec 16 18:32 passwd
+-rwxr-xr-x  1 root root       39336 Aug 25 15:09 paste
+-rwxr-xr-x  1 root root      186896 Dec 15 15:09 patch
+-rwxr-xr-x  1 root root       35336 Aug 25 15:09 pathchk
+-rwxr-xr-x  1 root root        1976 Oct 15 22:21 pcre2-config
+lrwxrwxrwx  1 root root           7 Nov 12  2025 pdb3 -> pdb3.12
+lrwxrwxrwx  1 root root          24 Oct 26 15:28 pdb3.11 -> ../lib/python3.11/pdb.py
+lrwxrwxrwx  1 root root          24 Dec 15 18:28 pdb3.12 -> ../lib/python3.12/pdb.py
+lrwxrwxrwx  1 root root          24 Oct 26 15:28 pdb3.13 -> ../lib/python3.13/pdb.py
+-rwxr-xr-x  1 root root       18824 Oct 16 11:28 pdfattach
+-rwxr-xr-x  1 root root        6868 Jan  2  1980 pdfdetach
+-rwxr-xr-x  1 root root       23064 Oct 16 11:28 pdffonts
+-rwxr-xr-x  1 root root       39448 Oct 16 11:28 pdfimages
+-rwxr-xr-x  1 root root       59928 Oct 16 11:28 pdfinfo
+-rwxr-xr-x  1 root root       22920 Oct 16 11:28 pdfseparate
+-rwxr-xr-x  1 root root       39704 Oct 16 11:28 pdfsig
+-rwxr-xr-x  1 root root      178656 Oct 16 11:28 pdftocairo
+-rwxr-xr-x  1 root root      117160 Oct 16 11:28 pdftohtml
+-rwxr-xr-x  1 root root       35240 Oct 16 11:28 pdftoppm
+-rwxr-xr-x  1 root root       35336 Oct 16 11:28 pdftops
+-rwxr-xr-x  1 root root       47640 Oct 16 11:28 pdftotext
+-rwxr-xr-x  1 root root       31112 Oct 16 11:28 pdfunite
+-rwxr-xr-x  1 root root       14640 Mar 31  2024 peekfd
+-rwxr-xr-x  2 root root     4023408 Dec 17 12:41 perl
+-rwxr-xr-x  1 root root       14648 Dec 17 12:41 perl5.38-x86_64-linux-gnu
+-rwxr-xr-x  2 root root     4023408 Dec 17 12:41 perl5.38.2
+-rwxr-xr-x  2 root root       45593 Dec 17 12:41 perlbug
+-rwxr-xr-x  1 root root         125 Nov  5 04:56 perldoc
+-rwxr-xr-x  1 root root       10867 Dec 17 12:41 perlivp
+-rwxr-xr-x  2 root root       45593 Dec 17 12:41 perlthanks
+lrwxrwxrwx  1 root root          37 Aug  9  2024 pg_archivecleanup -> ../share/postgresql-common/pg_wrapper
+-rwxr-xr-x  1 root root       19184 Nov 24  2023 pg_backupcluster
+lrwxrwxrwx  1 root root          37 Aug  9  2024 pg_basebackup -> ../share/postgresql-common/pg_wrapper
+-rwxr-xr-x  1 root root       16065 Nov  6  2023 pg_buildext
+-rwxr-xr-x  1 root root        1229 Jul 31  2023 pg_config
+-rwxr-xr-x  1 root root        6266 Oct 19  2023 pg_conftool
+-rwxr-xr-x  1 root root       35426 Oct 19  2023 pg_createcluster
+-rwxr-xr-x  1 root root       23306 Oct 19  2023 pg_ctlcluster
+-rwxr-xr-x  1 root root        8354 Oct 19  2023 pg_dropcluster
+lrwxrwxrwx  1 root root          37 Aug  9  2024 pg_dump -> ../share/postgresql-common/pg_wrapper
+lrwxrwxrwx  1 root root          37 Aug  9  2024 pg_dumpall -> ../share/postgresql-common/pg_wrapper
+lrwxrwxrwx  1 root root          37 Aug  9  2024 pg_isready -> ../share/postgresql-common/pg_wrapper
+-rwxr-xr-x  1 root root        5334 Jul 31  2023 pg_lsclusters
+lrwxrwxrwx  1 root root          37 Aug  9  2024 pg_receivewal -> ../share/postgresql-common/pg_wrapper
+lrwxrwxrwx  1 root root          37 Aug  9  2024 pg_receivexlog -> ../share/postgresql-common/pg_wrapper
+lrwxrwxrwx  1 root root          37 Aug  9  2024 pg_recvlogical -> ../share/postgresql-common/pg_wrapper
+-rwxr-xr-x  1 root root        5934 Oct 19  2023 pg_renamecluster
+lrwxrwxrwx  1 root root          37 Aug  9  2024 pg_restore -> ../share/postgresql-common/pg_wrapper
+-rwxr-xr-x  1 root root       13817 Oct 19  2023 pg_restorecluster
+-rwxr-xr-x  1 root root       35628 Jan 16  2024 pg_upgradecluster
+-rwxr-xr-x  1 root root        9464 Oct 19  2023 pg_virtualenv
+lrwxrwxrwx  1 root root          37 Aug  9  2024 pgbench -> ../share/postgresql-common/pg_wrapper
+-rwxr-xr-x  1 root root       35296 Jul 13 14:43 pgrep
+lrwxrwxrwx  1 root root          22 Nov 18 23:42 phar -> /etc/alternatives/phar
+lrwxrwxrwx  1 root root          27 Nov 18 23:42 phar.phar -> /etc/alternatives/phar.phar
+lrwxrwxrwx  1 root root          12 Nov 18 23:42 phar.phar8.3 -> phar8.3.phar
+lrwxrwxrwx  1 root root          12 Nov 18 23:42 phar8.3 -> phar8.3.phar
+-rwxr-xr-x  1 root root       15194 Nov 18 23:42 phar8.3.phar
+lrwxrwxrwx  1 root root          21 Nov 18 23:42 php -> /etc/alternatives/php
+lrwxrwxrwx  1 root root          28 Nov 18 23:42 php-config -> /etc/alternatives/php-config
+-rwxr-xr-x  1 root root        4438 Nov 18 23:42 php-config8.3
+-rwxr-xr-x  1 root root     5837264 Nov 18 23:42 php8.3
+lrwxrwxrwx  1 root root          24 Nov 18 23:42 phpize -> /etc/alternatives/phpize
+-rwxr-xr-x  1 root root        4944 Nov 18 23:42 phpize8.3
+lrwxrwxrwx  1 root root          22 Jun  3  2026 pico -> /etc/alternatives/pico
+-rwxr-xr-x  1 root root        8360 Dec 17 12:41 piconv
+lrwxrwxrwx  1 root root          16 Apr  8  2024 pidof -> ../sbin/killall5
+-rwxr-xr-x  1 root root       35296 Jul 13 14:43 pidwait
+lrwxrwxrwx  1 root root          26 Mar 31  2024 pinentry -> /etc/alternatives/pinentry
+-rwxr-xr-x  1 root root       60056 Mar 31  2024 pinentry-curses
+-rwxr-xr-x  1 root root       39336 Aug 25 15:09 pinky
+-rwxr-xr-x  1 root root         221 Sep 22  2025 pip
+-rwxr-xr-x  1 root root         221 Sep 22  2025 pip3
+-rwxr-xr-x  1 root root         221 Sep 22  2025 pip3.12
+-rwxr-xr-x  1 root root       68568 Oct 20 23:09 pk12util
+-rwxr-xr-x  1 root root       22984 Oct 20 23:09 pk1sign
+-rwxr-xr-x  1 root root       18736 Sep 11 17:52 pkaction
+-rwxr-xr-x  1 root root       22832 Sep 11 17:52 pkcheck
+lrwxrwxrwx  1 root root           7 Apr  8  2024 pkg-config -> pkgconf
+-rwxr-xr-x  1 root root       45168 Apr  8  2024 pkgconf
+lrwxrwxrwx  1 root root           5 Jul 13 14:43 pkill -> pgrep
+-rwxr-xr-x  1 root root       22832 Sep 11 17:52 pkttyagent
+-rwxr-xr-x  1 root root        4536 Dec 17 12:41 pl2pm
+-rwxr-xr-x  1 root root       22976 Dec  2 18:34 pldd
+-rwxr-xr-x  1 root root       35224 Jul 13 14:43 pmap
+-rwxr-xr-x  1 root root        4041 Dec 17 12:41 pod2html
+-rwxr-xr-x  1 root root       18898 Dec 17 12:41 pod2man
+-rwxr-xr-x  1 root root       13112 Dec 17 12:41 pod2text
+-rwxr-xr-x  1 root root        4107 Dec 17 12:41 pod2usage
+-rwxr-xr-x  1 root root        3658 Dec 17 12:41 podchecker
+lrwxrwxrwx  1 root root          27 May 27  2024 pp-trace-18 -> ../lib/llvm-18/bin/pp-trace
+-rwxr-xr-x  1 root root       72272 Aug 25 15:09 pr
+-rwxr-xr-x  1 root root       35208 Aug 25 15:09 printenv
+-rwxr-xr-x  1 root root       55744 Aug 25 15:09 printf
+-rwxr-xr-x  1 root root       27536 Nov 23 19:53 prlimit
+-rwxr-xr-x  1 root root       13659 Dec 17 12:41 prove
+-rwxr-xr-x  1 root root       18816 Mar 31  2024 prtstat
+-rwxr-xr-x  1 root root      146424 Jul 13 14:43 ps
+-rwxr-xr-x  1 root root       14640 Mar 31  2024 pslog
+lrwxrwxrwx  1 root root          37 Aug  9  2024 psql -> ../share/postgresql-common/pg_wrapper
+-rwxr-xr-x  1 root root       36168 Mar 31  2024 pstree
+lrwxrwxrwx  1 root root           6 Mar 31  2024 pstree.x11 -> pstree
+-rwxr-xr-x  1 root root        3566 Dec 17 12:41 ptar
+-rwxr-xr-x  1 root root        2645 Dec 17 12:41 ptardiff
+-rwxr-xr-x  1 root root        4395 Dec 17 12:41 ptargrep
+-rwxr-xr-x  1 root root       55848 Aug 25 15:09 ptx
+-rwxr-xr-x  1 root root       35336 Aug 25 15:09 pwd
+-rwxr-xr-x  1 root root       22848 Oct 20 23:09 pwdecrypt
+-rwxr-xr-x  1 root root       14720 Jul 13 14:43 pwdx
+-rwxr-xr-x  1 root root        7816 Nov 12  2025 py3clean
+-rwxr-xr-x  1 root root       13314 Nov 12  2025 py3compile
+lrwxrwxrwx  1 root root          31 Nov 12  2025 py3versions -> ../share/python3/py3versions.py
+lrwxrwxrwx  1 root root           9 Nov 12  2025 pydoc3 -> pydoc3.12
+-rwxr-xr-x  1 root root          79 Oct 26 15:28 pydoc3.11
+-rwxr-xr-x  1 root root          80 Dec 15 18:28 pydoc3.12
+-rwxr-xr-x  1 root root          79 Oct 26 15:28 pydoc3.13
+lrwxrwxrwx  1 root root          13 Nov 12  2025 pygettext3 -> pygettext3.12
+-rwxr-xr-x  1 root root       24225 Oct 25 19:41 pygettext3.11
+-rwxr-xr-x  1 root root       24224 Dec 15 18:28 pygettext3.12
+-rwxr-xr-x  1 root root       24440 Oct 25 18:31 pygettext3.13
+lrwxrwxrwx  1 root root          24 Oct 26 15:28 python -> /etc/alternatives/python
+-rwxr-xr-x  1 root root        2640 Aug  3  2024 python-argcomplete-check-easy-install-script
+lrwxrwxrwx  1 root root          25 Dec 19 13:57 python3 -> /etc/alternatives/python3
+lrwxrwxrwx  1 root root          17 Nov 12  2025 python3-config -> python3.12-config
+-rwxr-xr-x  1 root root     6644312 Oct 26 15:28 python3.11
+lrwxrwxrwx  1 root root          34 Oct 26 15:28 python3.11-config -> x86_64-linux-gnu-python3.11-config
+-rwxr-xr-x  1 root root     8014048 Dec 15 18:28 python3.12
+lrwxrwxrwx  1 root root          34 Dec 15 18:28 python3.12-config -> x86_64-linux-gnu-python3.12-config
+-rwxr-xr-x  1 root root     6536120 Oct 26 15:28 python3.13
+lrwxrwxrwx  1 root root          34 Oct 26 15:28 python3.13-config -> x86_64-linux-gnu-python3.13-config
+-rwxr-xr-x  1 root root       18736 Apr  5  2024 qt-faststart
+lrwxrwxrwx  1 root root          23 Dec 11 18:42 ranlib -> x86_64-linux-gnu-ranlib
+lrwxrwxrwx  1 root root           4 Mar 31  2024 rbash -> bash
+lrwxrwxrwx  1 root root          24 Dec 11 18:42 readelf -> x86_64-linux-gnu-readelf
+-rwxr-xr-x  1 root root       43432 Aug 25 15:09 readlink
+-rwxr-xr-x  1 root root       43432 Aug 25 15:09 realpath
+-rwxr-xr-x  1 root root      768720 Nov 30 05:02 redis-benchmark
+-rwxr-xr-x  1 root root     2624760 Nov 30 05:02 redis-check-aof
+-rwxr-xr-x  1 root root     2624760 Nov 30 05:02 redis-check-rdb
+-rwxr-xr-x  1 root root      395720 Nov 30 05:02 redis-cli
+lrwxrwxrwx  1 root root          15 Nov 30 05:02 redis-server -> redis-check-rdb
+-rwxr-xr-x  1 root root        1993 Aug  3  2024 register-python-argcomplete
+lrwxrwxrwx  1 root root          37 Aug  9  2024 reindexdb -> ../share/postgresql-common/pg_wrapper
+-rwxr-xr-x  1 root root       22912 Nov 23 19:53 rename.ul
+-rwxr-xr-x  1 root root       14720 Nov 23 19:53 renice
+lrwxrwxrwx  1 root root           4 Aug 31 11:36 reset -> tset
+-rwxr-xr-x  1 root root       22912 Nov 23 19:53 resizepart
+-rwxr-xr-x  1 root root       14720 Nov 23 19:53 rev
+-rwxr-xr-x  1 root root     5257872 Jan 12  2024 rg
+-rwxr-xr-x  1 root root          30 Jul 21  2023 rgrep
+-rwxr-xr-x  1 root root       59912 Aug 25 15:09 rm
+-rwxr-xr-x  1 root root       47528 Aug 25 15:09 rmdir
+lrwxrwxrwx  1 root root          29 Nov 18 05:03 rmiregistry -> /etc/alternatives/rmiregistry
+lrwxrwxrwx  1 root root           4 Jun  3  2026 rnano -> nano
+-rwxr-xr-x  1 root root       96864 Apr  8  2024 rpcgen
+-rwxr-xr-x  1 root root      574200 Oct 20 23:09 rsaperf
+lrwxrwxrwx  1 root root          20 Mar 30  2024 run-clang-tidy -> run-clang-tidy-18.py
+lrwxrwxrwx  1 root root          33 May 27  2024 run-clang-tidy-18 -> ../lib/llvm-18/bin/run-clang-tidy
+lrwxrwxrwx  1 root root          33 May 27  2024 run-clang-tidy-18.py -> ../lib/llvm-18/bin/run-clang-tidy
+-rwxr-xr-x  1 root root       27464 Mar 31  2024 run-parts
+-rwxr-xr-x  1 root root     9723568 Dec 10 14:03 runc
+-rwxr-xr-x  1 root root       35336 Aug 25 15:09 runcon
+lrwxrwxrwx  1 root root          23 Dec 16 01:39 rview -> /etc/alternatives/rview
+lrwxrwxrwx  1 root root          22 Dec 16 01:39 rvim -> /etc/alternatives/rvim
+lrwxrwxrwx  1 root root          25 May 27  2024 sancov-18 -> ../lib/llvm-18/bin/sancov
+lrwxrwxrwx  1 root root          27 Mar 30  2024 sanstats -> ../lib/llvm-18/bin/sanstats
+lrwxrwxrwx  1 root root          27 May 27  2024 sanstats-18 -> ../lib/llvm-18/bin/sanstats
+-rwxr-xr-x  1 root root       10487 Mar 31  2024 savelog
+-rwxr-xr-x  1 root root      684992 Nov 30 14:02 scalar
+lrwxrwxrwx  1 root root          43 May 27  2024 scan-build-18 -> ../share/clang/scan-build-18/bin/scan-build
+lrwxrwxrwx  1 root root          32 May 27  2024 scan-build-py-18 -> ../lib/llvm-18/bin/scan-build-py
+lrwxrwxrwx  1 root root          41 May 27  2024 scan-view-18 -> ../share/clang/scan-view-18/bin/scan-view
+-rwxr-xr-x  1 root root       55680 Nov 23 19:53 script
+-rwxr-xr-x  1 root root       43392 Nov 23 19:53 scriptlive
+-rwxr-xr-x  1 root root       35200 Nov 23 19:53 scriptreplay
+-rwxr-xr-x  1 root root       51600 Aug 26 18:15 sdiff
+-rwxr-xr-x  1 root root      113224 Apr 17  2026 sed
+-rwxr-xr-x  1 root root        2450 Feb  4  2024 select-editor
+-rw-r--r--  1 root root       76136 Oct 20 23:09 selfserv
+-rwxr-xr-x  1 root root        1583 Feb  4  2024 sensible-browser
+-rwxr-xr-x  1 root root        1556 Feb  4  2024 sensible-editor
+-rwxr-xr-x  1 root root         921 Feb  4  2024 sensible-pager
+-rwxr-xr-x  1 root root        1176 Feb  4  2024 sensible-terminal
+-rwxr-xr-x  1 root root       51720 Aug 25 15:09 seq
+lrwxrwxrwx  1 root root          27 Nov 18 05:03 serialver -> /etc/alternatives/serialver
+-rwxr-xr-x  1 root root       27288 Nov 23 19:53 setarch
+-rwxr-xr-x  1 root root       39304 Nov 23 19:53 setpriv
+-rwxr-xr-x  1 root root       14720 Nov 23 19:53 setsid
+-rwxr-xr-x  1 root root       35200 Nov 23 19:53 setterm
+-rwxr-xr-x  1 root root       31440 Mar 31  2024 setxkbmap
+lrwxrwxrwx  1 root root           6 Dec 16 18:32 sg -> newgrp
+lrwxrwxrwx  1 root root           4 Mar 31  2024 sh -> dash
+-rwxr-xr-x  1 root root       39336 Aug 25 15:09 sha1sum
+-rwxr-xr-x  1 root root       39336 Aug 25 15:09 sha224sum
+-rwxr-xr-x  1 root root       39336 Aug 25 15:09 sha256sum
+-rwxr-xr-x  1 root root       39336 Aug 25 15:09 sha384sum
+-rwxr-xr-x  1 root root       39336 Aug 25 15:09 sha512sum
+-rwxr-xr-x  1 root root        9982 Dec 17 12:41 shasum
+-rwxr-xr-x  1 root root       35512 Oct 20 23:09 shlibsign
+-rwxr-xr-x  1 root root       55816 Aug 25 15:09 shred
+-rwxr-xr-x  1 root root      142086 Dec 23  2019 shtool
+-rwxr-xr-x  1 root root       15521 Dec 23  2019 shtoolize
+-rwxr-xr-x  1 root root       47624 Aug 25 15:09 shuf
+-rwxr-xr-x  1 root root      113064 Oct 20 23:09 signtool
+-rwxr-xr-x  1 root root       39608 Oct 20 23:09 signver
+lrwxrwxrwx  1 root root          21 Dec 11 18:42 size -> x86_64-linux-gnu-size
+-rwxr-xr-x  1 root root       27048 Jul 13 14:43 skill
+-rwxr-xr-x  1 root root       22976 Jul 13 14:43 slabtop
+-rwxr-xr-x  1 root root       35336 Aug 25 15:09 sleep
+lrwxrwxrwx  1 root root           5 Jul 13 14:43 snice -> skill
+lrwxrwxrwx  1 root root          34 Sep 28 08:35 soffice -> ../lib/libreoffice/program/soffice
+-rwxr-xr-x  1 root root      105272 Aug 25 15:09 sort
+-rwxr-xr-x  1 root root       19449 Dec 17 12:41 splain
+-rwxr-xr-x  1 root root       56256 Aug 25 15:09 split
+-rwxr-xr-x  1 root root       76168 Oct 20 23:09 ssltap
+-rwxr-xr-x  1 root root       88592 Aug 25 15:09 stat
+-rwxr-xr-x  1 root root       51720 Aug 25 15:09 stdbuf
+-rwxr-xr-x  1 root root     2087432 Apr 18  2024 strace
+-rwxr-xr-x  1 root root        1821 Feb 16  2021 strace-log-merge
+lrwxrwxrwx  1 root root          24 Mar 31  2024 stream -> /etc/alternatives/stream
+lrwxrwxrwx  1 root root          28 Mar 31  2024 stream-im6 -> /etc/alternatives/stream-im6
+-rwxr-xr-x  1 root root       14656 Mar 31  2024 stream-im6.q16
+-rwxr-xr-x  1 root root        8061 Dec 17 12:41 streamzip
+lrwxrwxrwx  1 root root          24 Dec 11 18:42 strings -> x86_64-linux-gnu-strings
+lrwxrwxrwx  1 root root          22 Dec 11 18:42 strip -> x86_64-linux-gnu-strip
+-rw-r--r--  1 root root       47440 Oct 20 23:09 strsclnt
+-rwxr-xr-x  1 root root       80408 Aug 25 15:09 stty
+-rwsr-xr-x  1 root root       55680 Nov 23 19:53 su
+-rwsr-xr-x  1 root root      282032 Dec 14 16:38 sudo
+lrwxrwxrwx  1 root root           4 Dec 14 16:38 sudoedit -> sudo
+-rwxr-xr-x  1 root root       98256 Dec 14 16:38 sudoreplay
+-rwxr-xr-x  1 root root       35240 Aug 25 15:09 sum
+-rwxr-xr-x  1 root root       36056 Oct 20 23:09 symkeyutil
+-rwxr-xr-x  1 root root       35240 Aug 25 15:09 sync
+-rwxr-xr-x  1 root root     1501304 Oct 15 15:58 systemctl
+lrwxrwxrwx  1 root root          22 Oct 15 15:58 systemd -> ../lib/systemd/systemd
+-rwxr-xr-x  1 root root       14792 Oct 15 15:58 systemd-ac-power
+-rwxr-xr-x  1 root root      203624 Oct 15 15:58 systemd-analyze
+-rwxr-xr-x  1 root root       19024 Oct 15 15:58 systemd-ask-password
+-rwxr-xr-x  1 root root       18896 Oct 15 15:58 systemd-cat
+-rwxr-xr-x  1 root root       23112 Oct 15 15:58 systemd-cgls
+-rwxr-xr-x  1 root root       39392 Oct 15 15:58 systemd-cgtop
+lrwxrwxrwx  1 root root          14 Oct 15 15:58 systemd-confext -> systemd-sysext
+-rwxr-xr-x  1 root root       43744 Oct 15 15:58 systemd-creds
+-rwxr-xr-x  1 root root       72624 Oct 15 15:58 systemd-cryptenroll
+-rwxr-xr-x  1 root root       80840 Oct 15 15:58 systemd-cryptsetup
+-rwxr-xr-x  1 root root       27080 Oct 15 15:58 systemd-delta
+-rwxr-xr-x  1 root root       18888 Oct 15 15:58 systemd-detect-virt
+-rwxr-xr-x  1 root root       22984 Oct 15 15:58 systemd-escape
+-rwxr-xr-x  1 root root       60232 Oct 15 15:58 systemd-firstboot
+-rwxr-xr-x  1 root root       22984 Oct 15 15:58 systemd-id128
+-rwxr-xr-x  1 root root       23008 Oct 15 15:58 systemd-inhibit
+-rwxr-xr-x  1 root root       19072 Oct 15 15:58 systemd-machine-id-setup
+-rwxr-xr-x  1 root root       52000 Oct 15 15:58 systemd-mount
+-rwxr-xr-x  1 root root       27304 Oct 15 15:58 systemd-notify
+-rwxr-xr-x  1 root root       18888 Oct 15 15:58 systemd-path
+-rwxr-xr-x  1 root root      199912 Oct 15 15:58 systemd-repart
+-rwxr-xr-x  1 root root       68392 Oct 15 15:58 systemd-run
+-rwxr-xr-x  1 root root       31176 Oct 15 15:58 systemd-socket-activate
+-rwxr-xr-x  1 root root       22992 Oct 15 15:58 systemd-stdio-bridge
+-rwxr-xr-x  1 root root       55952 Oct 15 15:58 systemd-sysext
+-rwxr-xr-x  1 root root       68224 Oct 15 15:58 systemd-sysusers
+-rwxr-xr-x  1 root root      117448 Oct 15 15:58 systemd-tmpfiles
+-rwxr-xr-x  1 root root       35272 Oct 15 15:58 systemd-tty-ask-password-agent
+lrwxrwxrwx  1 root root          13 Oct 15 15:58 systemd-umount -> systemd-mount
+-rwxr-xr-x  1 root root       18744 Aug 31 11:36 tabs
+-rwxr-xr-x  1 root root       39336 Aug 25 15:09 tac
+-rwxr-xr-x  1 root root       64032 Aug 25 15:09 tail
+-rwxr-xr-x  1 root root      444360 Dec  7 21:13 tar
+-rwxr-xr-x  1 root root       31104 Nov 23 19:53 taskset
+-rwxr-xr-x  1 root root       39432 Aug 25 15:09 tee
+-rwxr-xr-x  1 root root       14648 Mar 31  2024 tempfile
+-rwxr-xr-x  1 root root       47552 Aug 25 15:09 test
+-rwxr-xr-x  1 root root       92584 Aug 31 11:36 tic
+-rwxr-xr-x  1 root root       47560 Oct 15 15:58 timedatectl
+-rwxr-xr-x  1 root root       39880 Aug 25 15:09 timeout
+-rwxr-xr-x  1 root root       22928 Jul 13 14:43 tload
+-rwxr-xr-x  1 root root     1102608 Nov  4 18:51 tmux
+-rwxr-xr-x  1 root root       22840 Aug 31 11:36 toe
+-rwxr-xr-x  1 root root         939 Jan 23  2023 tomlq
+-rwxr-xr-x  1 root root      134864 Jul 13 14:43 top
+-rwxr-xr-x  1 root root       96776 Aug 25 15:09 touch
+-rwxr-xr-x  1 root root       26968 Aug 31 11:36 tput
+-rwxr-xr-x  1 root root       47624 Aug 25 15:09 tr
+-rwxr-xr-x  1 root root       26936 Aug 25 15:09 true
+-rwxr-xr-x  1 root root       39432 Aug 25 15:09 truncate
+-rwxr-xr-x  1 root root       26944 Aug 31 11:36 tset
+-rwxr-xr-x  1 root root       47624 Aug 25 15:09 tsort
+-rw-r--r--  1 root root       92592 Oct 20 23:09 tstclnt
+-rwxr-xr-x  1 root root       35336 Aug 25 15:09 tty
+-rwxr-xr-x  1 root root       15379 Dec  2 18:34 tzselect
+-rwxr-xr-x  1 root root       41657 Jan 27  2023 ucf
+-rwxr-xr-x  1 root root       19367 Jan 27  2023 ucfq
+-rwxr-xr-x  1 root root       11111 Jan 27  2023 ucfr
+-rwxr-xr-x  1 root root       31104 Nov 23 19:53 uclampset
+-rwxr-xr-x  1 root root       26776 Apr  8  2024 ucs2any
+-rwsr-xr-x  1 root root       39296 Nov 23 19:53 umount
+-rwxr-xr-x  1 root root       35336 Aug 25 15:09 uname
+-rwxr-xr-x  2 root root        2346 Jul  3 11:53 uncompress
+-rwxr-xr-x  1 root root       39456 Aug 25 15:09 unexpand
+-rwxr-xr-x  1 root root       39432 Aug 25 15:09 uniq
+-rwxr-xr-x  1 root root       35336 Aug 25 15:09 unlink
+lrwxrwxrwx  1 root root          24 Oct  9 15:54 unlzma -> /etc/alternatives/unlzma
+-rwxr-xr-x  1 root root        5725 Jul 10  2024 unminimize
+-rwxr-xr-x  1 root root          52 Sep 28 08:35 unopkg
+-rwxr-xr-x  1 root root       43624 Nov 23 19:53 unshare
+lrwxrwxrwx  1 root root           2 Oct  9 15:54 unxz -> xz
+-rwxr-xr-x  2 root root      178608 Oct  2  2024 unzip
+-rwxr-xr-x  1 root root       76208 Oct  2  2024 unzipsfx
+-rwxr-xr-x  1 root root       59784 Nov 27 14:35 update-alternatives
+-rwxr-xr-x  1 root root       76112 Apr  1  2024 update-mime-database
+-rwxr-xr-x  1 root root       14720 Jul 13 14:43 uptime
+-rwxr-xr-x  1 root root       35336 Aug 25 15:09 users
+-rwxr-xr-x  1 root root       22912 Nov 23 19:53 utmpdump
+lrwxrwxrwx  1 root root          37 Aug  9  2024 vacuumdb -> ../share/postgresql-common/pg_wrapper
+lrwxrwxrwx  1 root root          37 Aug  9  2024 vacuumlo -> ../share/postgresql-common/pg_wrapper
+-rwxr-xr-x  1 root root         528 Nov 10  2022 valgrind
+-rwxr-xr-x  1 root root       30880 Apr  8  2024 valgrind-di-server
+-rwxr-xr-x  1 root root       14488 Apr  8  2024 valgrind-listener
+-rwxr-xr-x  1 root root       22688 Apr  8  2024 valgrind.bin
+-rwxr-xr-x  1 root root       31176 Oct 15 15:58 varlinkctl
+-rwxr-xr-x  1 root root      142312 Aug 25 15:09 vdir
+lrwxrwxrwx  1 root root          38 Mar 30  2024 verify-uselistorder -> ../lib/llvm-18/bin/verify-uselistorder
+lrwxrwxrwx  1 root root          38 May 27  2024 verify-uselistorder-18 -> ../lib/llvm-18/bin/verify-uselistorder
+-rwxr-xr-x  1 root root       72080 Oct 20 23:09 vfychain
+-rw-r--r--  1 root root       43408 Oct 20 23:09 vfyserv
+-rwxr-xr-x  1 root root       71864 Apr  8  2024 vgdb
+lrwxrwxrwx  1 root root          20 Dec 16 01:39 vi -> /etc/alternatives/vi
+lrwxrwxrwx  1 root root          22 Dec 16 01:39 view -> /etc/alternatives/view
+lrwxrwxrwx  1 root root          21 Dec 16 01:39 vim -> /etc/alternatives/vim
+-rwxr-xr-x  1 root root     4130640 Dec 16 01:39 vim.basic
+lrwxrwxrwx  1 root root          25 Dec 16 01:39 vimdiff -> /etc/alternatives/vimdiff
+-rwxr-xr-x  1 root root        2154 Dec 16 01:39 vimtutor
+-rwxr-xr-x  1 root root       39712 Jul 13 14:43 vmstat
+-rwxr-xr-x  1 root root       27008 Jul 13 14:43 w
+-rwxr-xr-x  1 root root       22912 Nov 23 19:53 wall
+lrwxrwxrwx  1 root root          10 Mar 30  2024 wasm-ld -> wasm-ld-18
+lrwxrwxrwx  1 root root          26 May 27  2024 wasm-ld-18 -> ../lib/llvm-18/bin/wasm-ld
+-rwxr-xr-x  1 root root       31584 Jul 13 14:43 watch
+-rwxr-xr-x  1 root root       22840 Nov  6 04:52 watchgnupg
+-rwxr-xr-x  1 root root       55824 Aug 25 15:09 wc
+-rwxr-xr-x  1 root root       35224 Nov 23 19:53 wdctl
+-rwxr-xr-x  1 root root      474128 Dec 15 17:01 wget
+-rwxr-xr-x  1 root root       31576 Nov 23 19:53 whereis
+lrwxrwxrwx  1 root root          23 Mar 31  2024 which -> /etc/alternatives/which
+-rwxr-xr-x  1 root root        1080 Mar 31  2024 which.debianutils
+-rwxr-xr-x  1 root root       59928 Aug 25 15:09 who
+-rwxr-xr-x  1 root root       35336 Aug 25 15:09 whoami
+lrwxrwxrwx  1 root root           7 Nov 23 19:53 x86_64 -> setarch
+-rwxr-xr-x  1 root root       31440 Dec 11 18:42 x86_64-linux-gnu-addr2line
+-rwxr-xr-x  1 root root       55792 Dec 11 18:42 x86_64-linux-gnu-ar
+-rwxr-xr-x  1 root root      745768 Dec 11 18:42 x86_64-linux-gnu-as
+-rwxr-xr-x  1 root root       22800 Dec 11 18:42 x86_64-linux-gnu-c++filt
+lrwxrwxrwx  1 root root          23 Jan 31  2024 x86_64-linux-gnu-cpp -> x86_64-linux-gnu-cpp-13
+-rwxr-xr-x  1 root root     1027128 Dec  9 13:00 x86_64-linux-gnu-cpp-13
+-rwxr-xr-x  1 root root     1961344 Dec 11 18:42 x86_64-linux-gnu-dwp
+-rwxr-xr-x  1 root root       35552 Dec 11 18:42 x86_64-linux-gnu-elfedit
+lrwxrwxrwx  1 root root          23 Jan 31  2024 x86_64-linux-gnu-g++ -> x86_64-linux-gnu-g++-13
+-rwxr-xr-x  1 root root     1027128 Dec  9 13:00 x86_64-linux-gnu-g++-13
+lrwxrwxrwx  1 root root          23 Jan 31  2024 x86_64-linux-gnu-gcc -> x86_64-linux-gnu-gcc-13
+-rwxr-xr-x  1 root root     1023032 Dec  9 13:00 x86_64-linux-gnu-gcc-13
+lrwxrwxrwx  1 root root          26 Jan 31  2024 x86_64-linux-gnu-gcc-ar -> x86_64-linux-gnu-gcc-ar-13
+-rwxr-xr-x  1 root root       27216 Dec  9 13:00 x86_64-linux-gnu-gcc-ar-13
+lrwxrwxrwx  1 root root          26 Jan 31  2024 x86_64-linux-gnu-gcc-nm -> x86_64-linux-gnu-gcc-nm-13
+-rwxr-xr-x  1 root root       27216 Dec  9 13:00 x86_64-linux-gnu-gcc-nm-13
+lrwxrwxrwx  1 root root          30 Jan 31  2024 x86_64-linux-gnu-gcc-ranlib -> x86_64-linux-gnu-gcc-ranlib-13
+-rwxr-xr-x  1 root root       27216 Dec  9 13:00 x86_64-linux-gnu-gcc-ranlib-13
+lrwxrwxrwx  1 root root          24 Jan 31  2024 x86_64-linux-gnu-gcov -> x86_64-linux-gnu-gcov-13
+-rwxr-xr-x  1 root root      442496 Dec  9 13:00 x86_64-linux-gnu-gcov-13
+lrwxrwxrwx  1 root root          29 Jan 31  2024 x86_64-linux-gnu-gcov-dump -> x86_64-linux-gnu-gcov-dump-13
+-rwxr-xr-x  1 root root      356432 Dec  9 13:00 x86_64-linux-gnu-gcov-dump-13
+lrwxrwxrwx  1 root root          29 Jan 31  2024 x86_64-linux-gnu-gcov-tool -> x86_64-linux-gnu-gcov-tool-13
+-rwxr-xr-x  1 root root      311352 Dec  9 13:00 x86_64-linux-gnu-gcov-tool-13
+-rwxr-xr-x  1 root root        2185 Sep 23 15:16 x86_64-linux-gnu-gi-compile-repository
+-rwxr-xr-x  1 root root        2183 Sep 23 15:16 x86_64-linux-gnu-gi-decompile-typelib
+-rwxr-xr-x  1 root root        2179 Sep 23 15:16 x86_64-linux-gnu-gi-inspect-typelib
+lrwxrwxrwx  1 root root          24 Dec 11 18:42 x86_64-linux-gnu-gold -> x86_64-linux-gnu-ld.gold
+-rwxr-xr-x  1 root root      162336 Dec 11 18:42 x86_64-linux-gnu-gp-archive
+-rwxr-xr-x  1 root root      178552 Dec 11 18:42 x86_64-linux-gnu-gp-collect-app
+-rwxr-xr-x  1 root root      641937 Dec 11 18:42 x86_64-linux-gnu-gp-display-html
+-rwxr-xr-x  1 root root      153960 Dec 11 18:42 x86_64-linux-gnu-gp-display-src
+-rwxr-xr-x  1 root root      297336 Dec 11 18:42 x86_64-linux-gnu-gp-display-text
+-rwxr-xr-x  1 root root      102184 Dec 11 18:42 x86_64-linux-gnu-gprof
+-rwxr-xr-x  1 root root      141672 Dec 11 18:42 x86_64-linux-gnu-gprofng
+lrwxrwxrwx  1 root root          23 Dec 11 18:42 x86_64-linux-gnu-ld -> x86_64-linux-gnu-ld.bfd
+-rwxr-xr-x  1 root root     1359128 Dec 11 18:42 x86_64-linux-gnu-ld.bfd
+-rwxr-xr-x  1 root root     3218592 Dec 11 18:42 x86_64-linux-gnu-ld.gold
+lrwxrwxrwx  1 root root          28 Jan 31  2024 x86_64-linux-gnu-lto-dump -> x86_64-linux-gnu-lto-dump-13
+-rwxr-xr-x  1 root root    29352560 Dec  9 13:00 x86_64-linux-gnu-lto-dump-13
+-rwxr-xr-x  1 root root       44544 Dec 11 18:42 x86_64-linux-gnu-nm
+-rwxr-xr-x  1 root root      166536 Dec 11 18:42 x86_64-linux-gnu-objcopy
+-rwxr-xr-x  1 root root      390848 Dec 11 18:42 x86_64-linux-gnu-objdump
+lrwxrwxrwx  1 root root           7 Apr  8  2024 x86_64-linux-gnu-pkg-config -> pkgconf
+lrwxrwxrwx  1 root root           7 Apr  8  2024 x86_64-linux-gnu-pkgconf -> pkgconf
+lrwxrwxrwx  1 root root          34 Nov 12  2025 x86_64-linux-gnu-python3-config -> x86_64-linux-gnu-python3.12-config
+-rwxr-xr-x  1 root root        3174 Oct 26 15:28 x86_64-linux-gnu-python3.11-config
+-rwxr-xr-x  1 root root        3027 Dec 15 18:28 x86_64-linux-gnu-python3.12-config
+-rwxr-xr-x  1 root root        3296 Oct 26 15:28 x86_64-linux-gnu-python3.13-config
+-rwxr-xr-x  1 root root       55792 Dec 11 18:42 x86_64-linux-gnu-ranlib
+-rwxr-xr-x  1 root root      789280 Dec 11 18:42 x86_64-linux-gnu-readelf
+-rwxr-xr-x  1 root root       31184 Dec 11 18:42 x86_64-linux-gnu-size
+-rwxr-xr-x  1 root root       35440 Dec 11 18:42 x86_64-linux-gnu-strings
+-rwxr-xr-x  1 root root      166568 Dec 11 18:42 x86_64-linux-gnu-strip
+-rwxr-xr-x  1 root root       63912 Apr  8  2024 xargs
+-rwxr-xr-x  1 root root       56280 Apr  8  2024 xauth
+-rwxr-xr-x  1 root root       14664 Mar 31  2024 xkbbell
+-rwxr-xr-x  1 root root      221288 Mar 31  2024 xkbcomp
+-rwxr-xr-x  1 root root       39304 Mar 31  2024 xkbevd
+-rwxr-xr-x  1 root root       96608 Mar 31  2024 xkbprint
+-rwxr-xr-x  1 root root       23656 Mar 31  2024 xkbvleds
+-rwxr-xr-x  1 root root       23720 Mar 31  2024 xkbwatch
+-rwxr-xr-x  1 root root       22840 Oct  6 16:40 xmlcatalog
+-rwxr-xr-x  1 root root       80840 Oct  6 16:40 xmllint
+-rwxr-xr-x  1 root root         933 Jan 23  2023 xq-python
+-rwxr-xr-x  1 root root        5167 Dec 17 12:41 xsubpp
+-rwxr-xr-x  1 root root        5701 Jul 15 00:17 xvfb-run
+-rwxr-xr-x  1 root root       89008 Oct  9 15:54 xz
+lrwxrwxrwx  1 root root           2 Oct  9 15:54 xzcat -> xz
+lrwxrwxrwx  1 root root           6 Oct  9 15:54 xzcmp -> xzdiff
+-rwxr-xr-x  1 root root        7422 Oct  9 15:54 xzdiff
+lrwxrwxrwx  1 root root           6 Oct  9 15:54 xzegrep -> xzgrep
+lrwxrwxrwx  1 root root           6 Oct  9 15:54 xzfgrep -> xzgrep
+-rwxr-xr-x  1 root root       10333 Oct  9 15:54 xzgrep
+-rwxr-xr-x  1 root root        1813 Oct  9 15:54 xzless
+-rwxr-xr-x  1 root root        2190 Oct  9 15:54 xzmore
+lrwxrwxrwx  1 root root          22 Sep 16 13:14 yacc -> /etc/alternatives/yacc
+lrwxrwxrwx  1 root root          27 Mar 30  2024 yaml2obj -> ../lib/llvm-18/bin/yaml2obj
+lrwxrwxrwx  1 root root          27 May 27  2024 yaml2obj-18 -> ../lib/llvm-18/bin/yaml2obj
+-rwxr-xr-x  1 root root       35208 Aug 25 15:09 yes
+lrwxrwxrwx  1 root root           8 Apr  8  2024 ypdomainname -> hostname
+-rwxr-xr-x  1 root root         933 Jan 23  2023 yq
+-rwxr-xr-x  1 root root        1984 Jul  3 11:53 zcat
+-rwxr-xr-x  1 root root        1678 Jul  3 11:53 zcmp
+-rwxr-xr-x  1 root root        6447 Jul  3 11:53 zdiff
+-rwxr-xr-x  1 root root       31008 Dec  2 18:34 zdump
+-rwxr-xr-x  1 root root          29 Jul  3 11:53 zegrep
+-rwxr-xr-x  1 root root          29 Jul  3 11:53 zfgrep
+-rwxr-xr-x  1 root root        2081 Jul  3 11:53 zforce
+-rwxr-xr-x  1 root root        8103 Jul  3 11:53 zgrep
+-rwxr-xr-x  1 root root      211952 Nov 30 04:35 zip
+-rwxr-xr-x  1 root root       72088 Nov 30 04:35 zipcloak
+-rwxr-xr-x  1 root root       70193 Dec 17 12:41 zipdetails
+-rwxr-xr-x  1 root root        2959 Oct  2  2024 zipgrep
+-rwxr-xr-x  2 root root      178608 Oct  2  2024 zipinfo
+-rwxr-xr-x  1 root root       63896 Nov 30 04:35 zipnote
+-rwxr-xr-x  1 root root       59800 Nov 30 04:35 zipsplit
+-rwxr-xr-x  1 root root        2206 Jul  3 11:53 zless
+-rwxr-xr-x  1 root root        1842 Jul  3 11:53 zmore
+-rwxr-xr-x  1 root root        4577 Jul  3 11:53 znew
