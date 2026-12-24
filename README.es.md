@@ -1,5 +1,7 @@
 # tersa
 
+<p align="center"><img src="assets/banner.es.svg" alt="tersa convierte una salida larga en una breve" width="640"></p>
+
 **Menos costo en tokens en los agentes de programación.** tersa acorta las salidas largas de terminal antes de que el agente las lea y conserva los errores, el resumen y las líneas que importan. No agrega nada a tus peticiones, y en Claude Code también te muestra a dónde se va el resto del costo y cómo bajarlo.
 
 Funciona con **Claude Code, Codex, Antigravity, Cursor, Gemini CLI, Copilot CLI** y **OpenCode**.

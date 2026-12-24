@@ -1,5 +1,7 @@
 # tersa
 
+<p align="center"><img src="assets/banner.svg" alt="tersa turns a long output into a short one" width="640"></p>
+
 [![ci](https://github.com/SaulNapoles/tersa/actions/workflows/ci.yml/badge.svg)](https://github.com/SaulNapoles/tersa/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
