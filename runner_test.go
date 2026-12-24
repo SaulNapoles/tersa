@@ -2,6 +2,7 @@ package main
 
 import (
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -33,7 +34,7 @@ func TestSessionKeepsCwdAndEnv(t *testing.T) {
 	s := testSession(t)
 	dir := t.TempDir()
 	os.Mkdir(dir+"/sub", 0o755)
-	s.Run("cd "+dir+"/sub && export FOO=bar", "", 5*time.Second, true)
+	s.Run("cd '"+filepath.ToSlash(dir)+"/sub' && export FOO=bar", "", 5*time.Second, true)
 	r := s.Run("pwd; echo $FOO", "", 5*time.Second, true)
 	if !strings.Contains(string(r.Output), "/sub\nbar") {
 		t.Fatalf("state not kept: %q", r.Output)

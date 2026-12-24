@@ -20,7 +20,7 @@ func TestPowerShellFallback(t *testing.T) {
 	}
 	dir := t.TempDir()
 	s.Run("Set-Location -LiteralPath '"+dir+"'", "", 30*time.Second, true)
-	if got := s.Cwd(); !strings.EqualFold(strings.TrimRight(got, `\`), strings.TrimRight(dir, `\`)) {
+	if got := s.Cwd(); !sameFile(got, dir) {
 		t.Fatalf("cwd not kept: %q want %q", got, dir)
 	}
 	r = s.Run("Get-Item does-not-exist", "", 30*time.Second, true)
