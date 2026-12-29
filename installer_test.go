@@ -108,7 +108,7 @@ func TestInstallPs1(t *testing.T) {
 				"SCRIPT="+script, "RELEASE="+release(t, asset, program, c.sums))
 			out, err := cmd.CombinedOutput()
 			_, statErr := os.Stat(filepath.Join(dest, "tersa.exe"))
-			if installed := statErr == nil; installed != c.ok || c.ok && (err != nil || !strings.Contains(string(out), "would change")) {
+			if installed := statErr == nil; installed != c.ok || c.ok && (err != nil || !strings.Contains(string(out), "would change")) || !c.ok && !strings.Contains(string(out), "doesn't match its checksum") {
 				t.Errorf("%v, installed: %v\n%s", err, installed, out)
 			}
 		})

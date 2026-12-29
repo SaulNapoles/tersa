@@ -33,7 +33,9 @@ try {
         $sums = "$tmp\SHA256SUMS"
     }
     $line = Get-Content $sums | Where-Object { $_ -match " $([Regex]::Escape($asset))$" } | Select-Object -First 1
-    $got = (Get-FileHash "$tmp\tersa.exe" -Algorithm SHA256).Hash
+    # not Get-FileHash: Windows PowerShell doesn't find it when PowerShell 7 started it
+    $sha = [Security.Cryptography.SHA256]::Create()
+    $got = [BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes((Join-Path $tmp 'tersa.exe')))) -replace '-', ''
     if (-not $line -or ($line -split '\s+')[0] -ne $got) {
         throw "$asset doesn't match its checksum in SHA256SUMS, or has none; not installing"
     }
@@ -41,7 +43,7 @@ try {
 } finally {
     Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
 }
-Unblock-File $exe
+try { Unblock-File $exe } catch { Write-Verbose "$_" } # only Windows needs it
 Write-Host "Installed $(& $exe version) to $exe"
 
 $userPath = "$([Environment]::GetEnvironmentVariable('Path', 'User'))" # it can be missing

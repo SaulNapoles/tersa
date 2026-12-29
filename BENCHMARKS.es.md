@@ -22,18 +22,18 @@ go build -o tersa . && ./tersa measure bench/manifest.json
 |---|---:|---:|---:|---:|
 | npm install (log detallado) | 2156 · 0/1 | 4107 · 1/1 | 4107 · 1/1 | 6008 · 1/1 |
 | Pruebas de Express con 1 prueba fallida | 10040 · 0/5 | 10040 · 0/5 | 513 · 5/5 | 506 · 5/5 |
-| git log --stat (120 commits) | 2155 · 1/1 | 4025 · 1/1 | 4025 · 1/1 | 6051 · 1/1 |
+| git log --stat (120 commits) | 2155 · 1/1 | 4024 · 1/1 | 4024 · 1/1 | 6050 · 1/1 |
 | find de archivos .go | 18862 · 2/2 | 3955 · 2/2 | 3955 · 2/2 | 5816 · 2/2 |
 | go test -v (pasa) | 9431 · 1/1 | 145 · 1/1 | 145 · 1/1 | 136 · 1/1 |
 | go build con 2 errores | 72 · 2/2 | 72 · 2/2 | 72 · 2/2 | 80 · 2/2 |
 | pytest -v con 1 fallo | 10040 · 0/3 | 10040 · 0/3 | 790 · 3/3 | 783 · 3/3 |
 | log de 3,200 líneas que termina en error | 10040 · 0/3 | 10040 · 0/3 | 10040 · 0/3 | 2097 · 3/3 |
-| npm ls --all | 19244 · 1/1 | 1379 · 1/1 | 1379 · 1/1 | 1317 · 1/1 |
+| npm ls --all | 19244 · 1/1 | 1520 · 1/1 | 1520 · 1/1 | 1458 · 1/1 |
 | go list -json (JSON grande) | 9196 · 1/1 | 1234 · 1/1 | 1234 · 1/1 | 1172 · 1/1 |
 | ls -la /usr/bin | 2155 · 0/1 | 4036 · 1/1 | 4036 · 1/1 | 5954 · 1/1 |
 | git diff pequeño | 3366 · 0/0 | 3366 · 0/0 | 3366 · 0/0 | 3373 · 0/0 |
-| **Total** | **96757 · 8/21** | **52439 · 10/21** | **33662 · 18/21** | **33293 · 21/21** |
-| Más pequeño |  | 46% | 65% | 66% |
+| **Total** | **96757 · 8/21** | **52579 · 10/21** | **33802 · 18/21** | **33433 · 21/21** |
+| Más pequeño |  | 46% | 65% | 65% |
 
 La diferencia mayor está en lo que se conserva. Cuando una corrida larga de pruebas falla, Claude Code no muestra ni la prueba que falló ni el resumen, porque están al final; `--wrap` y `run` los conservan, en menos de 1,000 caracteres. `--wrap` no toca `python3 app.py`, porque tersa no puede saber si un programa tuyo termina algún día. En salidas de más de 30,000 caracteres, tersa manda *más* texto que la vista previa de Claude Code (de 4,000 a 6,000 caracteres en vez de 2,000), a cambio del final y los errores.
 
@@ -56,9 +56,9 @@ Las cifras son tokens de entrada equivalentes (multiplica por el precio de entra
 | Escenario | Llamadas | Costo con 10 turnos más | Costo con 40 turnos más |
 |---|---:|---:|---:|
 | Sin tersa | 12 | 160978 (0% menos) | 395771 (0% menos) |
-| Hook | 12 | 130709 (19% menos) | 332263 (16% menos) |
-| Hook y `--wrap` | 12 | 116609 (28% menos) | 304081 (23% menos) |
-| Hook y herramientas MCP (lotes) | 5 | 78240 (51% menos) | 254410 (36% menos) |
+| Hook | 12 | 130798 (19% menos) | 332458 (16% menos) |
+| Hook y `--wrap` | 12 | 116698 (28% menos) | 304275 (23% menos) |
+| Hook y herramientas MCP (lotes) | 5 | 78333 (51% menos) | 254607 (36% menos) |
 
 Es una sesión con mucho uso de terminal. En una sesión típica buena parte del costo es leer y editar archivos, donde tersa no hace nada, así que el ahorro real será menor. Por eso importa la prueba A/B de abajo.
 
@@ -287,17 +287,17 @@ Aquí rtk solo ve `make`. Si el agente corre `go test` directamente, rtk tambié
 |---|---:|---:|---:|---:|---:|
 | npm install (log detallado) | 16002 · 1/1 | 7676 · 1/1 | 3664 · 1/1 | 4107 · 1/1 | 6008 · 1/1 |
 | Pruebas de Express con 1 prueba fallida | 14679 · 2/5 | 7286 · 2/5 | 3605 · 2/5 | 513 · 5/5 | 506 · 5/5 |
-| git log --stat (120 commits) | 32657 · 1/1 | 7894 · 1/1 | 3893 · 1/1 | 4025 · 1/1 | 6051 · 1/1 |
+| git log --stat (120 commits) | 32657 · 1/1 | 7894 · 1/1 | 3893 · 1/1 | 4024 · 1/1 | 6050 · 1/1 |
 | find de archivos .go | 16347 · 2/2 | 7873 · 2/2 | 3887 · 2/2 | 3955 · 2/2 | 5816 · 2/2 |
 | go test -v (pasa) | 9448 · 1/1 | 768 · 1/1 | 769 · 1/1 | 145 · 1/1 | 136 · 1/1 |
 | go build con 2 errores | 99 · 2/2 | 99 · 2/2 | 99 · 2/2 | 72 · 2/2 | 80 · 2/2 |
 | pytest -v con 1 fallo | 752 · 3/3 | 752 · 3/3 | 751 · 3/3 | 790 · 3/3 | 783 · 3/3 |
 | log de 3,200 líneas que termina en error | 16178 · 2/3 | 7805 · 2/3 | 3778 · 2/3 | 10040 · 0/3 | 2097 · 3/3 |
-| npm ls --all | 12933 · 1/1 | 6079 · 1/1 | 3925 · 1/1 | 1379 · 1/1 | 1317 · 1/1 |
+| npm ls --all | 12933 · 1/1 | 6079 · 1/1 | 3925 · 1/1 | 1520 · 1/1 | 1458 · 1/1 |
 | go list -json (JSON grande) | 9214 · 1/1 | 1138 · 1/1 | 1138 · 1/1 | 1234 · 1/1 | 1172 · 1/1 |
 | ls -la /usr/bin | 16160 · 1/1 | 7815 · 1/1 | 3813 · 1/1 | 4036 · 1/1 | 5954 · 1/1 |
 | git diff pequeño | 3384 · 0/0 | 3384 · 0/0 | 3384 · 0/0 | 3366 · 0/0 | 3373 · 0/0 |
-| **Total** | **147853 · 17/21** | **58569 · 17/21** | **32706 · 17/21** | **33662 · 18/21** | **33293 · 21/21** |
+| **Total** | **147853 · 17/21** | **58569 · 17/21** | **32706 · 17/21** | **33802 · 18/21** | **33433 · 21/21** |
 
 - **Como se instala, corta en 16,384 caracteres** y conserva el inicio y el final. Con `compact` también junta líneas, y el límite se puede bajar.
 - **Es tan buena como tersa con pytest y Go.** En Express conserva la aserción, pero pierde el nombre de la prueba y los totales, y en el log largo pierde una advertencia que está en el medio. Ahí queda mejor que `--wrap`, que nunca toca tus propios programas.

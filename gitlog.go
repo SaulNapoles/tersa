@@ -16,14 +16,14 @@ var (
 )
 
 // gitLogDigest turns a long git log into one line per commit, after the newest
-// one as it was. Cutting the middle, as with other outputs, would hide whole
+// one, which says so if it is cut. Cutting the middle, as with other outputs, would hide whole
 // commits. It gives up when
 // the log has patches, a graph or another format.
 func gitLogDigest(lines []string) ([]item, bool) {
 	if len(lines) == 0 || !commitRe.MatchString(lines[0]) {
 		return nil, false
 	}
-	type commit struct{ hash, refs, author, date, subject, files string }
+	type commit struct{ hash, refs, author, date, subject, files, sum string }
 	var all []commit
 	var at []int
 	for i, l := range lines {
@@ -48,15 +48,33 @@ func gitLogDigest(lines []string) ([]item, bool) {
 		} else if c.subject == "" && strings.HasPrefix(l, "    ") {
 			c.subject = strings.TrimSpace(l)
 		} else if m := filesSumRe.FindStringSubmatch(l); m != nil {
-			c.files = " · files: " + m[1]
+			c.files, c.sum = " · files: "+m[1], l
 		}
 	}
 	if len(all) < 5 {
 		return nil, false
 	}
 	var out []item
-	for i, l := range lines[:min(at[1]-1, 15)] {
+	newest := lines[:at[1]-1]
+	for len(newest) > 0 && strings.TrimSpace(newest[len(newest)-1]) == "" {
+		newest = newest[:len(newest)-1]
+	}
+	const keep = 15
+	for i, l := range newest[:min(len(newest), keep)] {
 		out = append(out, item{text: shortenLine(l, 300), orig: i + 1})
+	}
+	// Without this, Claude asks again for how many files it touched.
+	if rest := len(newest) - keep; rest > 0 {
+		sum := all[0].sum
+		if sum != "" {
+			rest--
+		}
+		if rest > 0 {
+			out = append(out, item{text: fmt.Sprintf("··· [%d more lines of this commit omitted] ···", rest), orig: keep + 1})
+		}
+		if sum != "" {
+			out = append(out, item{text: sum, orig: len(newest)})
+		}
 	}
 	out = append(out, item{text: fmt.Sprintf("The other %d commits, one per line (hash, date, author, subject):", len(all)-1), orig: at[1]})
 	for i, c := range all {

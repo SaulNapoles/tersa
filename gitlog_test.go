@@ -43,3 +43,16 @@ func TestGitLogGivesUp(t *testing.T) {
 		}
 	}
 }
+
+func TestGitLogSaysThatTheNewestIsCut(t *testing.T) {
+	log := fakeLog(40, "")
+	long := strings.Replace(log, "    A long explanation of why.\n", strings.Repeat("    Why.\n", 20), 1)
+	r := Digest([]byte(long), DigestOptions{MaxChars: 5000})
+	// 7 lines before, 20 of the message, 4 after: 15 stay, and the last one too
+	if want := "··· [15 more lines of this commit omitted] ···\n 3 files changed, 9 insertions(+)\nThe other 39 commits"; !strings.Contains(r.Text, want) {
+		t.Errorf("no %q in\n%s", want, r.Text)
+	}
+	if r = Digest([]byte(log), DigestOptions{MaxChars: 5000}); strings.Contains(r.Text, "omitted") {
+		t.Errorf("nothing is cut here:\n%s", r.Text)
+	}
+}

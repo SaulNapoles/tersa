@@ -22,18 +22,18 @@ go build -o tersa . && ./tersa measure bench/manifest.json
 |---|---:|---:|---:|---:|
 | npm install (verbose log) | 2156 · 0/1 | 4107 · 1/1 | 4107 · 1/1 | 6008 · 1/1 |
 | Express test suite with 1 failing test | 10040 · 0/5 | 10040 · 0/5 | 513 · 5/5 | 506 · 5/5 |
-| git log --stat (120 commits) | 2155 · 1/1 | 4025 · 1/1 | 4025 · 1/1 | 6051 · 1/1 |
+| git log --stat (120 commits) | 2155 · 1/1 | 4024 · 1/1 | 4024 · 1/1 | 6050 · 1/1 |
 | find of .go files | 18862 · 2/2 | 3955 · 2/2 | 3955 · 2/2 | 5816 · 2/2 |
 | go test -v (passing) | 9431 · 1/1 | 145 · 1/1 | 145 · 1/1 | 136 · 1/1 |
 | go build with 2 errors | 72 · 2/2 | 72 · 2/2 | 72 · 2/2 | 80 · 2/2 |
 | pytest -v with 1 failure | 10040 · 0/3 | 10040 · 0/3 | 790 · 3/3 | 783 · 3/3 |
 | 3,200-line app log ending in a crash | 10040 · 0/3 | 10040 · 0/3 | 10040 · 0/3 | 2097 · 3/3 |
-| npm ls --all | 19244 · 1/1 | 1379 · 1/1 | 1379 · 1/1 | 1317 · 1/1 |
+| npm ls --all | 19244 · 1/1 | 1520 · 1/1 | 1520 · 1/1 | 1458 · 1/1 |
 | go list -json (large JSON) | 9196 · 1/1 | 1234 · 1/1 | 1234 · 1/1 | 1172 · 1/1 |
 | ls -la /usr/bin | 2155 · 0/1 | 4036 · 1/1 | 4036 · 1/1 | 5954 · 1/1 |
 | small git diff | 3366 · 0/0 | 3366 · 0/0 | 3366 · 0/0 | 3373 · 0/0 |
-| **Total** | **96757 · 8/21** | **52439 · 10/21** | **33662 · 18/21** | **33293 · 21/21** |
-| Smaller |  | 46% | 65% | 66% |
+| **Total** | **96757 · 8/21** | **52579 · 10/21** | **33802 · 18/21** | **33433 · 21/21** |
+| Smaller | | 46% | 65% | 65% |
 
 The bigger difference is in what survives. When a long test run fails, Claude Code shows neither the failing test nor the summary, because they are at the end; `--wrap` and `run` keep them, in under 1,000 characters. `--wrap` doesn't touch `python3 app.py`, because tersa can't know if a program of yours ever ends. For outputs over 30,000 characters tersa sends *more* text than Claude Code's preview (4,000 to 6,000 characters instead of 2,000), in exchange for the end and the errors.
 
@@ -56,9 +56,9 @@ Figures are in input-token equivalents (multiply by your model's input price).
 | Scenario | Tool calls | Cost with 10 more turns | Cost with 40 more turns |
 |---|---:|---:|---:|
 | Without tersa | 12 | 160978 (0% less) | 395771 (0% less) |
-| Hook | 12 | 130709 (19% less) | 332263 (16% less) |
-| Hook and `--wrap` | 12 | 116609 (28% less) | 304081 (23% less) |
-| Hook and MCP tools (batches) | 5 | 78240 (51% less) | 254410 (36% less) |
+| Hook | 12 | 130798 (19% less) | 332458 (16% less) |
+| Hook and `--wrap` | 12 | 116698 (28% less) | 304275 (23% less) |
+| Hook and MCP tools (batches) | 5 | 78333 (51% less) | 254607 (36% less) |
 
 This is a terminal-heavy session. In a typical session much of the cost is reading and editing files, where tersa does nothing, so real savings will be lower. That is why the A/B test below matters.
 
@@ -287,17 +287,17 @@ Here rtk only sees `make`. If the agent runs `go test` itself, rtk keeps the fai
 |---|---:|---:|---:|---:|---:|
 | npm install (verbose log) | 16002 · 1/1 | 7676 · 1/1 | 3664 · 1/1 | 4107 · 1/1 | 6008 · 1/1 |
 | Express test suite with 1 failing test | 14679 · 2/5 | 7286 · 2/5 | 3605 · 2/5 | 513 · 5/5 | 506 · 5/5 |
-| git log --stat (120 commits) | 32657 · 1/1 | 7894 · 1/1 | 3893 · 1/1 | 4025 · 1/1 | 6051 · 1/1 |
+| git log --stat (120 commits) | 32657 · 1/1 | 7894 · 1/1 | 3893 · 1/1 | 4024 · 1/1 | 6050 · 1/1 |
 | find of .go files | 16347 · 2/2 | 7873 · 2/2 | 3887 · 2/2 | 3955 · 2/2 | 5816 · 2/2 |
 | go test -v (passing) | 9448 · 1/1 | 768 · 1/1 | 769 · 1/1 | 145 · 1/1 | 136 · 1/1 |
 | go build with 2 errors | 99 · 2/2 | 99 · 2/2 | 99 · 2/2 | 72 · 2/2 | 80 · 2/2 |
 | pytest -v with 1 failure | 752 · 3/3 | 752 · 3/3 | 751 · 3/3 | 790 · 3/3 | 783 · 3/3 |
 | 3,200-line app log ending in a crash | 16178 · 2/3 | 7805 · 2/3 | 3778 · 2/3 | 10040 · 0/3 | 2097 · 3/3 |
-| npm ls --all | 12933 · 1/1 | 6079 · 1/1 | 3925 · 1/1 | 1379 · 1/1 | 1317 · 1/1 |
+| npm ls --all | 12933 · 1/1 | 6079 · 1/1 | 3925 · 1/1 | 1520 · 1/1 | 1458 · 1/1 |
 | go list -json (large JSON) | 9214 · 1/1 | 1138 · 1/1 | 1138 · 1/1 | 1234 · 1/1 | 1172 · 1/1 |
 | ls -la /usr/bin | 16160 · 1/1 | 7815 · 1/1 | 3813 · 1/1 | 4036 · 1/1 | 5954 · 1/1 |
 | small git diff | 3384 · 0/0 | 3384 · 0/0 | 3384 · 0/0 | 3366 · 0/0 | 3373 · 0/0 |
-| **Total** | **147853 · 17/21** | **58569 · 17/21** | **32706 · 17/21** | **33662 · 18/21** | **33293 · 21/21** |
+| **Total** | **147853 · 17/21** | **58569 · 17/21** | **32706 · 17/21** | **33802 · 18/21** | **33433 · 21/21** |
 
 - **As installed, it cuts at 16,384 characters** and keeps the start and the end. With `compact` it also folds lines, and the limit can be lowered.
 - **It is as good as tersa with pytest and Go.** In Express it keeps the assertion but loses the name of the test and the totals, and in the long log it loses a warning in the middle. There it does better than `--wrap`, which never touches your own programs.

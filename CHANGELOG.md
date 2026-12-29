@@ -10,11 +10,13 @@ tersa follows [Semantic Versioning](https://semver.org) (SemVer). [When each num
 - **`tersa show ID --all`** prints the whole output, without limit, header or line numbers, to count or filter it. The note that the hook leaves suggests it, and is 32 to 37 characters longer for that.
 - tersa now says that it follows Semantic Versioning, and `CONTRIBUTING.md` explains when each number goes up. A test checks that `tersa version` is the last one in this file.
 - `bench/ab.sh` has a second scenario, with long commands that end without an error, which is what the hook can shorten. It reports each scenario separately and how many outputs tersa cut, and a run that fails no longer stops the script. `BENCHMARKS.md` explains that the hook doesn't shorten commands that end with an error.
-- **Fixed: `irm … | iex` failed on Windows** before it downloaded anything ("Cannot bind argument to parameter 'Path'").
+- **Fixed: `irm … | iex` failed on Windows** before it downloaded anything ("Cannot bind argument to parameter 'Path'"), and later on in a Windows PowerShell started from PowerShell 7.
 - **The installers don't install what they can't verify.** If `SHA256SUMS` had no line for the binary, they installed it without checking. Also, `curl … | sh` used a `dist/tersa-…` of the current folder if there was one; now only an `install.sh` run from a copy of the repository does that.
 - **Fixed: with a full disk, tersa cut an output and pointed to a copy that wasn't whole.** Now, without a whole copy, the hook leaves the output as it was.
 - **Old outputs are really deleted.** In the hook, tersa could end before deleting what was older than 48 hours. The variables that the MCP server leaves behind when it is killed are deleted too.
 - **Settings files are replaced in one step,** so a computer that stops halfway doesn't leave half a file. Links and permissions stay as they were. A settings file with something after its closing brace is no longer accepted: that part was lost.
+- **`npm ls` comes with its packages counted**: different ones, installed copies and entries of the whole tree. Counting them from the drawing went wrong in 4 of 15 measured sessions.
+- A long `git log` says when the newest commit is cut and how many files it touched. Before, everything after its line 15 was missing without a word.
 - `tersa uninstall` no longer takes the hook of another tool for its own because a folder of its path is called `tersa`.
 - In Copilot CLI, a result that is marked as a failure keeps its mark when tersa shortens it.
 - A mistake of tersa in one MCP request no longer stops the server.
