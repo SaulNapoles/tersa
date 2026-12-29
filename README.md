@@ -65,9 +65,9 @@ When Claude limits the output itself, as it often does, there is nothing to shor
 | | Characters Claude reads | Key facts kept |
 |---|---:|---:|
 | Without tersa (Claude Code's own limits) | 96,757 | 8 of 21 |
-| Hook | 52,439 (46% less) | 10 of 21 |
-| Hook and `--wrap` | 33,662 (65% less) | 18 of 21 |
-| `run` | 33,293 (66% less) | 21 of 21 |
+| Hook | 52,579 (46% less) | 10 of 21 |
+| Hook and `--wrap` | 33,802 (65% less) | 18 of 21 |
+| `run` | 33,433 (65% less) | 21 of 21 |
 
 How it was measured, and what it doesn't prove: [Why tersa](COMPARISON.md) and [BENCHMARKS.md](BENCHMARKS.md).
 

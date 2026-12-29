@@ -120,28 +120,37 @@ RTK=1 bench/ab.sh 3      # adds a third side with rtk's hook
 MCP=1 bench/ab.sh 3      # tersa with its MCP tools, not only the hook
 ```
 
-### Result of `long`: 59% less, and one wrong answer
+### Result of `long`: 80% less, after fixes that came from this same task
 
-December 29, 2026, Claude Code 2.1.358, model sonnet, tersa 0.7.0 with only the hook, five runs per side, one at a time. Cost in USD · turns.
+December 29, 2026, Claude Code 2.1.358, sonnet model, the final tersa 0.7.0 with only the hook, five runs per side, one at a time. Cost in USD · turns.
 
-| Round | Without | With tersa's hook |
+| Round | Without | With the tersa hook |
 |---|---:|---:|
-| 1 | 0.178 · 9 | 0.084 · 7 |
-| 2 | 0.127 · 9 | 0.041 · 6 (wrong answer) |
-| 3 | 0.145 · 10 | 0.062 · 6 |
-| 4 | 0.137 · 10 | 0.064 · 8 |
-| 5 | 0.129 · 9 | 0.040 · 6 |
-| **Average** | **0.143 · 9.4** | **0.058 · 6.6** |
-| **Right answers** | **5/5** | **4/5** |
+| 1 | 0.171 · 8 | 0.056 · 4 |
+| 2 | 0.186 · 7 | 0.025 · 4 |
+| 3 | 0.125 · 10 | 0.024 · 4 |
+| 4 | 0.157 · 10 | 0.024 · 4 |
+| 5 | 0.142 · 9 | 0.026 · 4 |
+| **Average** | **0.156 · 8.8** | **0.031 · 4.0** |
+| **Right answers** | **5/5** | **5/5** |
 
-- **Every run with tersa cost less than any run without it.** Without round 2 on both sides, the difference is 57%. Time was the same: 24 seconds on average on both sides.
-- **The wrong answer:** Claude reported 254 distinct packages instead of 393. It had the whole list (`tersa show ID --all | awk …`), but its `awk` skipped the lines drawn with `├─┬`. In rounds 1 and 4 it made the same mistake, noticed it and counted again. The mistake is Claude's, but tersa has a part in it: without tersa, Claude counted with `npm ls --all --parseable` or npm's lock file, which are easier to count.
+**Don't take 80% as what tersa saves.** It is one task in one project, and tersa was changed three times because of what this task showed. Section 5 has other tasks. What changed is that Claude no longer looks twice: it ran the three commands and answered.
+
+**Before the last fix, 4 of 15 answers were wrong with tersa, and none without it.** These are three earlier measurements of 0.7.0 on the same day, five runs per side each:
+
+| Measurement | Without | With the tersa hook | Difference | Right with tersa |
+|---|---:|---:|---:|---:|
+| First | 0.143 · 9.4 | 0.058 · 6.6 | 59% less | 4/5 |
+| Second | 0.137 · 9.0 | 0.061 · 6.0 | 55% less | 4/5 |
+| Third | 0.138 · 9.2 | 0.044 · 6.0 | 68% less | 3/5 |
+
+- **The mistake was always the number of packages.** Claude had the whole list (`tersa show ID --all | awk …`), but its `awk` skipped the lines drawn with `├─┬`. Without tersa it counted with `npm ls --all --parseable` or with npm's lock file, which are easier to count.
+- **The fix:** tersa now counts the packages of `npm ls` itself and writes the totals under the tree. We compared them with npm's own count in Express and in four projects that are not part of this test: axios, npm, Commander and yargs. When a line of the tree is in doubt, as in Mocha, it gives no totals.
+- **The other fix:** the newest commit of `git log` was cut without saying so, and lost its number of files. Claude had to ask for it.
 - **Claude also read less.** Without tersa it opened the messages of the three commits and its summaries have more detail. With tersa it mostly summarized them from their subjects, and said so. Part of the savings comes from there.
-- **The hook cut 15 outputs,** from 164,355 characters to 30,980.
-- **This is not a general figure.** It is one task, on one project, and 0.7.0 fixes a problem found in this same task. Section 5 has other tasks.
-- "How many packages" has more than one right answer: 424 installed, 393 distinct (name and version) or 681 entries in the tree. We accepted any of them. The number of tests and the three commits were right in all ten runs.
+- "How many packages" has more than one right answer: 424 installed, 393 distinct (name and version) or 681 entries in the tree. We accepted any of them. The number of tests and the three commits were right in every run.
 
-**With 0.6.0, the same day,** the averages were 0.144 · 9.2 without and 0.119 · 8.8 with tersa: 17% less, or 7% without the round that it got wrong, and two of the five rounds cost more. That wrong answer was tersa's fault: `tersa show ID | awk …` stopped at 12,000 characters without a visible warning, and Claude counted 201 packages. In other rounds it noticed the cut and asked again by parts, which cost turns. That is why 0.7.0 has `--all` and warns on stderr. In the new run, Claude used `--all` to count in all five rounds.
+**With 0.6.0, the same day,** the averages were 0.144 · 9.2 without and 0.119 · 8.8 with tersa: 17% less, or 7% without the round that it got wrong, and two of the five rounds cost more. That wrong answer was tersa's fault: `tersa show ID | awk …` stopped at 12,000 characters without a visible warning, and Claude counted 201 packages. In other rounds it noticed the cut and asked again by parts, which cost turns. That is why 0.7.0 has `--all` and warns on stderr. In the first measurement of 0.7.0, Claude used `--all` to count in all five rounds.
 
 ### Result of `broken`: no savings on this task
 

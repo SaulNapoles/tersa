@@ -62,9 +62,9 @@ Cuando Claude limita la salida por su cuenta, como hace seguido, no hay nada que
 | | Caracteres que lee Claude | Datos clave conservados |
 |---|---:|---:|
 | Sin tersa (límites propios de Claude Code) | 96,757 | 8 de 21 |
-| Hook | 52,439 (46% menos) | 10 de 21 |
-| Hook y `--wrap` | 33,662 (65% menos) | 18 de 21 |
-| `run` | 33,293 (66% menos) | 21 de 21 |
+| Hook | 52,579 (46% menos) | 10 de 21 |
+| Hook y `--wrap` | 33,802 (65% menos) | 18 de 21 |
+| `run` | 33,433 (65% menos) | 21 de 21 |
 
 Cómo se midió y qué no demuestra: [Por qué tersa](COMPARISON.es.md) y [BENCHMARKS.es.md](BENCHMARKS.es.md).
 

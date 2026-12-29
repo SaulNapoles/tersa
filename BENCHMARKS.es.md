@@ -120,28 +120,37 @@ RTK=1 bench/ab.sh 3      # agrega un tercer lado con el hook de rtk
 MCP=1 bench/ab.sh 3      # tersa con sus herramientas MCP, no solo el hook
 ```
 
-### Resultado de `long`: 59% menos, y una respuesta equivocada
+### Resultado de `long`: 80% menos, tras arreglos que salieron de esta misma tarea
 
-29 de diciembre de 2026, Claude Code 2.1.358, modelo sonnet, tersa 0.7.0 con solo el hook, cinco corridas por lado, una a la vez. Costo en USD · turnos.
+29 de diciembre de 2026, Claude Code 2.1.358, modelo sonnet, la versión final de tersa 0.7.0 con solo el hook, cinco corridas por lado, una a la vez. Costo en USD · turnos.
 
 | Ronda | Sin nada | Con el hook de tersa |
 |---|---:|---:|
-| 1 | 0.178 · 9 | 0.084 · 7 |
-| 2 | 0.127 · 9 | 0.041 · 6 (respuesta equivocada) |
-| 3 | 0.145 · 10 | 0.062 · 6 |
-| 4 | 0.137 · 10 | 0.064 · 8 |
-| 5 | 0.129 · 9 | 0.040 · 6 |
-| **Promedio** | **0.143 · 9.4** | **0.058 · 6.6** |
-| **Respuestas correctas** | **5/5** | **4/5** |
+| 1 | 0.171 · 8 | 0.056 · 4 |
+| 2 | 0.186 · 7 | 0.025 · 4 |
+| 3 | 0.125 · 10 | 0.024 · 4 |
+| 4 | 0.157 · 10 | 0.024 · 4 |
+| 5 | 0.142 · 9 | 0.026 · 4 |
+| **Promedio** | **0.156 · 8.8** | **0.031 · 4.0** |
+| **Respuestas correctas** | **5/5** | **5/5** |
 
-- **Todas las corridas con tersa costaron menos que cualquiera sin él.** Sin la ronda 2 en los dos lados, la diferencia es de 57%. El tiempo fue el mismo: 24 segundos en promedio en ambos lados.
-- **La respuesta equivocada:** Claude reportó 254 paquetes distintos en vez de 393. Tenía la lista completa (`tersa show ID --all | awk …`), pero su `awk` se saltó las líneas dibujadas con `├─┬`. En las rondas 1 y 4 cometió el mismo error, lo notó y volvió a contar. El error es de Claude, pero tersa tiene parte: sin tersa, Claude contó con `npm ls --all --parseable` o con el lock de npm, que son más fáciles de contar.
+**No tomes el 80% como lo que ahorra tersa.** Es una sola tarea en un solo proyecto, y tersa se cambió tres veces por lo que mostró esta tarea. En la sección 5 hay otras. Lo que cambió es que Claude ya no consulta dos veces: corrió los tres comandos y respondió.
+
+**Antes del último arreglo, 4 de 15 respuestas fueron equivocadas con tersa, y ninguna sin él.** Son tres mediciones anteriores de 0.7.0, del mismo día, cada una con cinco corridas por lado:
+
+| Medición | Sin nada | Con el hook de tersa | Diferencia | Correctas con tersa |
+|---|---:|---:|---:|---:|
+| Primera | 0.143 · 9.4 | 0.058 · 6.6 | 59% menos | 4/5 |
+| Segunda | 0.137 · 9.0 | 0.061 · 6.0 | 55% menos | 4/5 |
+| Tercera | 0.138 · 9.2 | 0.044 · 6.0 | 68% menos | 3/5 |
+
+- **El error siempre fue el número de paquetes.** Claude tenía la lista completa (`tersa show ID --all | awk …`), pero su `awk` se saltaba las líneas dibujadas con `├─┬`. Sin tersa contó con `npm ls --all --parseable` o con el lock de npm, que son más fáciles de contar.
+- **El arreglo:** ahora tersa cuenta los paquetes de `npm ls` y escribe los totales bajo el árbol. Los comparamos con la cuenta del propio npm en Express y en cuatro proyectos que no son parte de esta prueba: axios, npm, Commander y yargs. Si alguna línea del árbol deja dudas, como en Mocha, no da totales.
+- **El otro arreglo:** el commit más nuevo de `git log` se cortaba sin decirlo y perdía su número de archivos. Claude tenía que pedirlo.
 - **Claude también leyó menos.** Sin tersa abrió los mensajes de los tres commits y sus resúmenes tienen más detalle. Con tersa los resumió sobre todo a partir de sus títulos, y lo dijo. Parte del ahorro viene de ahí.
-- **El hook recortó 15 salidas,** de 164,355 caracteres a 30,980.
-- **No es una cifra general.** Es una sola tarea, en un solo proyecto, y 0.7.0 arregla un problema que se encontró en esta misma tarea. En la sección 5 hay otras tareas.
-- "Cuántos paquetes" tiene más de una respuesta correcta: 424 instalados, 393 distintos (nombre y versión) o 681 entradas en el árbol. Aceptamos cualquiera. El número de pruebas y los tres commits fueron correctos en las diez corridas.
+- "Cuántos paquetes" tiene más de una respuesta correcta: 424 instalados, 393 distintos (nombre y versión) o 681 entradas en el árbol. Aceptamos cualquiera. El número de pruebas y los tres commits fueron correctos en todas las corridas.
 
-**Con 0.6.0, el mismo día,** los promedios fueron 0.144 · 9.2 sin nada y 0.119 · 8.8 con tersa: 17% menos, o 7% sin la ronda en que se equivocó, y dos de las cinco rondas costaron más. Aquella respuesta equivocada fue culpa de tersa: `tersa show ID | awk …` se detenía a los 12,000 caracteres sin un aviso visible, y Claude contó 201 paquetes. En otras rondas notó el corte y volvió a pedir la salida por partes, lo que costó turnos. Por eso 0.7.0 tiene `--all` y avisa por stderr. En la nueva corrida, Claude usó `--all` para contar en las cinco rondas.
+**Con 0.6.0, el mismo día,** los promedios fueron 0.144 · 9.2 sin nada y 0.119 · 8.8 con tersa: 17% menos, o 7% sin la ronda en que se equivocó, y dos de las cinco rondas costaron más. Aquella respuesta equivocada fue culpa de tersa: `tersa show ID | awk …` se detenía a los 12,000 caracteres sin un aviso visible, y Claude contó 201 paquetes. En otras rondas notó el corte y volvió a pedir la salida por partes, lo que costó turnos. Por eso 0.7.0 tiene `--all` y avisa por stderr. En la primera medición de 0.7.0, Claude usó `--all` para contar en las cinco rondas.
 
 ### Resultado de `broken`: sin ahorro en esta tarea
 
