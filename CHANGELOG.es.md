@@ -2,6 +2,24 @@
 
 [Read in English](CHANGELOG.md)
 
+tersa sigue el [versionado semántico](https://semver.org/lang/es/) (SemVer). [Cuándo sube cada número](CONTRIBUTING.es.md#números-de-versión).
+
+## 0.7.0
+
+- **`tersa show` avisa cuando falta algo.** Se detiene a los 12,000 caracteres, y en una tubería nadie lo veía: Claude contó paquetes con `tersa show ID | awk …` y dio un número equivocado. Ahora un aviso por stderr dice cuántos caracteres faltan y cómo pedir todo.
+- **`tersa show ID --all`** imprime la salida completa, sin límite, encabezado ni números de línea, para contarla o filtrarla. La nota que deja el hook lo sugiere, y por eso mide de 32 a 37 caracteres más.
+- tersa ahora dice que sigue el versionado semántico, y `CONTRIBUTING.es.md` explica cuándo sube cada número. Una prueba revisa que `tersa version` sea la última de este archivo.
+- `bench/ab.sh` tiene un segundo escenario, con comandos largos que terminan sin error, que es lo que el hook puede acortar. Reporta cada escenario por separado y cuántas salidas recortó tersa, y una corrida que falla ya no detiene el script. `BENCHMARKS.es.md` explica que el hook no recorta los comandos que terminan con error.
+- **Corregido: `irm … | iex` fallaba en Windows** antes de descargar nada ("Cannot bind argument to parameter 'Path'").
+- **Los instaladores no instalan lo que no pueden verificar.** Si `SHA256SUMS` no tenía una línea para el binario, lo instalaban sin revisarlo. Además, `curl … | sh` usaba un `dist/tersa-…` de la carpeta actual si lo había; ahora eso solo lo hace un `install.sh` que se corre desde una copia del repositorio.
+- **Corregido: con el disco lleno, tersa recortaba una salida y remitía a una copia incompleta.** Ahora, sin una copia completa, el hook deja la salida como estaba.
+- **Las salidas viejas sí se borran.** En el hook, tersa podía terminar antes de borrar lo que tenía más de 48 horas. También se borran las variables que deja el servidor MCP cuando lo matan.
+- **Los archivos de configuración se reemplazan en un solo paso,** así que una computadora que se apaga a la mitad no deja medio archivo. Los enlaces y los permisos quedan como estaban. Ya no se acepta un archivo de configuración con algo después de la llave que lo cierra: esa parte se perdía.
+- `tersa uninstall` ya no toma por suyo el hook de otra herramienta porque una carpeta de su ruta se llame `tersa`.
+- En Copilot CLI, un resultado marcado como fallo conserva esa marca cuando tersa lo acorta.
+- Un error de tersa en una petición MCP ya no detiene el servidor.
+- Los binarios de cada versión se compilan con el Go actual, después de que las pruebas pasen en Linux, macOS y Windows, y solo si la etiqueta es la versión del programa.
+
 ## 0.6.0
 
 - **Más barato que 0.5.0 en las mismas tareas.** Las sesiones con salidas largas en Claude Code cuestan de 40% a 63% menos que sin tersa (de 34% a 51% con 0.5.0), y de 13% a 43% menos que con rtk 1.4.0. [Cómo se midió](COMPARISON.es.md).

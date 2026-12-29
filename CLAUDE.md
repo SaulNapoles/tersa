@@ -21,7 +21,7 @@ Lower token cost in coding agents (Claude Code, Codex, Antigravity, Cursor, Gemi
 - **MCP server, optional since 0.4.0** (`tersa install --mcp`) (`mcp.go`, stdio JSON-RPC written by hand): tools `run`, `run_batch`, `show`, `outline`, all with `_meta["anthropic/alwaysLoad"] = true` so they aren't deferred behind tool search. Server `instructions` tell Claude when to use each one.
 - **Digest** (`digest.go`): cleanup (ANSI, `\r` progress bars, backspaces), lossless folding of repeats, lossy folding of runs that differ only in numbers (only when over budget), then budget selection: head ~20%, tail ~30%, important lines with ±2 lines of context, gap markers `··· [lines A-B omitted] ···` (the id is only in the footer). A binary search over the line budget keeps the rendered text under `MaxChars`. Large JSON becomes a shape summary.
 - **Runner** (`runner.go`, `shell.go`, `proc_*.go`): runs commands with stdin closed, stdout+stderr on one pipe (keeps order), its own process group (killed whole on timeout), `WaitDelay` so background children holding the pipe don't hang it. `cd`/`export` persist between `run` calls through state files written by an `EXIT` trap.
-- **Store** (`store.go`): full outputs in the OS cache dir (`TERSA_HOME` overrides), 48 h / 300 files, ids are 8 hex chars and validated.
+- **Store** (`store.go`): full outputs in the OS cache dir (`TERSA_HOME` overrides), 48 h / 300 files, ids are 8 hex chars and validated. `tersa show` stops at 12,000 characters and says on stderr how many are missing; `--all` prints everything, without line numbers.
 - **Stats** (`stats.go`): `usage.log` lines `time event orig out project`; project = git root name or folder name. Old lines without project count as `(no project)`.
 - **Setup** (`install.go`, `doctor.go`): `tersa install` edits `~/.claude/settings.json` preserving key order (backup `.tersa.bak`), creates `tersa-wrap` when an agent needs it, and with `--mcp` runs `claude mcp add --scope user tersa`. `tersa doctor` checks shell, cache, hooks (and when each one last ran, from the `seen-AGENT` files) and MCP.
 
@@ -35,10 +35,12 @@ Lower token cost in coding agents (Claude Code, Codex, Antigravity, Cursor, Gemi
 - **`tersa stats` counts what the agent would have shown,** not the whole output: Claude Code, Codex and the others already cut long ones.
 - **Say what the text is, not what it lacks.** With "lines omitted" Claude ran the tests again or opened the file to be sure; with "complete report of the failed tests" it doesn't.
 - **Known limit:** Claude Code sends failed commands (non-zero exit) to `PostToolUseFailure`, which can't replace output. That's why `--wrap` and `run`/`run_batch` exist. A `PostToolUseFailure` hint was tried and dropped: same cost with and without it.
+- **No whole copy, no cut.** If the output can't be saved whole (full disk), `saveOutput` returns no id and the hook leaves it alone. Old files are deleted before the hook ends, not in a goroutine: the process dies first.
 - **Hook must never break Claude Code.** On any error or doubt, print nothing and exit 0. A panic goes through `safely` (`hook.go`): otherwise Go exits with 2 and Claude Code shows Claude the stack trace. Don't rewrite when the saving is under 1,500 chars (`minSaving`), when `run_in_background` is set, for `isImage`, for commands containing `tersa:raw` or `tersa show`.
 - **Don't cut what Claude asked to read** (`intent.go`): `cat`, `sed -n`, `git diff` and output already limited with `| tail` pass through the hook untouched. Cutting them causes a second read, and an extra turn costs more than the characters saved. When in doubt, leave the output alone.
 - **Outputs over 30,000 chars:** the hook's `stdout` holds only the first part. Read `persistedOutputPath`, and drop `persistedOutputPath`/`persistedOutputSize` from the answer or Claude Code cuts it to a 2 KB preview.
 - **Nothing that adds tokens is on by default.** The MCP tools cost about 1,000 tokens per request and didn't save money in the A/B tests. A new feature needs a real cost test (`bench/ab-long.sh`, `bench/ab.sh`) before it becomes a default.
+- **A cut must be visible in a pipe.** `tersa show ID | awk …` counted a cut output and Claude gave a wrong number. So the warning goes to stderr, and the hook's note suggests `--all` to count or filter. tersa doesn't try to detect the pipe.
 - **Extra turns cost more than characters:** if a cut makes Claude look again, it is the wrong cut.
 - **MCP texts travel with every request:** keep tool descriptions and instructions short.
 - **Benchmarks must be honest:** the baseline is Claude Code's documented limits (`claudeCodeView`), facts must exist in the raw output, and docs say where rtk or fastsh do better.
@@ -57,11 +59,13 @@ go vet ./... && GOOS=windows go vet ./... && GOOS=darwin go vet ./...
 gofmt -l .                    # must print nothing
 scripts/build.sh 0.2.1        # dist/ binaries for 6 platforms + SHA256SUMS
 go build -o tersa . && ./tersa measure bench/manifest.json   # benchmark tables
+bench/ab.sh                   # real cost of two tasks in Express, long outputs and a broken test (uses Claude)
 bench/ab-long.sh              # real cost with long outputs, four projects (uses Claude, about $0.50)
 bench/compare.sh              # live comparison with rtk (needs rtk; doesn't use Claude)
 bench/ab-fail.sh              # real cost when a long command fails (uses Claude, about $0.30)
 bench/agents.sh DIR "npm test" FACT…   # six real agents with a fake model (free)
 TERSA_RANDOM_LINES=900 go test -run Random .   # more random command lines, to compare with and without tersa-wrap
+PATH="$PATH:DIR_OF_PWSH" go test -run TestInstallPs1 .   # install.ps1 on macOS or Linux, with a portable PowerShell
 bench/fastsh.py               # fastsh on the recorded outputs (Windows or Wine)
 ```
 
@@ -72,13 +76,13 @@ Try the digest on a real output: `some-command | ./tersa digest --max 4000`.
 - Every change comes with a test. Run gofmt, vet (also with `GOOS=windows`) and tests before saying it's done.
 - If output size or selection changes, rerun `tersa measure bench/manifest.json` and update the tables in `BENCHMARKS.md`, `BENCHMARKS.es.md` the results in both READMEs, and `COMPARISON.md` / `COMPARISON.es.md`.
 - **Docs stay in sync in two languages.** When behavior, flags or install steps change, update `README.md` and `README.es.md`, `CHANGELOG.md` and `CHANGELOG.es.md`, and any other affected `X.md` / `X.es.md` pair, in the same change.
-- New user-facing version: bump `version` in `main.go` and add a CHANGELOG entry in both languages.
+- New user-facing version: bump `version` in `main.go` and add a CHANGELOG entry in both languages (a test checks that they match). tersa follows SemVer: see "Version numbers" in `CONTRIBUTING.md`.
 - Don't print secrets: saved outputs can contain them; keep files `0600` and dirs `0700`.
 - Releases: tag `vX.Y.Z` and push; `.github/workflows/release.yml` builds and publishes binaries. CI (`ci.yml`) runs on Linux, macOS and Windows.
 
 ## Status and ideas
 
-- Not yet published on GitHub. Not yet run on a real Windows machine (CI will be the first). First real A/B cost test (`bench/ab.sh`, Dec 23, 2026): no savings, because Claude limits its own output with `| tail`; the MCP tools cost about 1,000 tokens per request. With long outputs (`bench/ab-long.sh`, 0.6.0 and rtk 1.4.0, haiku): 40% to 63% less than without, 13% to 43% less than rtk. Long commands that fail, with `--wrap` (`bench/ab-fail.sh`): 12% to 64% less than without, every answer right; with Go, the same as rtk.
+- Not yet published on GitHub. Not yet run on a real Windows machine (CI will be the first). First real A/B cost test (`bench/ab.sh`, Dec 23, 2026): no savings, because Claude limits its own output with `| tail`; the MCP tools cost about 1,000 tokens per request. With `ONLY=long` (0.7.0, five runs, sonnet): 59% less, 4 of 5 answers right; 0.7.0 was tuned with that task. With long outputs (`bench/ab-long.sh`, 0.6.0 and rtk 1.4.0, haiku): 40% to 63% less than without, 13% to 43% less than rtk. Long commands that fail, with `--wrap` (`bench/ab-fail.sh`): 12% to 64% less than without, every answer right; with Go, the same as rtk.
 - Built for Windows and run under Wine, the test suite passes except `TestMCPToolCalls`, `TestPowerShellFallback` and those of `runner_test.go`, which need a real shell: Wine has no bash and its `powershell.exe` does nothing. Only the CI can check those.
 - On Windows `tersa uninstall` can't delete `tersa-wrap.exe`: it is a hard link to the program that is running. It says so instead.
 - `COMPARISON.md` is the page for people who compare tools. Flask and Commander in `ab-long.sh` were measured before tuning anything for them (28% and 50% less than without) and then used to improve tersa, like Express and Go. A new claim needs a new task that nobody tuned for.

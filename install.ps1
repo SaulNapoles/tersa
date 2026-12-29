@@ -20,8 +20,9 @@ $exe = Join-Path $dir 'tersa.exe'
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ("tersa-" + [Guid]::NewGuid())
 New-Item -ItemType Directory -Path $tmp | Out-Null
 try {
-    $local = Join-Path $PSScriptRoot "dist\$asset"
-    if ($PSScriptRoot -and (Test-Path $local)) {
+    # empty when piped into iex, and Join-Path doesn't accept that
+    $local = if ($PSScriptRoot) { Join-Path $PSScriptRoot "dist\$asset" }
+    if ($local -and (Test-Path $local)) {
         Write-Host "Using local build $local"
         Copy-Item $local "$tmp\tersa.exe"
         $sums = Join-Path $PSScriptRoot 'dist\SHA256SUMS'
@@ -31,13 +32,10 @@ try {
         Invoke-WebRequest "$base/SHA256SUMS" -OutFile "$tmp\SHA256SUMS" -UseBasicParsing
         $sums = "$tmp\SHA256SUMS"
     }
-    if (Test-Path $sums) {
-        $line = Get-Content $sums | Where-Object { $_ -match " $([Regex]::Escape($asset))$" } | Select-Object -First 1
-        if ($line) {
-            $want = ($line -split '\s+')[0].ToLower()
-            $got = (Get-FileHash "$tmp\tersa.exe" -Algorithm SHA256).Hash.ToLower()
-            if ($want -ne $got) { throw "checksum mismatch for $asset; not installing" }
-        }
+    $line = Get-Content $sums | Where-Object { $_ -match " $([Regex]::Escape($asset))$" } | Select-Object -First 1
+    $got = (Get-FileHash "$tmp\tersa.exe" -Algorithm SHA256).Hash
+    if (-not $line -or ($line -split '\s+')[0] -ne $got) {
+        throw "$asset doesn't match its checksum in SHA256SUMS, or has none; not installing"
     }
     Move-Item -Force "$tmp\tersa.exe" $exe
 } finally {
@@ -46,7 +44,7 @@ try {
 Unblock-File $exe
 Write-Host "Installed $(& $exe version) to $exe"
 
-$userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+$userPath = "$([Environment]::GetEnvironmentVariable('Path', 'User'))" # it can be missing
 if (-not (($userPath -split ';') -contains $dir)) {
     [Environment]::SetEnvironmentVariable('Path', (($userPath.TrimEnd(';') + ";$dir").TrimStart(';')), 'User')
     Write-Host "Added $dir to your PATH (open a new terminal to use it)."

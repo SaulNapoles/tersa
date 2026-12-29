@@ -312,7 +312,7 @@ func TestListingInTheHook(t *testing.T) {
 	if !ok || !strings.HasPrefix(out, "All the 250 paths, by folder:\n./packages/interface/src/part00/: component0.tsx component25.tsx ") {
 		t.Fatalf("ok %v:\n%.400s", ok, out)
 	}
-	if !strings.Contains(out, "\n[whole output: `") || strings.Contains(out, "omitted lines") {
+	if !strings.Contains(out, "\n[whole output, to count or filter: `") || strings.Contains(out, "omitted lines") {
 		t.Errorf("footer: %s", out[strings.LastIndex(out, "\n"):])
 	}
 }

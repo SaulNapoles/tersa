@@ -67,6 +67,18 @@ algun-comando | ./tersa digest --max 4000
 - Si el cambio afecta el tamaño de las salidas, incluye el antes y después de `tersa measure bench/manifest.json`.
 - Describe qué verá diferente el agente.
 
+## Números de versión
+
+tersa sigue el [versionado semántico](https://semver.org/lang/es/): `MAYOR.MENOR.PARCHE`.
+
+- **Mayor:** algo deja de funcionar para quien ya usa tersa, como un comando o una opción que se quita o cambia de significado.
+- **Menor:** funciones nuevas que no rompen nada.
+- **Parche:** arreglos.
+
+Mientras el mayor sea 0, cualquier cosa puede cambiar entre versiones. Lee los [cambios](CHANGELOG.es.md) antes de actualizar.
+
+El número está en `version` (`main.go`) y debe ser la última entrada de los dos registros de cambios; una prueba lo revisa.
+
 ## Versiones
 
-Quien mantiene el proyecto crea una etiqueta (`git tag v0.5.0 && git push --tags`). El flujo de release corre las pruebas, compila todas las plataformas y publica los binarios con `SHA256SUMS`.
+Quien mantiene el proyecto crea una etiqueta (`git tag v0.5.0 && git push --tags`). El flujo de release revisa que la etiqueta sea la versión de `main.go`, corre las pruebas en los tres sistemas, compila todas las plataformas y publica los binarios con `SHA256SUMS`.

@@ -4,7 +4,10 @@ import (
 	"bufio"
 	"crypto/rand"
 	"encoding/hex"
+	"errors"
+	"flag"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -13,6 +16,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode/utf8"
 )
 
 const (
@@ -30,7 +34,8 @@ func homeDir() string {
 	return filepath.Join(os.TempDir(), "tersa")
 }
 
-func storeDir() string { return filepath.Join(homeDir(), "out") }
+func storeDir() string    { return filepath.Join(homeDir(), "out") }
+func sessionsDir() string { return filepath.Join(homeDir(), "sessions") }
 
 func newID() string {
 	b := make([]byte, 4)
@@ -74,21 +79,50 @@ func saveOutput(header string, lines []string) string {
 	if f == nil {
 		return ""
 	}
-	w := bufio.NewWriter(f)
+	if !writeOutput(f, header, lines) {
+		id = ""
+	}
+	pruneStore() // not in the background: a hook ends right after this
+	return id
+}
+
+// writeOutput fills and closes f. Half a copy (the disk is full) is deleted:
+// what is cut from an output has to be in its copy.
+func writeOutput(f *os.File, header string, lines []string) bool {
+	w := bufio.NewWriter(f) // it remembers the first error until Flush
 	fmt.Fprintf(w, "# %s\n", strings.ReplaceAll(header, "\n", " "))
 	for _, l := range lines {
 		w.WriteString(l)
 		w.WriteByte('\n')
 	}
-	w.Flush()
-	f.Close()
-	go pruneStore()
-	return id
+	err := w.Flush()
+	if cerr := f.Close(); err == nil {
+		err = cerr
+	}
+	if err != nil {
+		os.Remove(f.Name())
+	}
+	return err == nil
 }
 
 func pruneStore() {
 	for _, dir := range []string{storeDir(), tempStoreDir()} {
 		pruneDir(dir)
+	}
+	pruneSessions()
+}
+
+// pruneSessions deletes the variables that a server left behind when it was
+// killed: they can hold secrets, like the outputs.
+func pruneSessions() {
+	ents, _ := os.ReadDir(sessionsDir())
+	for _, e := range ents {
+		pid, _, _ := strings.Cut(e.Name(), "-")
+		n, err := strconv.Atoi(pid)
+		info, ierr := e.Info()
+		if err == nil && ierr == nil && time.Since(info.ModTime()) > storeMaxAge && !isAlive(n) {
+			os.Remove(filepath.Join(sessionsDir(), e.Name()))
+		}
 	}
 }
 
@@ -142,6 +176,7 @@ type ShowOptions struct {
 	Grep     string // regexp
 	Context  int
 	MaxChars int
+	All      bool // every line as it was saved: no limit, header or line numbers
 }
 
 func parseRange(s string, n int) (int, int, error) {
@@ -174,13 +209,25 @@ func parseRange(s string, n int) (int, int, error) {
 
 // Show returns numbered lines of a stored output, filtered by range and/or regexp.
 func Show(o ShowOptions) (string, error) {
+	text, _, err := show(o)
+	return text, err
+}
+
+// show is Show, and says how many characters of what was asked for are missing.
+func show(o ShowOptions) (text string, cut int, err error) {
 	header, lines, err := loadOutput(o.ID)
 	if err != nil {
-		return "", err
+		return "", 0, err
+	}
+	if o.All {
+		if o.Lines != "" || o.Grep != "" {
+			return "", 0, errors.New("--all prints the whole output: use it without -l and -g, and pipe it to filter")
+		}
+		return strings.Join(lines, "\n"), 0, nil
 	}
 	from, to, err := parseRange(o.Lines, len(lines))
 	if err != nil {
-		return "", err
+		return "", 0, err
 	}
 	if o.MaxChars <= 0 {
 		o.MaxChars = 12000
@@ -189,7 +236,7 @@ func Show(o ShowOptions) (string, error) {
 	if o.Grep != "" {
 		re, err := regexp.Compile(o.Grep)
 		if err != nil {
-			return "", fmt.Errorf("invalid regexp: %v", err)
+			return "", 0, fmt.Errorf("invalid regexp: %v", err)
 		}
 		hits := 0
 		for i := from; i <= to; i++ {
@@ -203,7 +250,7 @@ func Show(o ShowOptions) (string, error) {
 			}
 		}
 		if hits == 0 {
-			return fmt.Sprintf("%s\n(no matches for %q in lines %d-%d of %d)", header, o.Grep, from, to, len(lines)), nil
+			return fmt.Sprintf("%s\n(no matches for %q in lines %d-%d of %d)", header, o.Grep, from, to, len(lines)), 0, nil
 		}
 	} else {
 		for i := from; i <= to; i++ {
@@ -212,21 +259,66 @@ func Show(o ShowOptions) (string, error) {
 	}
 	var b strings.Builder
 	fmt.Fprintf(&b, "%s · %d lines\n", header, len(lines))
-	prev := 0
+	prev, full := 0, false
 	for i := from; i <= to; i++ {
 		if !keep[i] {
+			continue
+		}
+		if full {
+			cut += utf8.RuneCountInString(lines[i-1]) + 1
 			continue
 		}
 		if prev != 0 && i != prev+1 {
 			b.WriteString("--\n")
 		}
-		line := fmt.Sprintf("%d: %s\n", i, shortenLine(lines[i-1], 600))
+		short := shortenLine(lines[i-1], 600)
+		line := fmt.Sprintf("%d: %s\n", i, short)
 		if b.Len()+len(line) > o.MaxChars {
 			fmt.Fprintf(&b, "… [stopped at line %d; ask for lines=%d-%d]\n", i-1, i, to)
-			break
+			full = true
+			cut += utf8.RuneCountInString(lines[i-1]) + 1
+			continue
+		}
+		if short != lines[i-1] {
+			cut += utf8.RuneCountInString(lines[i-1]) - utf8.RuneCountInString(short)
 		}
 		b.WriteString(line)
 		prev = i
 	}
-	return strings.TrimRight(b.String(), "\n"), nil
+	return strings.TrimRight(b.String(), "\n"), cut, nil
+}
+
+// showCommand is `tersa show`. What is missing is said on stderr: in a pipe,
+// a warning on stdout only reaches the next program, and a count comes out
+// wrong without anyone knowing.
+func showCommand(args []string, stdout, stderr io.Writer) int {
+	const usage = "usage: tersa show ID [-l A-B] [-g regex] [-C n] | tersa show ID --all"
+	if len(args) > 1 && (args[0] == "--all" || args[0] == "-all") {
+		args = append([]string{args[1], args[0]}, args[2:]...)
+	}
+	if len(args) < 1 || strings.HasPrefix(args[0], "-") {
+		fmt.Fprintln(stderr, "tersa:", usage)
+		return 1
+	}
+	fs := flag.NewFlagSet("show", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	o := ShowOptions{ID: args[0]}
+	fs.StringVar(&o.Lines, "l", "", "line range A-B")
+	fs.StringVar(&o.Grep, "g", "", "regexp")
+	fs.IntVar(&o.Context, "C", 2, "lines of context around each match")
+	fs.IntVar(&o.MaxChars, "max", 12000, "output budget in characters")
+	fs.BoolVar(&o.All, "all", false, "the whole output, without limit or line numbers, to count or filter")
+	if fs.Parse(args[1:]) != nil {
+		return 2
+	}
+	out, cut, err := show(o)
+	if err != nil {
+		fmt.Fprintln(stderr, "tersa:", err)
+		return 1
+	}
+	fmt.Fprintln(stdout, out)
+	if cut > 0 {
+		fmt.Fprintf(stderr, "tersa: %d characters are missing here. To count or filter, use the whole output: %s show %s --all | …\n", cut, selfCommand(), o.ID)
+	}
+	return 0
 }

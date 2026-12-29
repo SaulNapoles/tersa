@@ -25,6 +25,18 @@ func setupProcess(c *exec.Cmd) {
 	}
 }
 
+// isAlive says if a process is still running. In doubt, it is.
+func isAlive(pid int) bool {
+	const queryLimitedInformation, stillActive = 0x1000, 259
+	h, err := syscall.OpenProcess(queryLimitedInformation, false, uint32(pid))
+	if err != nil {
+		return err != syscall.Errno(87) // ERROR_INVALID_PARAMETER: there is none
+	}
+	defer syscall.CloseHandle(h)
+	var code uint32
+	return syscall.GetExitCodeProcess(h, &code) != nil || code == stillActive
+}
+
 // isNull: what is written to f is lost, as with > NUL. os.SameFile can't tell:
 // for it NUL, a pipe and the console are all the same file.
 func isNull(f *os.File) bool {

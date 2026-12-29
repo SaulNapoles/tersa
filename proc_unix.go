@@ -20,6 +20,12 @@ func setupProcess(c *exec.Cmd) {
 	}
 }
 
+// isAlive says if a process is still running, whoever it belongs to.
+func isAlive(pid int) bool {
+	err := syscall.Kill(pid, 0)
+	return err == nil || err == syscall.EPERM
+}
+
 // isNull: what is written to f is lost, as with > /dev/null.
 func isNull(f *os.File) bool {
 	a, err := f.Stat()

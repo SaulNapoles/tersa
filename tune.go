@@ -95,5 +95,36 @@ func writeSettings(path string, old, data []byte) error {
 		}
 		fmt.Printf("· backup: %s.tersa.bak\n", path)
 	}
-	return os.WriteFile(path, data, 0o600)
+	return replaceFile(path, data)
+}
+
+// replaceFile changes a file in one step, so that it is never left half
+// written. A link stays a link: it is the file it leads to that changes.
+func replaceFile(path string, data []byte) error {
+	if real, err := filepath.EvalSymlinks(path); err == nil {
+		path = real
+	}
+	mode := os.FileMode(0o600)
+	if st, err := os.Stat(path); err == nil {
+		mode = st.Mode().Perm()
+	}
+	f, err := os.CreateTemp(filepath.Dir(path), ".tersa-*")
+	if err != nil { // a folder where only this file can be changed
+		return os.WriteFile(path, data, mode)
+	}
+	defer os.Remove(f.Name()) // nothing to remove once it has its new name
+	_, err = f.Write(data)
+	if err == nil {
+		err = f.Chmod(mode)
+	}
+	if err == nil {
+		err = f.Sync()
+	}
+	if cerr := f.Close(); err == nil {
+		err = cerr
+	}
+	if err != nil {
+		return err
+	}
+	return os.Rename(f.Name(), path)
 }

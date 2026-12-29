@@ -721,7 +721,6 @@ func antigravityHook(data []byte) (map[string]any, bool) {
 	return map[string]any{"overwriteResult": head + short}, true
 }
 
-// within says if path is inside dir.
 // antigravityBefore wraps tests and builds. A command that takes more than ten
 // seconds goes to the background there, and its output arrives later in a
 // message that no hook can change.
@@ -780,6 +779,7 @@ func antigravityRules() (allowed, limited string) {
 	return allowed, limited
 }
 
+// within says if path is inside dir.
 func within(path, dir string) bool {
 	rel, err := filepath.Rel(filepath.Clean(dir), filepath.Clean(path))
 	return err == nil && rel != ".." && !strings.HasPrefix(rel, ".."+string(filepath.Separator)) && filepath.IsLocal(rel)
@@ -835,7 +835,11 @@ func copilotHook(data []byte) (map[string]any, bool) {
 	if !ok {
 		return nil, false
 	}
-	return map[string]any{"modifiedResult": map[string]any{"resultType": "success", "textResultForLlm": short + tail}}, true
+	kind := e.ToolResult.Type
+	if kind == "" {
+		kind = "success"
+	}
+	return map[string]any{"modifiedResult": map[string]any{"resultType": kind, "textResultForLlm": short + tail}}, true
 }
 
 func opencodeHook(data []byte) (map[string]any, bool) {

@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-var version = "0.6.0" // overridden at release time with -ldflags "-X main.version=..."
+var version = "0.7.0" // overridden at release time with -ldflags "-X main.version=..."
 
 const usage = `tersa %s · compact terminal output for coding agents
 
@@ -29,7 +29,8 @@ Usage:
   tersa stats [--project NAME]     savings in total and per project
   tersa run [--max N] -- command   run a command and print the compact output
   tersa digest [--max N] < file    compact any text from stdin
-  tersa show ID [-l A-B] [-g regex] [-C n]
+  tersa show ID [-l A-B] [-g regex] [-C n]   read part of a saved output
+  tersa show ID --all              all of it, to count or filter in a pipe
   tersa outline PATH [--depth N]
   tersa mcp                        MCP server (started by Claude Code)
   tersa hook [AGENT]               the hook (started by the agent)
@@ -98,20 +99,7 @@ func main() {
 		fmt.Println(d.Text)
 		fmt.Fprintf(os.Stderr, "[tersa: %d→%d chars]\n", d.OrigChars, d.OutChars)
 	case "show":
-		if len(args) < 1 {
-			fail("usage: tersa show ID [-l A-B] [-g regex] [-C n]")
-		}
-		fs := flag.NewFlagSet("show", flag.ExitOnError)
-		lines := fs.String("l", "", "line range A-B")
-		grep := fs.String("g", "", "regexp")
-		ctx := fs.Int("C", 2, "contexto")
-		max := fs.Int("max", 12000, "output budget in characters")
-		fs.Parse(args[1:])
-		out, err := Show(ShowOptions{ID: args[0], Lines: *lines, Grep: *grep, Context: *ctx, MaxChars: *max})
-		if err != nil {
-			fail(err.Error())
-		}
-		fmt.Println(out)
+		os.Exit(showCommand(args, os.Stdout, os.Stderr))
 	case "outline":
 		fs := flag.NewFlagSet("outline", flag.ExitOnError)
 		depth := fs.Int("depth", 3, "directory depth")

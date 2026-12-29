@@ -118,7 +118,7 @@ func TestSearchInTheHook(t *testing.T) {
 	lines := matches(rand.New(rand.NewSource(2)), 40, 8)
 	raw := strings.Join(lines, "\n") + "\n"
 	out, _, ok := shrink(result{cmd: "grep -rn 'func ' --include='*.go' .", stdout: raw})
-	if len(raw) < searchBudget || !ok || !strings.HasPrefix(out, fmt.Sprintf("All the %d matches in 40 files.", len(lines))) || !strings.Contains(out, "\n[whole output: `") {
+	if len(raw) < searchBudget || !ok || !strings.HasPrefix(out, fmt.Sprintf("All the %d matches in 40 files.", len(lines))) || !strings.Contains(out, "\n[whole output, to count or filter: `") {
 		t.Errorf("%d characters, ok %v:\n%.200s", len(raw), ok, out)
 	}
 	// the same text from something that is not a search is not cut that way

@@ -190,3 +190,58 @@ func TestInstallWrap(t *testing.T) {
 		t.Errorf("after uninstall:\n%s", data)
 	}
 }
+
+func TestSettingsThatAreNotWhole(t *testing.T) {
+	for _, bad := range []string{`{"model": "opus"`, `{"model": "opus"} {"env": {}}`, `{"model": "opus"}, "env": {}}`} {
+		if out, err := editSettings([]byte(bad), "/x/tersa hook", true, false, false); err == nil {
+			t.Errorf("%s was accepted, and becomes %s", bad, out)
+		}
+	}
+}
+
+func TestOnlyOurHooksAreOurs(t *testing.T) {
+	for cmd, want := range map[string]bool{
+		"tersa hook": true, "/a/tersa hook before": true, "'/a b/tersa' hook": true, "C:/a/tersa.exe hook codex": true,
+		"/a/tersa-darwin-arm64 hook": true, `"C:\a b\tersa.exe" hook gemini`: true,
+		"/Users/tersa/bin/rtk hook claude": false, "/src/tersa/lint.sh hook": false, "/a/nottersa hook": false,
+	} {
+		if isOurs(cmd) != want {
+			t.Errorf("%s: %v", cmd, !want)
+		}
+	}
+}
+
+// A computer that stops halfway must not leave half a settings file.
+func TestWriteSettingsReplacesTheFile(t *testing.T) {
+	dir := t.TempDir()
+	real, link := filepath.Join(dir, "dotfiles", "settings.json"), filepath.Join(dir, "settings.json")
+	put(t, real, "{}\n", 0o640)
+	file := link
+	if os.Symlink(real, link) != nil { // Windows, without permission for links
+		file = real
+	}
+	before, _ := os.Stat(real)
+	os.SameFile(before, before) // on Windows, this is when it reads which file it is
+	if err := writeSettings(file, []byte("{}\n"), []byte(`{"a": 1}`)); err != nil {
+		t.Fatal(err)
+	}
+	after, err := os.Stat(real)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if os.SameFile(before, after) {
+		t.Error("it was written in place")
+	}
+	if before.Mode() != after.Mode() {
+		t.Errorf("mode %v, it was %v", after.Mode(), before.Mode())
+	}
+	if data, _ := os.ReadFile(file); string(data) != `{"a": 1}` {
+		t.Errorf("it says %q", data)
+	}
+	if st, _ := os.Lstat(link); file == link && st.Mode()&os.ModeSymlink == 0 {
+		t.Error("the link is gone")
+	}
+	if ents, _ := os.ReadDir(filepath.Dir(real)); len(ents) != 1 && file == link {
+		t.Errorf("files left behind: %v", ents)
+	}
+}

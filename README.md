@@ -65,8 +65,8 @@ When Claude limits the output itself, as it often does, there is nothing to shor
 | | Characters Claude reads | Key facts kept |
 |---|---:|---:|
 | Without tersa (Claude Code's own limits) | 96,757 | 8 of 21 |
-| Hook | 52,185 (46% less) | 10 of 21 |
-| Hook and `--wrap` | 33,344 (66% less) | 18 of 21 |
+| Hook | 52,439 (46% less) | 10 of 21 |
+| Hook and `--wrap` | 33,662 (65% less) | 18 of 21 |
 | `run` | 33,293 (66% less) | 21 of 21 |
 
 How it was measured, and what it doesn't prove: [Why tersa](COMPARISON.md) and [BENCHMARKS.md](BENCHMARKS.md).
@@ -160,6 +160,7 @@ tersa run -- npm test             # see what Claude would see
 some-command | tersa digest       # compact any text
 tersa show 1a2b3c4d -l 120-200    # read part of a saved output
 tersa show 1a2b3c4d -g "Error"    # search a saved output
+tersa show 1a2b3c4d --all | wc -l  # whole saved output, to count or filter
 tersa outline src/                # map of a folder
 ```
 
@@ -206,7 +207,7 @@ Savings recorded before version 0.2.1 count in the total under `(no project)`.
 | `TERSA_HOME` | OS cache folder | Where saved outputs and stats live. |
 | `# tersa:raw` | | Put this comment in a command to get its output untouched. |
 
-Saved outputs live in your OS cache folder (`~/Library/Caches/tersa` on macOS, `~/.cache/tersa` on Linux, `%LOCALAPPDATA%\tersa` on Windows) and are deleted after 48 hours.
+Saved outputs live in your OS cache folder (`~/Library/Caches/tersa` on macOS, `~/.cache/tersa` on Linux, `%LOCALAPPDATA%\tersa` on Windows) and are deleted after 48 hours, the next time tersa saves one. After uninstalling, delete that folder yourself.
 
 ### Permissions
 

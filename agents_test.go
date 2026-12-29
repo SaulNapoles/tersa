@@ -175,6 +175,11 @@ func TestCopilotHook(t *testing.T) {
 			t.Fatalf("%v", m)
 		}
 	}
+	// what failed must not come back as a success
+	m := answer(t, "copilot", map[string]any{"toolName": "bash", "toolArgs": map[string]any{"command": "npm test"}, "cwd": "/x", "toolResult": map[string]any{"resultType": "failure", "textResultForLlm": bigLog() + tail}})
+	if r, _ := m["modifiedResult"].(map[string]any); r["resultType"] != "failure" {
+		t.Errorf("a failure became %v", r["resultType"])
+	}
 	// a command that takes long goes on in the background: read_bash gets the rest
 	for _, tail := range []string{"\n<command with shellId: 0 is still running after 10 seconds. The command is still running.>", "\n<shellId: 0 completed with exit code 1>"} {
 		m := answer(t, "copilot", map[string]any{"toolName": "read_bash", "toolArgs": map[string]any{"shellId": "0", "delay": 30}, "cwd": "/x", "toolResult": map[string]any{"resultType": "success", "textResultForLlm": bigLog() + tail}})

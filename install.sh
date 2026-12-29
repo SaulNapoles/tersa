@@ -36,8 +36,13 @@ sha256() {
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
-here="$(cd "$(dirname "$0")" 2>/dev/null && pwd || echo .)"
-if [ -f "$here/dist/$asset" ]; then
+# Only a copy of the repository has a build of its own. When piped, $0 is the
+# shell, and the current folder can have a dist of someone else.
+here=""
+case "$0" in
+  *install.sh) here="$(cd "$(dirname "$0")" && pwd)" ;;
+esac
+if [ -n "$here" ] && [ -f "$here/dist/$asset" ]; then
   echo "Using local build $here/dist/$asset"
   cp "$here/dist/$asset" "$tmp/tersa"
   sums="$here/dist/SHA256SUMS"
@@ -48,13 +53,10 @@ else
   curl -fsSL "$base/SHA256SUMS" -o "$tmp/SHA256SUMS"
   sums="$tmp/SHA256SUMS"
 fi
-if [ -f "$sums" ]; then
-  want="$(grep " $asset\$" "$sums" | cut -d' ' -f1)"
-  got="$(sha256 "$tmp/tersa")"
-  if [ -n "$want" ] && [ "$want" != "$got" ]; then
-    echo "tersa: checksum mismatch for $asset; not installing." >&2
-    exit 1
-  fi
+want="$(grep " $asset\$" "$sums" | cut -d' ' -f1)"
+if [ -z "$want" ] || [ "$want" != "$(sha256 "$tmp/tersa")" ]; then
+  echo "tersa: $asset doesn't match its checksum in SHA256SUMS, or has none; not installing." >&2
+  exit 1
 fi
 
 mkdir -p "$DEST"

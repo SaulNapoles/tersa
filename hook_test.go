@@ -31,7 +31,7 @@ func TestHookCompactsLargeBashOutput(t *testing.T) {
 	}
 	up := hso["updatedToolOutput"].(map[string]any)
 	out := up["stdout"].(string)
-	if len(out) > 300 || !strings.Contains(out, "Tests: 3000 passed") || !strings.Contains(out, "[whole output: `"+selfCommand()+" show ") {
+	if len(out) > 300 || !strings.Contains(out, "Tests: 3000 passed") || !strings.Contains(out, "[whole output, to count or filter: `"+selfCommand()+" show ") || !strings.Contains(out, " --all | …`]") {
 		t.Fatalf("len %d:\n%s", len(out), out)
 	}
 	// keeps the other fields of the Bash result shape

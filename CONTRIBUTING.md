@@ -67,6 +67,18 @@ some-command | ./tersa digest --max 4000
 - If a change affects output size, include the before and after of `tersa measure bench/manifest.json`.
 - Describe what the agent will see differently.
 
+## Version numbers
+
+tersa follows [Semantic Versioning](https://semver.org): `MAJOR.MINOR.PATCH`.
+
+- **Major:** something stops working for people who already use tersa, such as a command or an option that is removed or changes its meaning.
+- **Minor:** new features that break nothing.
+- **Patch:** fixes.
+
+While the major number is 0, anything can change between versions. Read the [changelog](CHANGELOG.md) before you update.
+
+The number is in `version` (`main.go`) and must be the last entry of both changelogs; a test checks it.
+
 ## Releases
 
-Maintainers tag a version (`git tag v0.5.0 && git push --tags`). The release workflow runs the tests, builds every platform and publishes the binaries with `SHA256SUMS`.
+Maintainers tag a version (`git tag v0.5.0 && git push --tags`). The release workflow checks that the tag is the version in `main.go`, runs the tests on the three systems, builds every platform and publishes the binaries with `SHA256SUMS`.

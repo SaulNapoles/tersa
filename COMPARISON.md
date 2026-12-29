@@ -110,7 +110,7 @@ Command by command, and where rtk is shorter: [BENCHMARKS.md](BENCHMARKS.md#3-si
 
 | | Without | fastsh, as installed | fastsh `compact`, 8,000 bytes | fastsh `compact`, 4,000 bytes | tersa `--wrap` | tersa `run` |
 |---|---:|---:|---:|---:|---:|---:|
-| Characters | 96,757 | 147,853 | 58,569 | 32,706 | 33,344 | 33,293 |
+| Characters | 96,757 | 147,853 | 58,569 | 32,706 | 33,662 | 33,293 |
 | Key facts, of 21 | 8 | 17 | 17 | 17 | 18 | 21 |
 
 With `compact` and a 4,000-byte limit, fastsh is as short as tersa. What it loses is the name of the failing test in Express, the totals and one warning in a long log. With pytest it is as good as tersa, and in that log it does better than `--wrap`, which never touches your own programs. Output by output: [BENCHMARKS.md](BENCHMARKS.md#8-fastsh-on-the-recorded-outputs).

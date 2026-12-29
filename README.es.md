@@ -62,8 +62,8 @@ Cuando Claude limita la salida por su cuenta, como hace seguido, no hay nada que
 | | Caracteres que lee Claude | Datos clave conservados |
 |---|---:|---:|
 | Sin tersa (límites propios de Claude Code) | 96,757 | 8 de 21 |
-| Hook | 52,185 (46% menos) | 10 de 21 |
-| Hook y `--wrap` | 33,344 (66% menos) | 18 de 21 |
+| Hook | 52,439 (46% menos) | 10 de 21 |
+| Hook y `--wrap` | 33,662 (65% menos) | 18 de 21 |
 | `run` | 33,293 (66% menos) | 21 de 21 |
 
 Cómo se midió y qué no demuestra: [Por qué tersa](COMPARISON.es.md) y [BENCHMARKS.es.md](BENCHMARKS.es.md).
@@ -157,6 +157,7 @@ tersa run -- npm test             # ver lo que vería Claude
 algun-comando | tersa digest      # compactar cualquier texto
 tersa show 1a2b3c4d -l 120-200    # leer parte de una salida guardada
 tersa show 1a2b3c4d -g "Error"    # buscar en una salida guardada
+tersa show 1a2b3c4d --all | wc -l  # salida guardada completa, para contar o filtrar
 tersa outline src/                # mapa de una carpeta
 ```
 
@@ -203,7 +204,7 @@ El ahorro registrado antes de la versión 0.2.1 cuenta en el total como `(no pro
 | `TERSA_HOME` | carpeta de caché del sistema | Dónde se guardan las salidas y las estadísticas. |
 | `# tersa:raw` | | Pon este comentario en un comando para recibir su salida sin cambios. |
 
-Las salidas guardadas viven en la carpeta de caché del sistema (`~/Library/Caches/tersa` en macOS, `~/.cache/tersa` en Linux, `%LOCALAPPDATA%\tersa` en Windows) y se borran a las 48 horas.
+Las salidas guardadas viven en la carpeta de caché del sistema (`~/Library/Caches/tersa` en macOS, `~/.cache/tersa` en Linux, `%LOCALAPPDATA%\tersa` en Windows) y se borran pasadas 48 horas, la siguiente vez que tersa guarda una. Si desinstalas tersa, borra tú esa carpeta.
 
 ### Permisos
 

@@ -187,6 +187,17 @@ func callTool(s *Session, name string, raw json.RawMessage) (string, bool) {
 	return "unknown tool: " + name, true
 }
 
+// answerTo handles one request. A mistake of ours is an error for that request:
+// the server, and the commands that are running, go on.
+func answerTo(s *Session, m rpcMsg) (r rpcResp) {
+	r = rpcResp{ID: m.ID, Error: &rpcErr{-32603, "tersa failed; use another tool for this"}}
+	safely(func() {
+		res, rerr := handle(s, m)
+		r.Result, r.Error = res, rerr
+	})
+	return r
+}
+
 // serveMCP speaks MCP (JSON-RPC 2.0, one message per line) on stdin/stdout.
 func serveMCP(in io.Reader, out io.Writer) error {
 	s := NewSession("")
@@ -211,8 +222,7 @@ func serveMCP(in io.Reader, out io.Writer) error {
 				wg.Add(1)
 				go func(m rpcMsg) {
 					defer wg.Done()
-					res, rerr := handle(s, m)
-					send(rpcResp{ID: m.ID, Result: res, Error: rerr})
+					send(answerTo(s, m))
 				}(m)
 			}
 			// notifications (no id) and responses need no answer

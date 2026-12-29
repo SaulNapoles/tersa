@@ -2,6 +2,24 @@
 
 [Leer en español](CHANGELOG.es.md)
 
+tersa follows [Semantic Versioning](https://semver.org) (SemVer). [When each number goes up](CONTRIBUTING.md#version-numbers).
+
+## 0.7.0
+
+- **`tersa show` says when something is missing.** It stops at 12,000 characters, and in a pipe nobody saw it: Claude counted packages with `tersa show ID | awk …` and gave a wrong number. Now a warning on stderr says how many characters are missing and how to ask for everything.
+- **`tersa show ID --all`** prints the whole output, without limit, header or line numbers, to count or filter it. The note that the hook leaves suggests it, and is 32 to 37 characters longer for that.
+- tersa now says that it follows Semantic Versioning, and `CONTRIBUTING.md` explains when each number goes up. A test checks that `tersa version` is the last one in this file.
+- `bench/ab.sh` has a second scenario, with long commands that end without an error, which is what the hook can shorten. It reports each scenario separately and how many outputs tersa cut, and a run that fails no longer stops the script. `BENCHMARKS.md` explains that the hook doesn't shorten commands that end with an error.
+- **Fixed: `irm … | iex` failed on Windows** before it downloaded anything ("Cannot bind argument to parameter 'Path'").
+- **The installers don't install what they can't verify.** If `SHA256SUMS` had no line for the binary, they installed it without checking. Also, `curl … | sh` used a `dist/tersa-…` of the current folder if there was one; now only an `install.sh` run from a copy of the repository does that.
+- **Fixed: with a full disk, tersa cut an output and pointed to a copy that wasn't whole.** Now, without a whole copy, the hook leaves the output as it was.
+- **Old outputs are really deleted.** In the hook, tersa could end before deleting what was older than 48 hours. The variables that the MCP server leaves behind when it is killed are deleted too.
+- **Settings files are replaced in one step,** so a computer that stops halfway doesn't leave half a file. Links and permissions stay as they were. A settings file with something after its closing brace is no longer accepted: that part was lost.
+- `tersa uninstall` no longer takes the hook of another tool for its own because a folder of its path is called `tersa`.
+- In Copilot CLI, a result that is marked as a failure keeps its mark when tersa shortens it.
+- A mistake of tersa in one MCP request no longer stops the server.
+- Release binaries are built with the current Go, after the tests pass on Linux, macOS and Windows, and only if the tag is the version of the program.
+
 ## 0.6.0
 
 - **Cheaper than 0.5.0 in the same tasks.** Sessions with long outputs in Claude Code cost 40% to 63% less than without tersa (34% to 51% with 0.5.0), and 13% to 43% less than with rtk 1.4.0. [How it was measured](COMPARISON.md).

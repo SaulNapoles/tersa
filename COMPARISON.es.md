@@ -110,7 +110,7 @@ Comando por comando, y dónde rtk es más corta: [BENCHMARKS.es.md](BENCHMARKS.e
 
 | | Sin nada | fastsh, como se instala | fastsh `compact`, 8,000 bytes | fastsh `compact`, 4,000 bytes | tersa `--wrap` | tersa `run` |
 |---|---:|---:|---:|---:|---:|---:|
-| Caracteres | 96,757 | 147,853 | 58,569 | 32,706 | 33,344 | 33,293 |
+| Caracteres | 96,757 | 147,853 | 58,569 | 32,706 | 33,662 | 33,293 |
 | Datos clave, de 21 | 8 | 17 | 17 | 17 | 18 | 21 |
 
 Con `compact` y un límite de 4,000 bytes, fastsh es tan corta como tersa. Lo que pierde es el nombre de la prueba que falló en Express, los totales y una advertencia de un log largo. Con pytest es tan buena como tersa, y en ese log queda mejor que `--wrap`, que nunca toca tus propios programas. Salida por salida: [BENCHMARKS.es.md](BENCHMARKS.es.md#8-fastsh-con-las-salidas-grabadas).

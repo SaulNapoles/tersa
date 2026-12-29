@@ -29,7 +29,7 @@ func NewSession(cwd string) *Session {
 	if cwd == "" {
 		cwd, _ = os.Getwd()
 	}
-	dir := filepath.Join(homeDir(), "sessions")
+	dir := sessionsDir()
 	_ = os.MkdirAll(dir, 0o700)
 	return &Session{cwd: cwd, state: filepath.Join(dir, fmt.Sprintf("%d-%s", os.Getpid(), newID()))}
 }
@@ -228,7 +228,10 @@ func Format(r RunResult, maxChars int, withCmd bool) string {
 	if r.Err != "" {
 		meta = append(meta, r.Err)
 	}
-	if d.Truncated && id != "" {
+	switch {
+	case d.Truncated && id == "":
+		meta = append(meta, "what is omitted could not be saved")
+	case d.Truncated:
 		meta = append(meta, fmt.Sprintf("%d→%d chars · full output: show id=%s", d.OrigChars, d.OutChars, id))
 	}
 	fmt.Fprintf(&b, "[%s]", strings.Join(meta, " · "))

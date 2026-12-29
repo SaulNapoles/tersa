@@ -92,3 +92,13 @@ func TestMCPToolCalls(t *testing.T) {
 		t.Fatal("run without command should be an error")
 	}
 }
+
+func TestMCPMistake(t *testing.T) {
+	hideMistakes = true
+	defer func() { hideMistakes = false }()
+	m := rpcMsg{ID: json.RawMessage("7"), Method: "tools/call", Params: json.RawMessage(`{"name":"run","arguments":{"command":"echo a"}}`)}
+	r := answerTo(nil, m) // without a session it fails inside
+	if string(r.ID) != "7" || r.Result != nil || r.Error == nil {
+		t.Errorf("%+v", r)
+	}
+}

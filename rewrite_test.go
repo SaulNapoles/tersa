@@ -16,6 +16,13 @@ import (
 // The test program is also a tersa: the lines that the tests run call it with
 // the path that selfCommand gives.
 func TestMain(m *testing.M) {
+	// with -cover, the programs of a line would write the same file at once,
+	// and say so in the output that a test compares
+	if dir := os.Getenv("GOCOVERDIR"); dir != "" {
+		if own, err := os.MkdirTemp(dir, "run-"); err == nil {
+			os.Setenv("GOCOVERDIR", own)
+		}
+	}
 	if calledAsWrap(os.Args[0]) {
 		os.Exit(wrapCommand(os.Args[1:]))
 	}

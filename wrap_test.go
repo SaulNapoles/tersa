@@ -52,7 +52,7 @@ func TestWrapCommand(t *testing.T) {
 	if code != 2 { // make's own code for a failed target
 		t.Errorf("exit code %d", code)
 	}
-	if !strings.Contains(out, "needle") || !strings.Contains(out, "omitted lines") || len(out) > 4500 {
+	if !strings.Contains(out, "needle") || !strings.Contains(out, "omitted lines") || !strings.Contains(out, "to count or filter: `--all | …`]") || len(out) > 4500 {
 		t.Errorf("len %d:\n%s", len(out), out)
 	}
 	// short output comes out exactly as it was

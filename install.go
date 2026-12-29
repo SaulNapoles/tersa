@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -45,6 +46,12 @@ func parseOrdered(data []byte) (*ordered, error) {
 			o.keys = append(o.keys, k)
 		}
 		o.vals[k] = v
+	}
+	if _, err := dec.Token(); err != nil { // the closing brace
+		return nil, err
+	}
+	if _, err := dec.Token(); err != io.EOF {
+		return nil, fmt.Errorf("there is something after the closing brace")
 	}
 	return o, nil
 }
@@ -125,7 +132,9 @@ type hookGroup struct {
 	Hooks   []hookEntry `json:"hooks"`
 }
 
-var oursRe = regexp.MustCompile(`tersa.* hook( [a-z]+)?$`)
+// oursRe wants the program to be tersa: another one can be in a folder with
+// that name.
+var oursRe = regexp.MustCompile(`(^|[\s/\\"'])tersa[^\s/\\"']*["']? hook( [a-z]+)?$`)
 
 func isOurs(cmd string) bool {
 	return oursRe.MatchString(strings.TrimSpace(cmd))

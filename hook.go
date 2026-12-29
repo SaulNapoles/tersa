@@ -241,9 +241,9 @@ func shrink(r result) (newOut, newErr string, ok bool) {
 		return "", "", false // without a copy, what is cut would be lost
 	case id == "":
 	case complete:
-		newOut += fmt.Sprintf("\n[whole output: `%s show %s`]", selfCommand(), id)
+		newOut += fmt.Sprintf("\n[whole output, to count or filter: `%s show %s --all | …`]", selfCommand(), id)
 	default:
-		newOut += fmt.Sprintf("\n[tersa: %d→%d chars · omitted lines: `%s show %s -l A-B` or `-g regex`]",
+		newOut += fmt.Sprintf("\n[tersa: %d→%d chars · omitted lines: `%s show %s -l A-B` or `-g regex` · to count or filter: `--all | …`]",
 			total, len(newOut)+len(newErr), selfCommand(), id)
 	}
 	done()
