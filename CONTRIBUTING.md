@@ -37,6 +37,7 @@ some-command | ./tersa digest --max 4000
 | `rewrite.go` | Puts `tersa-wrap` in front of those programs in a command line |
 | `wrap.go`, `wrapname.go` | `tersa wrap` and its second name `tersa-wrap`: running a command and shortening it |
 | `testreport.go`, `groupfail.go` | Keep the final report of tests that failed, grouped by error when there are many |
+| `origin.go` | Whose output it is: whether the command failed, and whether several programs printed it |
 | `problems.go` | Compiler and linter problems: each message once, with its places |
 | `mcp.go` | MCP server (JSON-RPC over stdio) and tool definitions |
 | `store.go` | Saved full outputs and `show` |

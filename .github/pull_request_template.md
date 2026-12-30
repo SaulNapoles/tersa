@@ -2,7 +2,7 @@
 
 ## What changes / Qué cambia
 
-## What Claude will see differently / Qué verá Claude diferente
+## What the agent will see differently / Qué verá diferente el agente
 
 ## Checks / Revisiones
 

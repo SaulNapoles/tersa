@@ -1,6 +1,7 @@
 ---
 name: Feature request / Propuesta
 about: An idea to save more tokens or make tersa easier to use / Una idea para ahorrar más tokens o hacer tersa más fácil de usar
+labels: enhancement
 ---
 
 <!-- English or Spanish are both fine. Puedes escribir en español o en inglés. -->

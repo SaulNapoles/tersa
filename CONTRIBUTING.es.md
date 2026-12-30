@@ -37,6 +37,7 @@ algun-comando | ./tersa digest --max 4000
 | `rewrite.go` | Pone `tersa-wrap` delante de esos programas en una línea de comandos |
 | `wrap.go`, `wrapname.go` | `tersa wrap` y su segundo nombre `tersa-wrap`: correr un comando y acortarlo |
 | `testreport.go`, `groupfail.go` | Conservan el informe final de las pruebas que fallaron, agrupado por error cuando son muchas |
+| `origin.go` | De quién es la salida: si el comando falló y si la escribieron varios programas |
 | `problems.go` | Problemas de compiladores y linters: cada mensaje una vez, con sus lugares |
 | `mcp.go` | Servidor MCP (JSON-RPC por stdio) y definición de herramientas |
 | `store.go` | Salidas completas guardadas y `show` |
