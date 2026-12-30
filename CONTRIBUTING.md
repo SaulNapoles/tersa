@@ -81,4 +81,4 @@ The number is in `version` (`main.go`) and must be the last entry of both change
 
 ## Releases
 
-Maintainers tag a version (`git tag v0.5.0 && git push --tags`). The release workflow checks that the tag is the version in `main.go`, runs the tests on the three systems, builds every platform and publishes the binaries with `SHA256SUMS`.
+Maintainers tag a version (`git tag v0.5.0 && git push --tags`). The release workflow checks that the tag is the version in `main.go`, runs the tests on the three systems, builds every platform and publishes the binaries with `SHA256SUMS` and an attestation for each file. On GitHub's free plan, attestations need the repository to be public.

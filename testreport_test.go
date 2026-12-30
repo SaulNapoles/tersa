@@ -87,7 +87,7 @@ func TestReportGivesUpWhenUnsure(t *testing.T) {
 		"pytest errors":  many(100, "a.py::t%d PASSED") + "===== 100 passed, 2 errors in 1.0s =====\n",
 		"not a test":     many(100, "line %d") + "Failures:\n",
 	} {
-		if items, _, ok := testReport(strings.Split(out, "\n")); ok {
+		if items, _, ok := testReport(strings.Split(out, "\n"), origin{}); ok {
 			t.Errorf("%s: should use the general method, got\n%s", name, joinItems(items))
 		}
 	}

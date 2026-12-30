@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"runtime"
 	"strings"
@@ -223,5 +224,37 @@ func TestJoinArgs(t *testing.T) {
 		if got := joinArgs(args); got != want {
 			t.Errorf("%q: got %s", args, got)
 		}
+	}
+}
+
+// tersa-wrap can be a hard link: its notes must name the program that can show
+// the saved output.
+func TestSelfCommandOfTheWrapper(t *testing.T) {
+	dir := t.TempDir()
+	ext := ""
+	if runtime.GOOS == "windows" {
+		ext = ".exe"
+	}
+	built := filepath.Join(dir, "tersa"+ext)
+	if out, err := exec.Command("go", "build", "-o", built, ".").CombinedOutput(); err != nil {
+		t.Fatalf("%v\n%s", err, out)
+	}
+	link := filepath.Join(dir, wrapName+ext)
+	if err := os.Link(built, link); err != nil {
+		t.Skip(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "go.mod"), []byte("module x\n\ngo 1.21\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	test := "package x\n\nimport (\n\t\"testing\"\n)\n\nfunc TestX(t *testing.T) {\n\tfor i := 0; i < 3000; i++ {\n\t\tt.Log(\"the step\", i*7919%1000, \"of the work is done\")\n\t}\n\tt.Fatal(\"needle\")\n}\n"
+	if err := os.WriteFile(filepath.Join(dir, "x_test.go"), []byte(test), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	cmd := exec.Command(link, "go", "test", "./...")
+	cmd.Dir = dir
+	cmd.Env = append(os.Environ(), "TERSA_HOME="+t.TempDir())
+	out, _ := cmd.CombinedOutput()
+	if s := string(out); !strings.Contains(s, "needle") || !strings.Contains(s, " show ") || strings.Contains(s, wrapName+ext+" show") || strings.Contains(s, wrapName+ext+"' show") {
+		t.Errorf("%.300s … %s", s, s[max(0, len(s)-400):])
 	}
 }

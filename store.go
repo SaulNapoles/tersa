@@ -149,6 +149,62 @@ func pruneDir(dir string) {
 	}
 }
 
+// deleteSaved deletes the outputs and variables that tersa saved, which can
+// hold secrets, and says how many outputs there were. It only touches files
+// that tersa names: TERSA_HOME can be a folder with something else in it. The
+// stats stay. With dry it only counts.
+func deleteSaved(dry bool) (outputs int, err error) {
+	remove := func(path string) bool {
+		if dry {
+			return true
+		}
+		rerr := os.Remove(path)
+		if rerr != nil && !os.IsNotExist(rerr) && err == nil {
+			err = rerr
+		}
+		return rerr == nil
+	}
+	if !dry {
+		collectUsage() // the stats written in the temp folder
+	}
+	for _, dir := range []string{storeDir(), tempStoreDir()} {
+		if st, lerr := os.Lstat(dir); lerr != nil || dir == tempStoreDir() && !st.IsDir() {
+			continue // others can write in the temp folder: don't follow a link
+		}
+		ents, _ := os.ReadDir(dir)
+		for _, e := range ents {
+			id, ok := strings.CutSuffix(e.Name(), ".log")
+			if ok && idRe.MatchString(id) && remove(filepath.Join(dir, e.Name())) {
+				outputs++
+			}
+		}
+	}
+	ents, _ := os.ReadDir(sessionsDir())
+	for _, e := range ents {
+		m := sessionFileRe.FindStringSubmatch(e.Name())
+		if m == nil {
+			continue
+		}
+		// a server that still runs deletes its own when it ends
+		if pid, perr := strconv.Atoi(m[1]); perr == nil && !isAlive(pid) {
+			remove(filepath.Join(sessionsDir(), e.Name()))
+		}
+	}
+	for _, a := range agentList() {
+		if f := seenFile(a.id); fileExists(f) {
+			remove(f)
+		}
+	}
+	if !dry { // the folders, if nothing else is in them
+		for _, dir := range []string{storeDir(), tempStoreDir(), sessionsDir(), homeDir()} {
+			_ = os.Remove(dir)
+		}
+	}
+	return outputs, err
+}
+
+var sessionFileRe = regexp.MustCompile(`^(\d+)-[0-9a-f]{8}\.(env|cwd)$`)
+
 var idRe = regexp.MustCompile(`^[0-9a-f]{8}$`)
 
 func loadOutput(id string) (header string, lines []string, err error) {

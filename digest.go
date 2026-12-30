@@ -16,6 +16,8 @@ type DigestOptions struct {
 	ReportChars int  // budget for a report of failed tests, if it is larger
 	Search      bool // the output is what grep, rg… found
 	Docs        bool // the output is the documentation of something
+	Skip        int  // lines before this text in the saved copy, for the marks
+	Ran         origin
 }
 
 // DigestResult is the compacted text plus some stats.
@@ -48,7 +50,8 @@ var (
 		`\.(go|py|js|mjs|cjs|ts|tsx|jsx|swift|rs|java|kt|c|cc|cpp|h|m|rb|php|cs|vue|svelte|astro|scala|dart|exs?|erl|zig|lua|sh|sql|tf|ya?ml):(line )?\d+`,
 		`^\s*(Failed \S.*\[|not ok \d|\(fail\) )|\*\*\*[A-Z]`, // dotnet test, TAP, bun, CTest
 		`(?i:undefined (reference|symbol))|^CONFLICT \(`,      // linkers, git merge
-		`^E\s{2,}`, // pytest assertion detail
+		`^E\s{2,}`,                     // pytest assertion detail
+		`(?i:threshold\b.* not met\b)`, // Jest, when the coverage is too low
 	}, "|"))
 	// a line that reports success is never "important", even if the test name says error
 	passRe = regexp.MustCompile(`^\s*(✔|✓|√|ok\s|PASS\b|--- PASS|=== (RUN|PAUSE|CONT)|.*\bPASSED\b|test .* \.\.\. (ok|ignored)$|Passed \S+ \[)`)
@@ -108,7 +111,10 @@ type item struct {
 // compact also groups grep matches by file and paths by folder, which loses
 // nothing; lossy drops the middle of runs that differ only in numbers or that
 // only report success.
-func fold(lines []string, compact, lossy bool) []item {
+func fold(lines []string, compact, lossy bool) []item { return foldAfter(0, lines, compact, lossy) }
+
+// foldAfter is fold for lines that have others before them in the saved copy.
+func foldAfter(skip int, lines []string, compact, lossy bool) []item {
 	var out []item
 	n := len(lines)
 	for i := 0; i < n; {
@@ -143,7 +149,7 @@ func fold(lines []string, compact, lossy bool) []item {
 			if j := passRun(lines, i); j-i >= 5 {
 				out = append(out,
 					item{text: l, orig: i + 1},
-					item{text: fmt.Sprintf("  … %d more lines that report success (lines %d-%d) …", j-i-2, i+2, j-1), orig: i + 2},
+					item{text: fmt.Sprintf("  … %d more lines that report success (lines %d-%d) …", j-i-2, skip+i+2, skip+j-1), orig: i + 2},
 					item{text: lines[j-1], orig: j})
 				i = j
 				continue
@@ -159,7 +165,7 @@ func fold(lines []string, compact, lossy bool) []item {
 			if k-i >= 5 {
 				out = append(out,
 					item{text: lines[i], orig: i + 1},
-					item{text: fmt.Sprintf("  … %d similar lines, only numbers differ (lines %d-%d) …", k-i-2, i+2, k-1), orig: i + 2},
+					item{text: fmt.Sprintf("  … %d similar lines, only numbers differ (lines %d-%d) …", k-i-2, skip+i+2, skip+k-1), orig: i + 2},
 					item{text: lines[k-1], orig: k})
 				i = k
 				continue
@@ -209,7 +215,7 @@ func mayBeImportant(l string) bool {
 // importantStarts has the start of every word in importantRe, by first letter.
 var importantStarts = [256][]string{
 	'e': {"err", "exception", "exit "}, 'f': {"fatal", "fail", `file "`}, 'p': {"panic", "permission denied"}, 'w': {"warn"},
-	't': {"traceback"}, 's': {"segmentation"}, 'c': {"core dumped", "command not found", "conflict ("}, 'n': {"no such file", "not recognized", "not ok "}, 'u': {"undefined "},
+	't': {"traceback", "threshold"}, 's': {"segmentation"}, 'c': {"core dumped", "command not found", "conflict ("}, 'n': {"no such file", "not recognized", "not ok "}, 'u': {"undefined "},
 }
 
 func joinItems(items []item) string {
@@ -305,7 +311,7 @@ func digest(raw []byte, opts DigestOptions) DigestResult {
 		return res
 	}
 	// …then runs of lines that differ only in numbers or only report success.
-	items = fold(lines, true, true)
+	items = foldAfter(opts.Skip, lines, true, true)
 	text = joinItems(items)
 	if len(text) <= opts.MaxChars {
 		res.Text, res.OutChars, res.Truncated = text, len(text), true
@@ -321,7 +327,7 @@ func digest(raw []byte, opts DigestOptions) DigestResult {
 		res.Text, res.OutChars, res.Truncated = text, len(text), true
 		return res
 	}
-	best := fit(items, opts.MaxChars)
+	best := fit(items, opts.MaxChars, opts.Skip)
 	res.Text = best
 	res.OutChars = len(res.Text)
 	res.Truncated = true
@@ -331,7 +337,7 @@ func digest(raw []byte, opts DigestOptions) DigestResult {
 // reportDigest looks for something with a form of its own: the report of the
 // tests that failed, the errors of a compiler or a git log.
 func reportDigest(lines []string, opts DigestOptions) (res DigestResult, ok bool) {
-	if report, failed, ok := testReport(lines); ok {
+	if report, failed, ok := testReport(lines, opts.Ran); ok {
 		for i := range report {
 			report[i].text = shortenLine(report[i].text, 400)
 		}
@@ -346,7 +352,7 @@ func reportDigest(lines []string, opts DigestOptions) (res DigestResult, ok bool
 				for i := range report {
 					report[i].imp = failedNameRe.MatchString(report[i].text)
 				}
-				text = fit(report, limit)
+				text = fit(report, limit, opts.Skip)
 			}
 		}
 		if res.Report || failed {
@@ -358,10 +364,10 @@ func reportDigest(lines []string, opts DigestOptions) (res DigestResult, ok bool
 		res.Text, res.OutChars, res.Truncated, res.Report = problems, len(problems), true, complete
 		return res, true
 	}
-	if commits, ok := gitLogDigest(lines); ok {
+	if commits, ok := gitLogDigest(lines, opts.Ran); ok {
 		text := joinItems(commits)
 		if res.Report = len(text) <= opts.MaxChars; !res.Report {
-			text = fit(commits, opts.MaxChars)
+			text = fit(commits, opts.MaxChars, opts.Skip)
 		}
 		res.Text, res.OutChars, res.Truncated = text, len(text), true
 		return res, true
@@ -371,7 +377,7 @@ func reportDigest(lines []string, opts DigestOptions) (res DigestResult, ok bool
 
 // fit selects lines so that the text stays under limit. Gap markers cost
 // characters too, so it looks for the largest line budget that still fits.
-func fit(items []item, limit int) string {
+func fit(items []item, limit, skip int) string {
 	for i := range items {
 		items[i].imp = items[i].imp || isImportant(items[i].src)
 	}
@@ -379,14 +385,14 @@ func fit(items []item, limit int) string {
 	lo, hi := 200, limit
 	for tries := 0; tries < 12 && lo <= hi; tries++ {
 		mid := (lo + hi) / 2
-		if t := selectLines(items, DigestOptions{MaxChars: mid}); len(t) <= limit {
+		if t := selectLines(items, DigestOptions{MaxChars: mid, Skip: skip}); len(t) <= limit {
 			best, lo = t, mid+1
 		} else {
 			hi = mid - 1
 		}
 	}
 	if best == "" {
-		best = selectLines(items, DigestOptions{MaxChars: 200})
+		best = selectLines(items, DigestOptions{MaxChars: 200, Skip: skip})
 	}
 	return best
 }
@@ -500,7 +506,7 @@ func selectLines(items []item, opts DigestOptions) string {
 		if !first {
 			b.WriteByte('\n')
 		}
-		fmt.Fprintf(&b, "··· [lines %d-%d omitted] ···", from, to)
+		fmt.Fprintf(&b, "··· [lines %d-%d omitted] ···", opts.Skip+from, opts.Skip+to)
 		first = false
 		i = j
 	}

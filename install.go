@@ -275,8 +275,8 @@ func install(o installOpts) error {
 	}
 	fmt.Printf("%s tersa (%s)\n", verb, selfPath())
 	if o.Remove && len(agents) == 0 {
-		fmt.Println("No agent uses tersa: there is nothing to remove.")
-		return nil
+		fmt.Println("No agent uses tersa.")
+		return forget(o, agents)
 	}
 	var failed []string
 	var notes []string
@@ -317,12 +317,55 @@ func install(o installOpts) error {
 	if len(failed) > 0 {
 		return fmt.Errorf("could not set up %s", strings.Join(failed, ", "))
 	}
+	if o.Remove {
+		if err := forget(o, agents); err != nil {
+			return err
+		}
+	}
 	switch {
 	case o.DryRun:
 	case o.Remove:
 		fmt.Println("Done. Restart your agent.")
 	default:
 		fmt.Println("Done. Restart your agent to load it.")
+	}
+	return nil
+}
+
+// forget deletes what tersa saved, once no agent uses it.
+func forget(o installOpts, removed []agent) error {
+	left := func(id string) bool {
+		for _, a := range removed {
+			if a.id == id {
+				return false
+			}
+		}
+		return true
+	}
+	if o.Agent != "" && o.Agent != "all" && left("claude") {
+		return nil // Claude Code can have the MCP server without the hook
+	}
+	for _, a := range agentList() {
+		if data, err := os.ReadFile(a.file()); left(a.id) && err == nil && hasOurHook(a, data) {
+			return nil
+		}
+	}
+	n, err := deleteSaved(o.DryRun)
+	if err != nil {
+		return fmt.Errorf("some saved outputs could not be deleted: %v", err)
+	}
+	what := fmt.Sprintf("%d saved outputs", n)
+	if n == 1 {
+		what = "1 saved output"
+	}
+	switch {
+	case n > 0 && o.DryRun:
+		fmt.Println("· would delete " + what)
+	case n > 0:
+		fmt.Println("· deleted " + what)
+	}
+	if fileExists(usageFile()) {
+		fmt.Printf("· your savings stay in %s: delete it if you don't want them\n", usageFile())
 	}
 	return nil
 }

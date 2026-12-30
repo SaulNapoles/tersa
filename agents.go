@@ -714,7 +714,7 @@ func antigravityHook(data []byte) (map[string]any, bool) {
 		i += len("Command output:\n")
 		head, body = body[:i], body[i:]
 	}
-	short, _, ok := shrink(result{cmd: cmd, cwd: e.Cwd, stdout: body, shown: shown})
+	short, _, ok := shrink(result{cmd: cmd, cwd: e.Cwd, stdout: body, shown: shown, failed: exitedRe.MatchString(head)})
 	if !ok {
 		return nil, false
 	}
@@ -831,7 +831,8 @@ func copilotHook(data []byte) (map[string]any, bool) {
 		}
 		body = ""
 	}
-	short, _, ok := shrink(result{cmd: args.Command, cwd: e.Cwd, stdout: body, full: full, shown: len(e.ToolResult.Text)})
+	short, _, ok := shrink(result{cmd: args.Command, cwd: e.Cwd, stdout: body, full: full, shown: len(e.ToolResult.Text),
+		failed: exitedRe.MatchString(tail) || e.ToolResult.Type == "failure"})
 	if !ok {
 		return nil, false
 	}
@@ -841,6 +842,9 @@ func copilotHook(data []byte) (map[string]any, bool) {
 	}
 	return map[string]any{"modifiedResult": map[string]any{"resultType": kind, "textResultForLlm": short + tail}}, true
 }
+
+// exitedRe: what some agents write next to an output when the command failed.
+var exitedRe = regexp.MustCompile(`(?i)exit(ed with)? (code|status):? (-|[1-9])|command failed`)
 
 func opencodeHook(data []byte) (map[string]any, bool) {
 	var e struct {
@@ -860,7 +864,7 @@ func opencodeHook(data []byte) (map[string]any, bool) {
 		}
 		e.Output = ""
 	}
-	short, _, ok := shrink(result{cmd: e.Command, cwd: e.Cwd, stdout: e.Output, full: e.Full, shown: shown})
+	short, _, ok := shrink(result{cmd: e.Command, cwd: e.Cwd, stdout: e.Output, full: e.Full, shown: shown, failed: e.Exit != 0})
 	if !ok {
 		return nil, false
 	}

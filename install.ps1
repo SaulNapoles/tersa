@@ -46,11 +46,28 @@ try {
 try { Unblock-File $exe } catch { Write-Verbose "$_" } # only Windows needs it
 Write-Host "Installed $(& $exe version) to $exe"
 
-$userPath = "$([Environment]::GetEnvironmentVariable('Path', 'User'))" # it can be missing
-if (-not (($userPath -split ';') -contains $dir)) {
-    [Environment]::SetEnvironmentVariable('Path', (($userPath.TrimEnd(';') + ";$dir").TrimStart(';')), 'User')
+# The PATH of the user, as it is written: with %USERPROFILE% and not its value,
+# which is all that GetEnvironmentVariable gives.
+$key = $null
+if ($env:OS -eq 'Windows_NT') { $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Environment', $true) }
+if ($key) {
+    $userPath = "$($key.GetValue('Path', '', [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames))"
+} else {
+    $userPath = "$([Environment]::GetEnvironmentVariable('Path', 'User'))" # it can be missing
+}
+$known = ($userPath -split ';') + ([Environment]::ExpandEnvironmentVariables($userPath) -split ';')
+if (-not ($known -contains $dir)) {
+    $newPath = ($userPath.TrimEnd(';') + ";$dir").TrimStart(';')
+    if ($key) {
+        $key.SetValue('Path', $newPath, [Microsoft.Win32.RegistryValueKind]::ExpandString)
+        # tells the open programs that the variables changed, which the registry alone doesn't
+        [Environment]::SetEnvironmentVariable('TERSA_PATH_CHANGED', $null, 'User')
+    } else {
+        [Environment]::SetEnvironmentVariable('Path', $newPath, 'User')
+    }
     Write-Host "Added $dir to your PATH (open a new terminal to use it)."
 }
+if ($key) { $key.Close() }
 $env:Path = "$env:Path;$dir"
 
 $installArgs = @()

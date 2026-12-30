@@ -170,3 +170,72 @@ test/a_test.exs:5`, "\n")
 		t.Errorf("only %d important lines to check", n)
 	}
 }
+
+func grouped(t *testing.T, text string, limit int) string {
+	t.Helper()
+	items := []item{{text: "title"}}
+	for _, l := range strings.Split(text, "\n") {
+		items = append(items, item{text: l})
+	}
+	out, ok := groupFailures(items, limit)
+	if !ok {
+		t.Fatal("not grouped")
+	}
+	return out
+}
+
+func TestGroupsSayWhatDiffers(t *testing.T) {
+	jest := func(n int) string {
+		var b strings.Builder
+		b.WriteString("FAIL src/cart.test.js\n")
+		for i := 0; i < n; i++ {
+			fmt.Fprintf(&b, "  ● Cart › adds %d\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: 3\n    Received: %d\n\n      at Object.toBe (src/cart.test.js:%d:9)\n\n", i, i+100, i+10)
+		}
+		return b.String() + fmt.Sprintf("Test Suites: 1 failed, 1 total\nTests:       %d failed, %d total\n", n, n)
+	}
+	few := grouped(t, jest(5), 8000)
+	for _, want := range []string{"Received: 100", "Received: 104", "FAIL src/cart.test.js"} {
+		if !strings.Contains(few, want) {
+			t.Errorf("no %q:\n%s", want, few)
+		}
+	}
+	if strings.Contains(few, "with this error:") {
+		t.Errorf("different values are not the same error:\n%s", few)
+	}
+	if many := grouped(t, jest(80), 3000); !strings.Contains(many, "79 more tests fail with this error, with other numbers") {
+		t.Errorf("80 failures:\n%s", many)
+	}
+
+	vitest := grouped(t, " FAIL  a.test.ts > one\n FAIL  a.test.ts > two\n FAIL  a.test.ts > three\nTypeError: total is not a function\n ❯ src/a.ts:3:4\n\n Tests  3 failed (3)", 4000)
+	if !strings.Contains(vitest, "2 more tests fail with this error") || strings.Count(vitest, "total is not a function") != 1 {
+		t.Errorf("vitest:\n%s", vitest)
+	}
+
+	goTest := grouped(t, "--- FAIL: TestA (0.00s)\n    a_test.go:3: wrong\n--- FAIL: TestB (0.00s)\n    a_test.go:9: bad\n--- FAIL: TestC (0.00s)\n    a_test.go:12: ugly\nFAIL\nFAIL\texample.com/a\t0.01s\nlint: unused variable", 4000)
+	if !strings.Contains(goTest, "3 ") || strings.Contains(goTest, "4 ") || !strings.Contains(goTest, "FAIL\texample.com/a") || !strings.Contains(goTest, "unused variable") {
+		t.Errorf("go test:\n%s", goTest)
+	}
+}
+
+// go test prints totals after each package, and then the failures of the next.
+func TestGroupsOfSeveralPackages(t *testing.T) {
+	var b strings.Builder
+	for i := 0; i < 60; i++ {
+		fmt.Fprintf(&b, "--- FAIL: TestA%d (0.00s)\n    a_test.go:%d: connection refused\n", i, i+1)
+	}
+	b.WriteString("FAIL\nFAIL\texample.com/a\t0.5s\n")
+	errs := []string{"nil pointer in session handler", "wrong total: got 41 want 42", "permissions are 0644, want 0600"}
+	for i, e := range errs {
+		fmt.Fprintf(&b, "--- FAIL: TestB%d (0.00s)\n    b_test.go:7: %s\n", i+1, e)
+	}
+	b.WriteString("FAIL\nFAIL\texample.com/b\t0.5s\nFAIL")
+	text := grouped(t, b.String(), 4000)
+	if !strings.HasPrefix(text, "63 failed tests with 4 different errors") {
+		t.Errorf("wrong count:\n%s", text)
+	}
+	for i, e := range errs {
+		if want := fmt.Sprintf("--- FAIL: TestB%d (0.00s)\n    b_test.go:7: %s", i+1, e); !strings.Contains(text, want) {
+			t.Errorf("no %q:\n%s", want, text)
+		}
+	}
+}

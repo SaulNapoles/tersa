@@ -38,7 +38,7 @@ func TestGitLogGivesUp(t *testing.T) {
 		"other text":   "On branch main\n" + fakeLog(40, ""),
 		"other format": strings.ReplaceAll(fakeLog(40, ""), "Author: Ana", "Author Ana"),
 	} {
-		if _, ok := gitLogDigest(strings.Split(log, "\n")); ok {
+		if _, ok := gitLogDigest(strings.Split(log, "\n"), origin{}); ok {
 			t.Error(name)
 		}
 	}
@@ -54,5 +54,44 @@ func TestGitLogSaysThatTheNewestIsCut(t *testing.T) {
 	}
 	if r = Digest([]byte(log), DigestOptions{MaxChars: 5000}); strings.Contains(r.Text, "omitted") {
 		t.Errorf("nothing is cut here:\n%s", r.Text)
+	}
+}
+
+func TestGitLogAndAnotherCommand(t *testing.T) {
+	for name, after := range map[string]string{
+		"status": "On branch main\nnothing to commit\n", "lint": "\nsrc/a.ts(3,7): error TS2322: wrong type\n", "names": "\nsrc/a.go\n",
+	} {
+		if _, ok := gitLogDigest(strings.Split(fakeLog(40, "")+after, "\n"), origin{}); ok {
+			t.Errorf("%s: it was taken for a part of the log", name)
+		}
+	}
+}
+
+// Without --stat, the files that come after the last message are not of the log.
+func TestPlainGitLogAndAnotherCommand(t *testing.T) {
+	var b strings.Builder
+	for i := 1; i <= 40; i++ {
+		fmt.Fprintf(&b, "commit %040x\nAuthor: Ana <ana@example.com>\nDate:   Sun Apr 7 10:00:00 2024 +0000\n\n    Subject %d\n\n    %s\n", i, i, strings.Repeat("why it changed ", 12))
+		if i < 40 {
+			b.WriteString("\n")
+		}
+	}
+	log := b.String()
+	t.Setenv("TERSA_HOME", t.TempDir())
+	t.Setenv("TERSA_NO_STATS", "1")
+	if text := shorten(t, result{cmd: "git log -n 40", stdout: log}); !strings.Contains(text, "The other 39 commits") || strings.Contains(text, "files:") {
+		t.Fatalf("the log alone:\n%s", text)
+	}
+	stat := " src/file.go | 12 ++--\n src/other.go | 3 +\n 2 files changed, 10 insertions(+), 5 deletions(-)\n"
+	text := shorten(t, result{cmd: "git log -n 40; git diff --stat", stdout: log + stat})
+	if !strings.Contains(text, stat) || strings.Contains(text, "files: 2") {
+		t.Errorf("git diff --stat:\n%s", text)
+	}
+	if text = shorten(t, result{cmd: "git log -n 40; echo; git diff --stat", stdout: log + "\n" + stat}); !strings.Contains(text, stat) || strings.Contains(text, "files: 2") {
+		t.Errorf("with an empty line between them:\n%s", text)
+	}
+	done := "    Finished `release` profile [optimized] target(s) in 3s"
+	if text = shorten(t, result{cmd: "git log -n 40; cargo build", stdout: log + done + "\n"}); !strings.Contains(text, done) {
+		t.Errorf("cargo build:\n%s", text)
 	}
 }

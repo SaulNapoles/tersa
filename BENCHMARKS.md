@@ -26,14 +26,14 @@ go build -o tersa . && ./tersa measure bench/manifest.json
 | find of .go files | 18862 · 2/2 | 3955 · 2/2 | 3955 · 2/2 | 5816 · 2/2 |
 | go test -v (passing) | 9431 · 1/1 | 145 · 1/1 | 145 · 1/1 | 136 · 1/1 |
 | go build with 2 errors | 72 · 2/2 | 72 · 2/2 | 72 · 2/2 | 80 · 2/2 |
-| pytest -v with 1 failure | 10040 · 0/3 | 10040 · 0/3 | 790 · 3/3 | 783 · 3/3 |
+| pytest -v with 1 failure | 10040 · 0/3 | 10040 · 0/3 | 710 · 3/3 | 703 · 3/3 |
 | 3,200-line app log ending in a crash | 10040 · 0/3 | 10040 · 0/3 | 10040 · 0/3 | 2097 · 3/3 |
 | npm ls --all | 19244 · 1/1 | 1520 · 1/1 | 1520 · 1/1 | 1458 · 1/1 |
 | go list -json (large JSON) | 9196 · 1/1 | 1234 · 1/1 | 1234 · 1/1 | 1172 · 1/1 |
 | ls -la /usr/bin | 2155 · 0/1 | 4036 · 1/1 | 4036 · 1/1 | 5954 · 1/1 |
 | small git diff | 3366 · 0/0 | 3366 · 0/0 | 3366 · 0/0 | 3373 · 0/0 |
-| **Total** | **96757 · 8/21** | **52579 · 10/21** | **33802 · 18/21** | **33433 · 21/21** |
-| Smaller | | 46% | 65% | 65% |
+| **Total** | **96757 · 8/21** | **52579 · 10/21** | **33722 · 18/21** | **33353 · 21/21** |
+| Smaller | | 46% | 65% | 66% |
 
 The bigger difference is in what survives. When a long test run fails, Claude Code shows neither the failing test nor the summary, because they are at the end; `--wrap` and `run` keep them, in under 1,000 characters. `--wrap` doesn't touch `python3 app.py`, because tersa can't know if a program of yours ever ends. For outputs over 30,000 characters tersa sends *more* text than Claude Code's preview (4,000 to 6,000 characters instead of 2,000), in exchange for the end and the errors.
 
@@ -57,8 +57,8 @@ Figures are in input-token equivalents (multiply by your model's input price).
 |---|---:|---:|---:|
 | Without tersa | 12 | 160978 (0% less) | 395771 (0% less) |
 | Hook | 12 | 130798 (19% less) | 332458 (16% less) |
-| Hook and `--wrap` | 12 | 116698 (28% less) | 304275 (23% less) |
-| Hook and MCP tools (batches) | 5 | 78333 (51% less) | 254607 (36% less) |
+| Hook and `--wrap` | 12 | 116643 (28% less) | 304160 (23% less) |
+| Hook and MCP tools (batches) | 5 | 78284 (51% less) | 254498 (36% less) |
 
 This is a terminal-heavy session. In a typical session much of the cost is reading and editing files, where tersa does nothing, so real savings will be lower. That is why the A/B test below matters.
 
@@ -120,21 +120,38 @@ RTK=1 bench/ab.sh 3      # adds a third side with rtk's hook
 MCP=1 bench/ab.sh 3      # tersa with its MCP tools, not only the hook
 ```
 
-### Result of `long`: 80% less, after fixes that came from this same task
+### Result of `long`: 83% less in 15 runs, after fixes that came from this same task
 
-December 29, 2026, Claude Code 2.1.358, sonnet model, the final tersa 0.7.0 with only the hook, five runs per side, one at a time. Cost in USD · turns.
+December 29, 2026, Claude Code 2.1.358, sonnet model, the final tersa 0.7.0 with only the hook, 15 runs per side, one at a time. Cost in USD · turns.
 
 | Round | Without | With the tersa hook |
 |---|---:|---:|
-| 1 | 0.171 · 8 | 0.056 · 4 |
-| 2 | 0.186 · 7 | 0.025 · 4 |
-| 3 | 0.125 · 10 | 0.024 · 4 |
-| 4 | 0.157 · 10 | 0.024 · 4 |
-| 5 | 0.142 · 9 | 0.026 · 4 |
-| **Average** | **0.156 · 8.8** | **0.031 · 4.0** |
-| **Right answers** | **5/5** | **5/5** |
+| 1 | 0.165 · 9 | 0.058 · 4 |
+| 2 | 0.128 · 9 | 0.026 · 4 |
+| 3 | 0.190 · 7 | 0.025 · 4 |
+| 4 | 0.129 · 10 | 0.024 · 4 |
+| 5 | 0.191 · 7 | 0.025 · 4 |
+| 6 | 0.137 · 10 | 0.024 · 4 |
+| 7 | 0.191 · 7 | 0.025 · 4 |
+| 8 | 0.187 · 7 | 0.025 · 4 |
+| 9 | 0.109 · 7 | 0.026 · 4 |
+| 10 | 0.145 · 9 | 0.025 · 4 |
+| 11 | 0.137 · 10 | 0.025 · 4 |
+| 12 | 0.201 · 8 | 0.026 · 4 |
+| 13 | 0.136 · 8 | 0.026 · 4 |
+| 14 | 0.108 · 8 | 0.024 · 4 |
+| 15 | 0.204 · 8 | 0.025 · 4 |
+| **Average** | **0.157 · 8.3** | **0.027 · 4.0** |
+| **Median** | **0.145** | **0.025** |
+| **Right answers** | **15/15** | **15/15** |
 
-**Don't take 80% as what tersa saves.** It is one task in one project, and tersa was changed three times because of what this task showed. Section 5 has other tasks. What changed is that Claude no longer looks twice: it ran the three commands and answered.
+**Don't take 83% as what tersa saves.** It is one task in one project, and tersa was changed three times because of what this task showed. Section 5 has other tasks. What changed is that Claude no longer looks twice: in the 15 runs with tersa it ran the three commands and answered.
+
+**What 15 runs tell, and what they don't.**
+
+- The difference is not luck: the most expensive run with tersa ($0.058) cost about half of the cheapest one without it ($0.108). Resampling these runs puts the savings between 79% and 85%, in 95 of 100 cases. That range is only for this task.
+- We compared each of the 30 answers with the output of the commands. But 15 right answers in a row don't prove that it never fails: an error in up to about one of every five sessions could still go unseen in 15 runs.
+- An earlier build of 0.7.0, with the same count of packages, got 5 of 5 right and cost 80% less the same day (0.156 · 8.8 without, 0.031 · 4.0 with). After it we fixed how tersa shortens tests, `git log` and outputs of several programs, and measured again.
 
 **Before the last fix, 4 of 15 answers were wrong with tersa, and none without it.** These are three earlier measurements of 0.7.0 on the same day, five runs per side each:
 
@@ -300,13 +317,13 @@ Here rtk only sees `make`. If the agent runs `go test` itself, rtk keeps the fai
 | find of .go files | 16347 · 2/2 | 7873 · 2/2 | 3887 · 2/2 | 3955 · 2/2 | 5816 · 2/2 |
 | go test -v (passing) | 9448 · 1/1 | 768 · 1/1 | 769 · 1/1 | 145 · 1/1 | 136 · 1/1 |
 | go build with 2 errors | 99 · 2/2 | 99 · 2/2 | 99 · 2/2 | 72 · 2/2 | 80 · 2/2 |
-| pytest -v with 1 failure | 752 · 3/3 | 752 · 3/3 | 751 · 3/3 | 790 · 3/3 | 783 · 3/3 |
+| pytest -v with 1 failure | 752 · 3/3 | 752 · 3/3 | 751 · 3/3 | 710 · 3/3 | 703 · 3/3 |
 | 3,200-line app log ending in a crash | 16178 · 2/3 | 7805 · 2/3 | 3778 · 2/3 | 10040 · 0/3 | 2097 · 3/3 |
 | npm ls --all | 12933 · 1/1 | 6079 · 1/1 | 3925 · 1/1 | 1520 · 1/1 | 1458 · 1/1 |
 | go list -json (large JSON) | 9214 · 1/1 | 1138 · 1/1 | 1138 · 1/1 | 1234 · 1/1 | 1172 · 1/1 |
 | ls -la /usr/bin | 16160 · 1/1 | 7815 · 1/1 | 3813 · 1/1 | 4036 · 1/1 | 5954 · 1/1 |
 | small git diff | 3384 · 0/0 | 3384 · 0/0 | 3384 · 0/0 | 3366 · 0/0 | 3373 · 0/0 |
-| **Total** | **147853 · 17/21** | **58569 · 17/21** | **32706 · 17/21** | **33802 · 18/21** | **33433 · 21/21** |
+| **Total** | **147853 · 17/21** | **58569 · 17/21** | **32706 · 17/21** | **33722 · 18/21** | **33353 · 21/21** |
 
 - **As installed, it cuts at 16,384 characters** and keeps the start and the end. With `compact` it also folds lines, and the limit can be lowered.
 - **It is as good as tersa with pytest and Go.** In Express it keeps the assertion but loses the name of the test and the totals, and in the long log it loses a warning in the middle. There it does better than `--wrap`, which never touches your own programs.

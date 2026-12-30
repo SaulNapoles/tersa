@@ -203,7 +203,8 @@ func Format(r RunResult, maxChars int, withCmd bool) string {
 		fmt.Fprintf(&b, "$ %s\n", shortenLine(strings.TrimSpace(r.Command), 200))
 	}
 	id := ""
-	d := Digest(r.Output, DigestOptions{MaxChars: maxChars, Search: searches(r.Command), Docs: readsDocs(r.Command)})
+	d := Digest(r.Output, DigestOptions{MaxChars: maxChars, Search: searches(r.Command), Docs: readsDocs(r.Command),
+		Ran: origin{Failed: r.Exit != 0 || r.TimedOut || r.Err != "", Several: severalPrograms(r.Command)}})
 	if d.Truncated {
 		id = saveOutput(fmt.Sprintf("$ %s (exit %d)", r.Command, r.Exit), lines)
 	}

@@ -15,8 +15,17 @@ tersa follows [Semantic Versioning](https://semver.org) (SemVer). [When each num
 - **Fixed: with a full disk, tersa cut an output and pointed to a copy that wasn't whole.** Now, without a whole copy, the hook leaves the output as it was.
 - **Old outputs are really deleted.** In the hook, tersa could end before deleting what was older than 48 hours. The variables that the MCP server leaves behind when it is killed are deleted too.
 - **Settings files are replaced in one step,** so a computer that stops halfway doesn't leave half a file. Links and permissions stay as they were. A settings file with something after its closing brace is no longer accepted: that part was lost.
-- **`npm ls` comes with its packages counted**: different ones, installed copies and entries of the whole tree. Counting them from the drawing went wrong in 4 of 15 measured sessions.
+- **`npm ls` comes with its packages counted**: different ones, installed copies and entries of the whole tree. Counting them from the drawing went wrong in 4 of 15 measured sessions; now 15 of 15 were right in the same task. [How it was measured](BENCHMARKS.md).
 - A long `git log` says when the newest commit is cut and how many files it touched. Before, everything after its line 15 was missing without a word.
+- **When two programs share one output, the summary no longer hides one of them.** `mypy . ; go test ./...`, a `make check` or an npm script with a linter before the tests could lose the errors of the linter under a text that said "complete report" or "all that the failed ones reported". Now they stay, or tersa says how many lines look like errors, or it cuts the output with marks. A test tries every pair of 14 kinds of output.
+- **tersa never says "The tests passed" when it knows that the command failed.** Jest does that when the coverage is below its threshold. Claude Code's hook doesn't get the exit code, so there tersa keeps the line about the threshold.
+- **Failed tests are grouped only when their whole error is the same,** with what was expected and what came. Before, every `toBe` of Jest was one error. If they don't fit, tests whose errors differ only in numbers go together, and it says so. Jest's `FAIL file` lines are no longer counted as failures: 30 were reported as 60.
+- `git log` followed by another command, or with `--name-only`, no longer loses what isn't a commit.
+- The line numbers of the omitted lines in stderr are the ones of the saved output, for `tersa show ID -l`.
+- On Windows, the note under a wrapped command names `tersa`, not `tersa-wrap`, which can't show anything.
+- `install.ps1` leaves the variables of your PATH, such as `%USERPROFILE%`, as you wrote them.
+- **`tersa uninstall` deletes the saved outputs,** which can contain secrets, once no agent uses tersa. Before, they stayed forever. Your savings (`usage.log`) stay, and it says where.
+- Release files have a GitHub attestation, which proves which workflow and commit built them. [How to check it](SECURITY.md).
 - `tersa uninstall` no longer takes the hook of another tool for its own because a folder of its path is called `tersa`.
 - In Copilot CLI, a result that is marked as a failure keeps its mark when tersa shortens it.
 - A mistake of tersa in one MCP request no longer stops the server.

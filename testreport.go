@@ -77,18 +77,22 @@ var (
 // fewest lines worth replacing with a marker
 const minReportCut = 30
 
-func testReport(lines []string) (report []item, failed, ok bool) {
+func testReport(lines []string, ran origin) (report []item, failed, ok bool) {
+	ran.Several = ran.Several || scriptOfSeveral(lines)
 	keep, title, ok := goTestReport(lines)
 	failed = !strings.HasPrefix(title, "go test: all passed")
 	if !ok {
 		failed = true
-		if keep, title, ok = goPlainReport(lines); !ok {
-			keep, title, ok = finalReport(lines)
+		if keep, title, ok = goPlainReport(lines, ran); !ok {
+			keep, title, ok = finalReport(lines, ran)
 		}
 	}
 	if !ok {
-		keep, title, ok = passedReport(lines)
+		keep, title, ok = passedReport(lines, ran)
 		failed = false
+	}
+	if ran.Failed && !failed {
+		return nil, false, false // something went wrong: "passed" would hide it
 	}
 	if !ok {
 		return nil, false, false
@@ -111,7 +115,7 @@ func testReport(lines []string) (report []item, failed, ok bool) {
 	return out, failed, failed || dropped >= minReportCut
 }
 
-func finalReport(lines []string) ([]bool, string, bool) {
+func finalReport(lines []string, ran origin) ([]bool, string, bool) {
 	for _, s := range reportStyles {
 		start, starts, done := -1, 0, 0
 		for i, l := range lines {
@@ -132,21 +136,14 @@ func finalReport(lines []string) ([]bool, string, bool) {
 			return nil, "", false // several runs in one output
 		}
 		keep := make([]bool, len(lines))
-		// errors printed before the report may come from another program
-		for i, n := 0, 0; i < start && n < 8; i++ {
-			if isImportant(lines[i]) {
-				keep[i] = true
-				n++
-			}
-		}
 		for i := start; i < len(lines); i++ {
 			keep[i] = true
 		}
-		title := "Complete report of the failed tests"
-		if start > 0 {
-			title += fmt.Sprintf(" (the %d lines before it are the run itself)", start)
+		about, ok := beforeReport(lines, start, keep, ran)
+		if !ok {
+			return nil, "", false
 		}
-		return keep, title + ":", true
+		return keep, "Complete report of the failed tests" + about + ":", true
 	}
 	return nil, "", false
 }
@@ -214,7 +211,7 @@ func goTestReport(lines []string) (keep []bool, title string, ok bool) {
 
 // goPlainReport handles a failed go test without -v. The failed tests say what
 // happened; the rest is what all the tests of those packages printed.
-func goPlainReport(lines []string) (keep []bool, title string, ok bool) {
+func goPlainReport(lines []string, ran origin) (keep []bool, title string, ok bool) {
 	if !someLine(lines, "--- FAIL: ") {
 		return nil, "", false
 	}
@@ -250,7 +247,23 @@ func goPlainReport(lines []string) (keep []bool, title string, ok bool) {
 	if failed == 0 || broken == 0 {
 		return nil, "", false
 	}
-	return keep, fmt.Sprintf("go test: %d failed, in %d of %d packages. All that the failed ones reported (the other lines are what the tests printed as they ran):", failed, broken, packages), true
+	// after the last package, it is another program
+	last := next - 1
+	for i := last + 1; i < len(lines); i++ {
+		keep[i] = keep[i] || lines[i] != "FAIL"
+	}
+	if problems := foreign(lines[:last], keep); problems < 0 || problems > 8 {
+		return nil, "", false
+	} else if problems > 0 {
+		for i, l := range lines[:last] {
+			keep[i] = keep[i] || isProblem(l)
+		}
+	}
+	rest := "what the tests printed as they ran"
+	if ran.Several && !keepOthers(lines[:last], keep) {
+		rest = "what the tests and the other commands printed"
+	}
+	return keep, fmt.Sprintf("go test: %d failed, in %d of %d packages. All that the failed ones reported (the other lines are %s):", failed, broken, packages, rest), true
 }
 
 func someLine(lines []string, has string) bool {
@@ -263,7 +276,7 @@ func someLine(lines []string, has string) bool {
 }
 
 // passedReport handles a finished run where nothing failed.
-func passedReport(lines []string) ([]bool, string, bool) {
+func passedReport(lines []string, ran origin) ([]bool, string, bool) {
 	total := -1
 	for i, l := range lines {
 		for _, re := range passedRe {
@@ -289,10 +302,13 @@ func passedReport(lines []string) ([]bool, string, bool) {
 		}
 	}
 	for i := total; i < len(lines); i++ {
-		if failRe.MatchString(lines[i]) {
+		if failRe.MatchString(lines[i]) || isImportant(lines[i]) && !warnRe.MatchString(lines[i]) {
 			return nil, "", false
 		}
 		keep[i] = true
+	}
+	if ran.Several && !keepOthers(lines[:total], keep) {
+		return keep, fmt.Sprintf("The tests passed (the %d lines before the totals are the run itself and what the other commands printed):", total), true
 	}
 	return keep, fmt.Sprintf("The tests passed (the %d lines before the totals are the run itself):", total), true
 }

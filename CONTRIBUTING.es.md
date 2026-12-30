@@ -81,4 +81,4 @@ El número está en `version` (`main.go`) y debe ser la última entrada de los d
 
 ## Versiones
 
-Quien mantiene el proyecto crea una etiqueta (`git tag v0.5.0 && git push --tags`). El flujo de release revisa que la etiqueta sea la versión de `main.go`, corre las pruebas en los tres sistemas, compila todas las plataformas y publica los binarios con `SHA256SUMS`.
+Quien mantiene el proyecto crea una etiqueta (`git tag v0.5.0 && git push --tags`). El flujo de release revisa que la etiqueta sea la versión de `main.go`, corre las pruebas en los tres sistemas, compila todas las plataformas y publica los binarios con `SHA256SUMS` y una atestación de cada archivo. En el plan gratuito de GitHub, las atestaciones necesitan que el repositorio sea público.

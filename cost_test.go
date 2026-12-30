@@ -3,8 +3,11 @@ package main
 import (
 	"fmt"
 	"math"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 func reqLine(id string, write, read, out int) string {
@@ -84,5 +87,74 @@ func TestTuneSettings(t *testing.T) {
 	}
 	if _, _, err := tuneSettings([]byte("{broken"), 200000); err == nil {
 		t.Error("broken settings must not be rewritten")
+	}
+}
+
+func TestLoadSessions(t *testing.T) {
+	root := t.TempDir()
+	write := func(name, text string, age time.Duration) {
+		p := filepath.Join(root, filepath.FromSlash(name))
+		if err := os.MkdirAll(filepath.Dir(p), 0o700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(p, []byte(text), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		at := time.Now().Add(-age)
+		_ = os.Chtimes(p, at, at)
+	}
+	write("-x-Shop/a.jsonl", reqLine("1", 1000, 0, 1), 0)
+	write("-x-Shop/b.jsonl", reqLine("1", 1000, 0, 1)+reqLine("2", 1000, 0, 1), 0) // resumed
+	write("-x-Shop/old.jsonl", reqLine("3", 1000, 0, 1), 90*24*time.Hour)
+	write("-x-shop-notes.txt", "no", 0)
+	write("-x-blog/c.jsonl", reqLine("4", 1000, 0, 1), 0)
+	since := time.Now().Add(-24 * time.Hour)
+	for project, want := range map[string]int{"": 3, "shop": 2, "blog": 1, "none": 0} {
+		all, err := loadSessions(root, project, since)
+		if err != nil || analyze(all).requests != want {
+			t.Errorf("%q: %d requests, want %d (%v)", project, analyze(all).requests, want, err)
+		}
+	}
+	if _, err := loadSessions(filepath.Join(root, "missing"), "", since); err == nil {
+		t.Error("a missing folder is an error")
+	}
+}
+
+func TestTune(t *testing.T) {
+	dir := t.TempDir()
+	t.Setenv("CLAUDE_CONFIG_DIR", dir)
+	file := filepath.Join(dir, "settings.json")
+	orig := "{\n  \"theme\": \"dark\"\n}\n"
+	if err := os.WriteFile(file, []byte(orig), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	read := func() string { b, _ := os.ReadFile(file); return string(b) }
+	run := func(window int, dry bool, want string) {
+		t.Helper()
+		out := capture(t, func() {
+			if err := tune(window, dry); err != nil {
+				t.Error(err)
+			}
+		})
+		if !strings.Contains(out, want) {
+			t.Errorf("tune(%d, %v): %s", window, dry, out)
+		}
+	}
+	run(200000, true, "would change")
+	if read() != orig {
+		t.Errorf("--dry-run wrote: %s", read())
+	}
+	run(200000, false, "autoCompactWindow = 200000")
+	if !strings.Contains(read(), `"autoCompactWindow": 200000`) || !strings.Contains(read(), "dark") {
+		t.Errorf("not written: %s", read())
+	}
+	run(200000, false, "nothing to change")
+	run(0, false, "removed")
+	if read() != orig {
+		t.Errorf("undo: %s", read())
+	}
+	_ = os.WriteFile(file, []byte("{broken"), 0o600)
+	if err := tune(200000, false); err == nil || read() != "{broken" {
+		t.Errorf("a broken file must stay as it is: %v, %s", err, read())
 	}
 }

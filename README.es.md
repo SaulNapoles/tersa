@@ -63,8 +63,8 @@ Cuando Claude limita la salida por su cuenta, como hace seguido, no hay nada que
 |---|---:|---:|
 | Sin tersa (límites propios de Claude Code) | 96,757 | 8 de 21 |
 | Hook | 52,579 (46% menos) | 10 de 21 |
-| Hook y `--wrap` | 33,802 (65% menos) | 18 de 21 |
-| `run` | 33,433 (65% menos) | 21 de 21 |
+| Hook y `--wrap` | 33,722 (65% menos) | 18 de 21 |
+| `run` | 33,353 (66% menos) | 21 de 21 |
 
 Cómo se midió y qué no demuestra: [Por qué tersa](COMPARISON.es.md) y [BENCHMARKS.es.md](BENCHMARKS.es.md).
 
@@ -204,7 +204,7 @@ El ahorro registrado antes de la versión 0.2.1 cuenta en el total como `(no pro
 | `TERSA_HOME` | carpeta de caché del sistema | Dónde se guardan las salidas y las estadísticas. |
 | `# tersa:raw` | | Pon este comentario en un comando para recibir su salida sin cambios. |
 
-Las salidas guardadas viven en la carpeta de caché del sistema (`~/Library/Caches/tersa` en macOS, `~/.cache/tersa` en Linux, `%LOCALAPPDATA%\tersa` en Windows) y se borran pasadas 48 horas, la siguiente vez que tersa guarda una. Si desinstalas tersa, borra tú esa carpeta.
+Las salidas guardadas viven en la carpeta de caché del sistema (`~/Library/Caches/tersa` en macOS, `~/.cache/tersa` en Linux, `%LOCALAPPDATA%\tersa` en Windows) y se borran pasadas 48 horas, la siguiente vez que tersa guarda una. `tersa uninstall` también las borra.
 
 ### Permisos
 
@@ -220,7 +220,7 @@ Las salidas guardadas viven en la carpeta de caché del sistema (`~/Library/Cach
 tersa uninstall
 ```
 
-Esto quita los hooks y `tersa-wrap`. Luego borra el binario (`~/.local/bin/tersa`, o toda la carpeta `%LOCALAPPDATA%\Programs\tersa` en Windows, donde `tersa-wrap.exe` se queda hasta entonces) y la carpeta de caché de arriba.
+Esto quita los hooks y `tersa-wrap` y, cuando ningún agente usa ya tersa, las salidas guardadas. Un agente que siga abierto puede guardar otras: ciérralo antes. Luego borra el binario (`~/.local/bin/tersa`, o toda la carpeta `%LOCALAPPDATA%\Programs\tersa` en Windows, donde `tersa-wrap.exe` se queda hasta entonces). Tu ahorro (`usage.log`) se queda en la carpeta de caché de arriba: borra esa carpeta si no lo quieres.
 
 ## Comparación
 

@@ -15,8 +15,17 @@ tersa sigue el [versionado semántico](https://semver.org/lang/es/) (SemVer). [C
 - **Corregido: con el disco lleno, tersa recortaba una salida y remitía a una copia incompleta.** Ahora, sin una copia completa, el hook deja la salida como estaba.
 - **Las salidas viejas sí se borran.** En el hook, tersa podía terminar antes de borrar lo que tenía más de 48 horas. También se borran las variables que deja el servidor MCP cuando lo matan.
 - **Los archivos de configuración se reemplazan en un solo paso,** así que una computadora que se apaga a la mitad no deja medio archivo. Los enlaces y los permisos quedan como estaban. Ya no se acepta un archivo de configuración con algo después de la llave que lo cierra: esa parte se perdía.
-- **`npm ls` llega con sus paquetes contados**: los distintos, las copias instaladas y las entradas de todo el árbol. Contarlos a partir del dibujo salió mal en 4 de 15 sesiones medidas.
+- **`npm ls` llega con sus paquetes contados**: los distintos, las copias instaladas y las entradas de todo el árbol. Contarlos a partir del dibujo salió mal en 4 de 15 sesiones medidas; ahora 15 de 15 fueron correctas en la misma tarea. [Cómo se midió](BENCHMARKS.es.md).
 - Un `git log` largo avisa cuando recorta el commit más nuevo y dice cuántos archivos tocó. Antes faltaba, sin decir nada, todo lo que había después de su línea 15.
+- **Cuando dos programas comparten una salida, el resumen ya no esconde a uno.** `mypy . ; go test ./...`, un `make check` o un script de npm con un linter antes de las pruebas podían perder los errores del linter bajo un texto que decía "informe completo" o "todo lo que reportaron las que fallaron". Ahora se quedan, o tersa dice cuántas líneas parecen errores, o recorta la salida con marcas. Una prueba revisa todas las parejas de 14 tipos de salida.
+- **tersa nunca dice "The tests passed" si sabe que el comando falló.** Jest hace eso cuando la cobertura no llega a su umbral. El hook de Claude Code no recibe el código de salida, así que ahí tersa conserva la línea del umbral.
+- **Las pruebas fallidas se agrupan solo si todo su error es igual,** con lo esperado y lo recibido. Antes, todos los `toBe` de Jest eran un solo error. Si no caben, se juntan las que solo cambian en números, y lo dice. Las líneas `FAIL archivo` de Jest ya no cuentan como fallos: 30 se reportaban como 60.
+- `git log` seguido de otro comando, o con `--name-only`, ya no pierde lo que no es un commit.
+- Los números de las líneas omitidas de stderr son los de la salida guardada, para `tersa show ID -l`.
+- En Windows, la nota bajo un comando envuelto nombra a `tersa`, no a `tersa-wrap`, que no puede mostrar nada.
+- `install.ps1` deja las variables de tu PATH, como `%USERPROFILE%`, tal como las escribiste.
+- **`tersa uninstall` borra las salidas guardadas,** que pueden contener secretos, cuando ningún agente usa ya tersa. Antes se quedaban para siempre. Tu ahorro (`usage.log`) se queda, y dice dónde.
+- Los archivos de cada versión tienen una atestación de GitHub, que demuestra qué flujo y qué commit los compiló. [Cómo revisarla](SECURITY.es.md).
 - `tersa uninstall` ya no toma por suyo el hook de otra herramienta porque una carpeta de su ruta se llame `tersa`.
 - En Copilot CLI, un resultado marcado como fallo conserva esa marca cuando tersa lo acorta.
 - Un error de tersa en una petición MCP ya no detiene el servidor.

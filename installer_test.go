@@ -113,4 +113,33 @@ func TestInstallPs1(t *testing.T) {
 			}
 		})
 	}
+	if runtime.GOOS != "windows" {
+		return
+	}
+	// the variables in the PATH of the user are still variables, and running it
+	// again adds nothing
+	t.Run("PATH", func(t *testing.T) {
+		home := t.TempDir()
+		dest := filepath.Join(home, "bin")
+		cmd := exec.Command(shell, "-NoProfile", "-NonInteractive", "-Command", `
+			function Invoke-WebRequest { param($Uri, $OutFile, [switch]$UseBasicParsing) Copy-Item (Join-Path $env:RELEASE ($Uri -split '/')[-1]) $OutFile }
+			$k = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Environment', $true)
+			$raw = [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames
+			$before = $k.GetValue('Path', $null, $raw)
+			try {
+				$k.SetValue('Path', '%USERPROFILE%\tersa-test', [Microsoft.Win32.RegistryValueKind]::ExpandString)
+				1..2 | ForEach-Object { Get-Content -Raw -LiteralPath $env:SCRIPT | Invoke-Expression }
+				"PATH=[$($k.GetValue('Path', '', $raw))] $($k.GetValueKind('Path'))"
+			} finally {
+				if ($null -eq $before) { $k.DeleteValue('Path', $false) } else { $k.SetValue('Path', $before, [Microsoft.Win32.RegistryValueKind]::ExpandString) }
+			}`)
+		cmd.Dir = home
+		cmd.Env = append(os.Environ(), "HOME="+home, "USERPROFILE="+home, "LOCALAPPDATA="+home, "CLAUDE_CONFIG_DIR="+home, "TERSA_HOME="+home,
+			"PROCESSOR_ARCHITECTURE="+strings.ToUpper(runtime.GOARCH), "TERSA_INSTALL_DIR="+dest, "TERSA_INSTALL_ARGS=--dry-run --agent claude",
+			"SCRIPT="+script, "RELEASE="+release(t, asset, program, sumsCases[0].sums))
+		out, err := cmd.CombinedOutput()
+		if want := `PATH=[%USERPROFILE%\tersa-test;` + dest + `] ExpandString`; err != nil || !strings.Contains(string(out), want) {
+			t.Errorf("%v, want %s\n%s", err, want, out)
+		}
+	})
 }

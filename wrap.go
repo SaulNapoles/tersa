@@ -68,7 +68,7 @@ func wrapCommand(args []string) int {
 		if visible != nil {
 			shown = agentShows(visible(text), 0) // the exit code is the one of tail
 		}
-		if short, _, ok := shrink(result{cmd: line, cwd: cwd, stdout: text, shown: shown, visible: visible}); ok {
+		if short, _, ok := shrink(result{cmd: line, cwd: cwd, stdout: text, shown: shown, visible: visible, failed: code != 0}); ok {
 			text = short + "\n"
 		}
 	})

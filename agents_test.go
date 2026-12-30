@@ -507,3 +507,36 @@ func TestPickAgents(t *testing.T) {
 		}
 	}
 }
+
+func TestDoctor(t *testing.T) {
+	home := t.TempDir()
+	for _, v := range []string{"HOME", "USERPROFILE", "CLAUDE_CONFIG_DIR", "CODEX_HOME", "XDG_CONFIG_HOME", "TERSA_HOME"} {
+		t.Setenv(v, home)
+	}
+	write := func(program string) {
+		text := string(mustJSON(t, map[string]any{"hooks": map[string]any{"PostToolUse": []any{map[string]any{"matcher": "Bash", "hooks": []any{map[string]any{"type": "command", "command": shellQuote(filepath.ToSlash(program)) + " hook"}}}}}}))
+		if err := os.WriteFile(filepath.Join(home, "settings.json"), []byte(text), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	check := func(want string, problems int) {
+		t.Helper()
+		n := 0
+		if out := capture(t, func() { n = doctor() }); !strings.Contains(out, want) || n != problems {
+			t.Errorf("%d problems, want %d and %q:\n%s", n, problems, want, out)
+		}
+	}
+	check("no agent uses tersa yet", 1)
+	write(filepath.Join(home, "gone", "tersa"))
+	check("points to a tersa that is not there", 2)
+	program := filepath.Join(home, "it's here", "tersa")
+	if runtime.GOOS == "windows" {
+		program = filepath.Join(home, "tersa.exe")
+	}
+	_ = os.MkdirAll(filepath.Dir(program), 0o700)
+	if err := os.WriteFile(program, []byte("#!/bin/sh\n"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	write(program)
+	check("it has not run yet", 0)
+}

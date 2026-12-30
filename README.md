@@ -66,8 +66,8 @@ When Claude limits the output itself, as it often does, there is nothing to shor
 |---|---:|---:|
 | Without tersa (Claude Code's own limits) | 96,757 | 8 of 21 |
 | Hook | 52,579 (46% less) | 10 of 21 |
-| Hook and `--wrap` | 33,802 (65% less) | 18 of 21 |
-| `run` | 33,433 (65% less) | 21 of 21 |
+| Hook and `--wrap` | 33,722 (65% less) | 18 of 21 |
+| `run` | 33,353 (66% less) | 21 of 21 |
 
 How it was measured, and what it doesn't prove: [Why tersa](COMPARISON.md) and [BENCHMARKS.md](BENCHMARKS.md).
 
@@ -207,7 +207,7 @@ Savings recorded before version 0.2.1 count in the total under `(no project)`.
 | `TERSA_HOME` | OS cache folder | Where saved outputs and stats live. |
 | `# tersa:raw` | | Put this comment in a command to get its output untouched. |
 
-Saved outputs live in your OS cache folder (`~/Library/Caches/tersa` on macOS, `~/.cache/tersa` on Linux, `%LOCALAPPDATA%\tersa` on Windows) and are deleted after 48 hours, the next time tersa saves one. After uninstalling, delete that folder yourself.
+Saved outputs live in your OS cache folder (`~/Library/Caches/tersa` on macOS, `~/.cache/tersa` on Linux, `%LOCALAPPDATA%\tersa` on Windows) and are deleted after 48 hours, the next time tersa saves one. `tersa uninstall` deletes them too.
 
 ### Permissions
 
@@ -223,7 +223,7 @@ Saved outputs live in your OS cache folder (`~/Library/Caches/tersa` on macOS, `
 tersa uninstall
 ```
 
-This removes the hooks and `tersa-wrap`. Then delete the binary (`~/.local/bin/tersa`, or the whole folder `%LOCALAPPDATA%\Programs\tersa` on Windows, where `tersa-wrap.exe` stays until then) and the cache folder listed above.
+This removes the hooks and `tersa-wrap` and, once no agent uses tersa, the saved outputs. An agent that is still open can save new ones: close it first. Then delete the binary (`~/.local/bin/tersa`, or the whole folder `%LOCALAPPDATA%\Programs\tersa` on Windows, where `tersa-wrap.exe` stays until then). Your savings (`usage.log`) stay in the cache folder listed above: delete it if you don't want them.
 
 ## How it compares
 

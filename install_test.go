@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -114,6 +115,11 @@ func TestUninstall(t *testing.T) {
 	for _, v := range []string{"CLAUDE_CONFIG_DIR", "CODEX_HOME", "COPILOT_HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME"} {
 		t.Setenv(v, "")
 	}
+	saved := t.TempDir() // never the outputs of who runs the tests
+	t.Setenv("TERSA_HOME", saved)
+	for _, v := range []string{"TMPDIR", "TMP", "TEMP"} {
+		t.Setenv(v, home)
+	}
 	t.Setenv("PATH", t.TempDir())
 	settings := filepath.Join(claudeDir(), "settings.json")
 	if err := writeSettings(settings, nil, []byte(`{"model":"mine"}`)); err != nil {
@@ -132,11 +138,27 @@ func TestUninstall(t *testing.T) {
 	if !wrapperNeeded() || !sameFile(wrapperPath(), selfPath()) {
 		t.Error("tersa-wrap was not created")
 	}
+	id := saveOutput("npm test", []string{"token=secret"})
 	run(installOpts{Agent: "claude", Remove: true})
+	if _, _, err := loadOutput(id); err != nil {
+		t.Error("the other agents still need the saved outputs")
+	}
+	if out := run(installOpts{Remove: true, DryRun: true}); !strings.Contains(out, "would delete 1 saved output\n") {
+		t.Errorf("--dry-run says:\n%s", out)
+	}
+	if _, _, err := loadOutput(id); err != nil {
+		t.Error("--dry-run deleted the output")
+	}
 	if !sameFile(wrapperPath(), selfPath()) {
 		t.Error("the other agents still need tersa-wrap")
 	}
 	out := run(installOpts{Remove: true})
+	if _, _, err := loadOutput(id); err == nil || !strings.Contains(out, "deleted 1 saved output\n") {
+		t.Errorf("the saved output is still there:\n%s", out)
+	}
+	if fileExists(saved) {
+		t.Error("the empty folder is still there")
+	}
 	if !strings.Contains(out, "Cursor:\n· deleted") || strings.Contains(out, "load it") {
 		t.Errorf("got:\n%s", out)
 	}
@@ -243,5 +265,50 @@ func TestWriteSettingsReplacesTheFile(t *testing.T) {
 	}
 	if ents, _ := os.ReadDir(filepath.Dir(real)); len(ents) != 1 && file == link {
 		t.Errorf("files left behind: %v", ents)
+	}
+}
+
+// Only what tersa saved goes: TERSA_HOME can be a folder with other files.
+func TestDeleteSaved(t *testing.T) {
+	home, temp := t.TempDir(), t.TempDir()
+	t.Setenv("TERSA_HOME", home)
+	for _, v := range []string{"TMPDIR", "TMP", "TEMP"} {
+		t.Setenv(v, temp)
+	}
+	const dead = 1 << 30 // no system has a process with this number
+	put := func(names ...string) (paths []string) {
+		for _, p := range names {
+			if err := os.MkdirAll(filepath.Dir(p), 0o700); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(p, []byte("x\n"), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			paths = append(paths, p)
+		}
+		return paths
+	}
+	ours := put(filepath.Join(storeDir(), "0123abcd.log"), filepath.Join(tempStoreDir(), "89abcdef.log"), seenFile("codex"),
+		filepath.Join(sessionsDir(), fmt.Sprintf("%d-0123abcd.env", dead)))
+	others := put(usageFile(), filepath.Join(home, "notes.txt"), filepath.Join(storeDir(), "server.log"),
+		filepath.Join(sessionsDir(), "work.env"), filepath.Join(sessionsDir(), fmt.Sprintf("%d-0123abcd.env", os.Getpid())))
+	if n, err := deleteSaved(true); n != 2 || err != nil || !fileExists(ours[0]) {
+		t.Errorf("only counting: %d, %v", n, err)
+	}
+	if n, err := deleteSaved(false); n != 2 || err != nil {
+		t.Errorf("deleted %d, %v", n, err)
+	}
+	for _, f := range ours {
+		if fileExists(f) {
+			t.Errorf("%s is still there", f)
+		}
+	}
+	for _, f := range others {
+		if !fileExists(f) {
+			t.Errorf("%s is gone", f)
+		}
+	}
+	if fileExists(tempStoreDir()) {
+		t.Error("the empty folder in temp is still there")
 	}
 }

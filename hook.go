@@ -153,6 +153,7 @@ type result struct {
 	cmd, cwd       string
 	stdout, stderr string
 	full           string // a file with the whole output, when stdout is only a part
+	failed         bool   // its exit code is known and is not 0
 	shown          int    // characters the model would read without tersa, for the statistics
 	// visible is what the model reads of a text, when another program chooses
 	// it, as in | tail -40. Then only a report is worth more than that choice.
@@ -196,10 +197,11 @@ func shrink(r result) (newOut, newErr string, ok bool) {
 		// looking again for what an outline lacks costs more than 12,000 characters
 		enough, budget = 3*budget, 2*budget
 	}
+	ran := origin{Failed: r.failed, Several: severalPrograms(r.cmd)}
 	report := ""
 	if text := lossless(r.stdout); total < minChars || len(text)+len(r.stderr) <= enough {
 		if intent == intentNoise {
-			report = shortReport(r.stdout)
+			report = shortReport(r.stdout, ran)
 		}
 		if report == "" {
 			// No need to omit lines, but colors, progress bars and repeated
@@ -213,6 +215,7 @@ func shrink(r result) (newOut, newErr string, ok bool) {
 		}
 	}
 	all := clean([]byte(r.stdout))
+	skip := len(all) + 1
 	if errLines := clean([]byte(r.stderr)); len(errLines) > 0 {
 		all = append(append(append([]string{}, all...), "----- stderr -----"), errLines...)
 	}
@@ -225,12 +228,12 @@ func shrink(r result) (newOut, newErr string, ok bool) {
 		if len(r.stderr) > 0 {
 			errBudget = min(budget/4, len(r.stderr))
 		}
-		main := Digest([]byte(r.stdout), DigestOptions{MaxChars: budget - errBudget, ReportChars: 2 * budget, Search: searches(r.cmd), Docs: docs})
+		main := Digest([]byte(r.stdout), DigestOptions{MaxChars: budget - errBudget, ReportChars: 2 * budget, Search: searches(r.cmd), Docs: docs, Ran: ran})
 		if r.visible != nil && !main.Known {
 			return "", "", false
 		}
 		newOut, complete = main.Text, main.Report
-		newErr = Digest([]byte(r.stderr), DigestOptions{MaxChars: max(errBudget, 300)}).Text
+		newErr = Digest([]byte(r.stderr), DigestOptions{MaxChars: max(errBudget, 300), Skip: skip, Ran: ran}).Text
 	}
 	if total-len(newOut)-len(newErr) < minSaving {
 		return "", "", false
@@ -253,13 +256,13 @@ func shrink(r result) (newOut, newErr string, ok bool) {
 // shortReport is the report of a finished test run or the complete list of
 // problems of a compiler, for outputs that are not long enough to cut in any
 // other way.
-func shortReport(out string) string {
+func shortReport(out string, ran origin) string {
 	if len(out) < minSaving {
 		return ""
 	}
 	lines := clean([]byte(out))
 	text := ""
-	if items, _, ok := testReport(lines); ok {
+	if items, _, ok := testReport(lines, ran); ok {
 		text = joinItems(items)
 	} else if problems, complete, ok := problemReport(lines, len(out)); ok && complete {
 		text = problems
@@ -301,6 +304,13 @@ func selfCommand() string {
 	self := selfPath()
 	if p, err := exec.LookPath("tersa"); err == nil && sameFile(p, self) {
 		return "tersa"
+	}
+	// tersa-wrap can't show anything: on Windows and with hard links it is
+	// another file, next to the one that can
+	if dir, name := filepath.Split(self); calledAsWrap(name) {
+		if p := filepath.Join(dir, "tersa"+filepath.Ext(name)); fileExists(p) {
+			self = p
+		}
 	}
 	return shellQuote(filepath.ToSlash(self))
 }
