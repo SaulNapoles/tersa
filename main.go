@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-var version = "0.7.0" // overridden at release time with -ldflags "-X main.version=..."
+var version = "0.7.1" // overridden at release time with -ldflags "-X main.version=..."
 
 const usage = `tersa %s · compact terminal output for coding agents
 

@@ -4,6 +4,11 @@
 
 tersa follows [Semantic Versioning](https://semver.org) (SemVer). [When each number goes up](CONTRIBUTING.md#version-numbers).
 
+## 0.7.1
+
+- The first version that can be downloaded. It does the same as 0.7.0, which was published for a few hours on December 30, 2026, and withdrawn when the repository was created again.
+- The templates for issues and pull requests speak of any agent, and the page to open an issue has a link to report security problems in private.
+
 ## 0.7.0
 
 - **`tersa show` says when something is missing.** It stops at 12,000 characters, and in a pipe nobody saw it: Claude counted packages with `tersa show ID | awk …` and gave a wrong number. Now a warning on stderr says how many characters are missing and how to ask for everything.

@@ -4,6 +4,11 @@
 
 tersa sigue el [versionado semántico](https://semver.org/lang/es/) (SemVer). [Cuándo sube cada número](CONTRIBUTING.es.md#números-de-versión).
 
+## 0.7.1
+
+- La primera versión que se puede descargar. Hace lo mismo que la 0.7.0, que estuvo publicada unas horas el 30 de diciembre de 2026 y se retiró al volver a crear el repositorio.
+- Las plantillas de issues y pull requests hablan de cualquier agente, y la página para abrir un issue tiene un enlace para reportar en privado los problemas de seguridad.
+
 ## 0.7.0
 
 - **`tersa show` avisa cuando falta algo.** Se detiene a los 12,000 caracteres, y en una tubería nadie lo veía: Claude contó paquetes con `tersa show ID | awk …` y dio un número equivocado. Ahora un aviso por stderr dice cuántos caracteres faltan y cómo pedir todo.
