@@ -68,34 +68,34 @@ This is a terminal-heavy session. In a typical session much of the cost is readi
 bench/compare.sh        # needs rtk installed; doesn't use Claude
 ```
 
-Runs 19 real commands on copies of Express, Cobra and Zod: with a changed file, failing tests, a lint error, a crashing script and a compilation with 181 errors. rtk (1.4.0, the latest on December 23, 2026) goes through its own Claude Code hook, so it decides what to rewrite. Every column includes Claude Code's own limits. Each cell is characters · key facts present. The commands and facts were chosen by tersa's author and are in [`bench/compare.json`](bench/compare.json); facts must exist in the original output or the script stops. Measured with tersa 0.6.0; since 0.7.0 the note under each shortened output has 32 to 37 characters more.
+Runs 19 real commands on copies of Express, Cobra and Zod: with a changed file, failing tests, a lint error, a crashing script and a compilation with 181 errors. rtk (1.4.0, the latest on January 1, 2027) goes through its own Claude Code hook, so it decides what to rewrite. Every column includes Claude Code's own limits. Each cell is characters · key facts present. The commands and facts were chosen by tersa's author and are in [`bench/compare.json`](bench/compare.json); facts must exist in the original output or the script stops. Measured on January 1, 2027, with tersa 0.7.1. Some outputs are longer than in earlier versions of this table because npm installs newer packages: `npm ls --all` went from 19,309 to 25,811 characters.
 
 | Command | Without | rtk | tersa | tersa `--wrap` | tersa `run` |
 |---|---:|---:|---:|---:|---:|
 | `git status` | 439 · 2/2 | 113 · 2/2 | 439 · 2/2 | 439 · 2/2 | 447 · 2/2 |
 | `git diff` | 690 · 2/2 | 508 · 2/2 | 690 · 2/2 | 690 · 2/2 | 696 · 2/2 |
-| `git log -30` | 26803 · 1/1 | 6948 · 1/1 | 3008 · 1/1 | 3008 · 1/1 | 3034 · 1/1 |
-| `git log --stat -60` | 2155 · 1/1 | 2155 · 1/1 | 4054 · 1/1 | 4054 · 1/1 | 5984 · 1/1 |
+| `git log -30` | 26803 · 1/1 | 6949 · 1/1 | 3039 · 1/1 | 3039 · 1/1 | 3033 · 1/1 |
+| `git log --stat -60` | 2155 · 1/1 | 2155 · 1/1 | 4090 · 1/1 | 4090 · 1/1 | 5983 · 1/1 |
 | `cat lib/response.js` | 25105 · 3/3 | 25105 · 3/3 | 25105 · 3/3 | 25105 · 3/3 | 25113 · 3/3 |
 | `sed -n '300,700p' lib/response.js` | 10155 · 2/2 | 10155 · 2/2 | 10155 · 2/2 | 10155 · 2/2 | 10163 · 2/2 |
 | `grep -rn 'res.send(' test` | 12216 · 3/3 | 10547 · 3/3 | 9624 · 3/3 | 9624 · 3/3 | 12224 · 3/3 |
 | `grep -rn 'deprecate' lib` | 245 · 1/1 | 245 · 1/1 | 245 · 1/1 | 245 · 1/1 | 253 · 1/1 |
-| `find . -name '*.js' -path './test/*'` | 2132 · 3/3 | 790 · 1/3 | 1363 · 3/3 | 1363 · 3/3 | 2140 · 3/3 |
-| `find node_modules -name package.json` | 18675 · 2/2 | 1706 · 0/2 | 7732 · 2/2 | 7732 · 2/2 | 4729 · 2/2 |
-| `ls -la node_modules` | 20865 · 2/2 | 918 · 1/2 | 3807 · 2/2 | 3807 · 2/2 | 3833 · 2/2 |
-| `npm ls --all` | 19309 · 2/2 | 19309 · 2/2 | 1407 · 2/2 | 1407 · 2/2 | 1390 · 2/2 |
-| `npm test` | 10040 · 1/3 | 10040 · 1/3 | 10040 · 1/3 | 481 · 3/3 | 514 · 3/3 |
-| `npx mocha --require test/support/env --reporter spec test/ test/acceptance/` | 10040 · 1/3 | 10040 · 0/3 | 10040 · 1/3 | 481 · 3/3 | 515 · 3/3 |
-| `npx eslint .` | 438 · 2/2 | 231 · 2/2 | 438 · 2/2 | 438 · 2/2 | 453 · 2/2 |
-| `node bench-crash.js` | 10040 · 0/3 | 10040 · 0/3 | 10040 · 0/3 | 10040 · 0/3 | 1242 · 3/3 |
-| `go test -v ./...` | 10040 · 0/3 | 211 · 3/3 | 10040 · 0/3 | 252 · 3/3 | 285 · 3/3 |
-| `go test ./...` | 7132 · 3/3 | 211 · 3/3 | 7132 · 3/3 | 305 · 3/3 | 337 · 3/3 |
-| `npx tsc --noEmit -p tsconfig.json` | 10040 · 6/6 | 10040 · 6/6 | 10040 · 6/6 | 4549 · 6/6 | 4583 · 6/6 |
-| **Total** | **196559 · 37/47** | **119312 · 34/47** | **125399 · 37/47** | **84175 · 44/47** | **77935 · 47/47** |
+| `find . -name '*.js' -path './test/*'` | 2132 · 3/3 | 790 · 1/3 | 1363 · 3/3 | 1363 · 3/3 | 2148 · 3/3 |
+| `find node_modules -name package.json` | 18812 · 2/2 | 1706 · 0/2 | 7826 · 2/2 | 7826 · 2/2 | 4808 · 2/2 |
+| `ls -la node_modules` | 21092 · 2/2 | 929 · 1/2 | 3898 · 2/2 | 3898 · 2/2 | 3892 · 2/2 |
+| `npm ls --all` | 25811 · 2/2 | 25811 · 2/2 | 1816 · 2/2 | 1816 · 2/2 | 1762 · 2/2 |
+| `npm test` | 10040 · 1/3 | 10040 · 1/3 | 10040 · 1/3 | 514 · 3/3 | 516 · 3/3 |
+| `npx mocha --require test/support/env --reporter spec test/ test/acceptance/` | 10040 · 1/3 | 10040 · 0/3 | 10040 · 1/3 | 514 · 3/3 | 516 · 3/3 |
+| `npx eslint .` | 372 · 2/2 | 231 · 2/2 | 372 · 2/2 | 372 · 2/2 | 388 · 2/2 |
+| `node bench-crash.js` | 10040 · 0/3 | 10040 · 0/3 | 10040 · 0/3 | 10040 · 0/3 | 1110 · 3/3 |
+| `go test -v ./...` | 10040 · 0/3 | 211 · 3/3 | 10040 · 0/3 | 284 · 3/3 | 285 · 3/3 |
+| `go test ./...` | 7132 · 3/3 | 211 · 3/3 | 7132 · 3/3 | 337 · 3/3 | 337 · 3/3 |
+| `npx tsc --noEmit -p tsconfig.json` | 10040 · 6/6 | 10040 · 6/6 | 10040 · 6/6 | 4581 · 6/6 | 4584 · 6/6 |
+| **Total** | **203359 · 37/47** | **125826 · 34/47** | **125994 · 37/47** | **84932 · 44/47** | **78258 · 47/47** |
 
 - **Where rtk is shorter:** `git status`, `git diff`, `eslint`, `find`, `ls` and, by very little, Go tests. It rewrites small outputs too. tersa leaves anything under 6,000 characters alone, except to group paths and in reports of failed tests and compiler errors.
 - **Where tersa is better:** commands that rtk leaves nearly as they are, such as `npm ls`, `npm test` and `tsc`.
-- **Here the hook alone is not enough.** Six of the long commands fail, and Claude Code doesn't let it change those, so its total is a bit higher than rtk's. With `--wrap` it is 29% lower than rtk's.
+- **Here the hook alone is not enough.** Six of the long commands fail, and Claude Code doesn't let it change those, so its total is practically the same as rtk's. With `--wrap` it is 33% lower than rtk's.
 - **What was lost:** rtk drops file names from `find` and `ls`, and doesn't help when mocha fails. `--wrap` only loses the error of `node bench-crash.js`, because it never wraps your own programs; `run` loses nothing.
 - Both keep the full output of what they cut (`rtk recall`, `tersa show`).
 
@@ -201,20 +201,20 @@ The same prompt can take different paths, so 3 to 5 runs per side give a directi
 
 ## 5. Real cost when long outputs reach Claude
 
-[`bench/ab-long.sh`](bench/ab-long.sh) asks Claude Code to run five commands exactly as written and answer five questions. Each tool is installed as its own installer does it, in its own copy of the project: tersa's hook, and rtk's hook with its `RTK.md`. December 23, 2026, Claude Code 2.1.357, model haiku, tersa 0.6.0, rtk 1.4.0, five runs per side. Average cost in USD · turns. All 60 answers were right.
+[`bench/ab-long.sh`](bench/ab-long.sh) asks Claude Code to run five commands exactly as written and answer five questions. Each tool is installed as its own installer does it, in its own copy of the project: tersa's hook, and rtk's hook with its `RTK.md`. January 1, 2027, Claude Code 2.1.358, model haiku, tersa 0.7.1, rtk 1.4.0, five runs per side. Average cost in USD · turns. All 60 answers were right.
 
 | Task | Without | rtk | tersa | tersa vs. nothing | tersa vs. rtk |
 |---|---:|---:|---:|---:|---:|
-| Express: `git log`, `npm ls`, `grep`, `ls`, `find` | 0.0110 · 6.0 | 0.0073 · 7.8 | **0.0041 · 6.2** | 63% less | 43% less |
-| Go: `go test -v`, `go doc`, `ls`, `grep`, `go list` | 0.0102 · 6.0 | 0.0060 · 7.2 | **0.0053 · 6.6** | 48% less | 13% less |
-| Flask: `git log --stat`, `grep`, `git diff --stat`, `pydoc`, `find` | 0.0089 · 6.2 | 0.0083 · 8.0 | **0.0054 · 6.0** | 40% less | 35% less |
-| Commander: `find`, `git log --stat`, `jest`, `grep`, `ls` | 0.0101 · 6.0 | 0.0072 · 8.4 | **0.0046 · 6.0** | 55% less | 36% less |
+| Express: `git log`, `npm ls`, `grep`, `ls`, `find` | 0.0112 · 6.0 | 0.0071 · 7.4 | **0.0041 · 6.0** | 63% less | 42% less |
+| Go: `go test -v`, `go doc`, `ls`, `grep`, `go list` | 0.0092 · 7.0 | 0.0061 · 7.0 | **0.0050 · 7.4** | 46% less | 18% less |
+| Flask: `git log --stat`, `grep`, `git diff --stat`, `pydoc`, `find` | 0.0090 · 6.0 | 0.0084 · 8.0 | **0.0054 · 6.0** | 40% less | 36% less |
+| Commander: `find`, `git log --stat`, `jest`, `grep`, `ls` | 0.0105 · 6.0 | 0.0070 · 7.8 | **0.0043 · 6.0** | 59% less | 39% less |
 
-- **What costs is looking again.** With rtk, Claude ran one or two more commands in every task to find something that rtk had left out: a file name, an exact size, whether a folder exists. With tersa it happened in Go, in three of five runs, to read what `strings.Cut` returns: the outline that tersa makes of `go doc` doesn't say it.
-- **Which task is fair.** Commander's commands and questions were written before seeing what any tool did with them, and it was measured before changing anything for it: 0.0101 without, 0.0068 with rtk and 0.0050 with tersa (50% and 26% less). Then we fixed what Claude had looked up again, and the table shows the result. The other three projects had already been used to improve tersa.
+- **What costs is looking again.** With rtk, Claude ran one to three more commands in every run to find something that rtk had left out: a file name, an exact size, whether a folder exists. With tersa it happened only in Go. There Claude had to search for the file of a test, as it also did with nothing, and in three of five runs it read again what `strings.Cut` returns: the outline that tersa makes of `go doc` doesn't say it. In the other two it answered that from memory, and said so.
+- **Which task is fair.** Commander's commands and questions were written before seeing what any tool did with them, and it was measured before changing anything for it: 0.0101 without, 0.0068 with rtk and 0.0050 with tersa (50% and 26% less). Then we fixed what Claude had looked up again, and the table shows the current version. The other three projects had already been used to improve tersa.
 - **Compare within a row.** The same task costs up to 20% more or less from one batch to another, because of what is already in the prompt cache.
 - **These tasks force long outputs.** They show what the hook is worth when they happen, not how often they happen: see section 4.
-- With tersa 0.5.0, the same day, the savings against nothing were 51% in Express, 39% in Go and 34% in Flask.
+- **Earlier versions.** With tersa 0.6.0, on December 23, 2026, the savings against nothing were 63% in Express, 48% in Go, 40% in Flask and 55% in Commander. With 0.5.0, the same day: 51%, 39% and 34% in the first three. The Go task runs on the source of tersa itself, which has grown since then.
 
 ## 6. Real cost when a long command fails
 
@@ -222,19 +222,19 @@ The same prompt can take different paths, so 3 to 5 runs per side give a directi
 
 | Task | Without | rtk | tersa | tersa `--wrap` |
 |---|---:|---:|---:|---:|
-| Express: `npm test` | 0.0026 · 3.4 · 4/5 | 0.0025 · 3.2 · 3/5 | 0.0026 · 3.4 · 4/5 | **0.0010 · 2.0 · 5/5** |
-| Cobra: `go test -v` | 0.0027 · 4.0 · 5/5 | 0.0012 · 2.4 · 5/5 | 0.0029 · 4.2 · 5/5 | **0.0010 · 2.0 · 5/5** |
-| Zod: `tsc` | 0.0049 · 4.2 · 5/5 | 0.0059 · 4.8 · 5/5 | **0.0032 · 4.2 · 5/5** | 0.0043 · 4.4 · 5/5 |
+| Express: `npm test` | 0.0028 · 4.4 · 5/5 | 0.0024 · 3.2 · 2/5 | 0.0024 · 3.2 · 1/5 | **0.0010 · 2.0 · 5/5** |
+| Cobra: `go test -v` | 0.0026 · 3.8 · 5/5 | **0.0010 · 2.0 · 5/5** | 0.0026 · 4.2 · 5/5 | **0.0010 · 2.0 · 5/5** |
+| Zod: `tsc` | 0.0041 · 4.8 · 5/5 | 0.0047 · 5.6 · 5/5 | 0.0045 · 4.6 · 5/5 | **0.0034 · 3.6 · 5/5** |
 
-- **With `--wrap`, the command ran only once in all 15 runs.** Without tools Claude ran it 27 times, and 21 with rtk, because the first time it didn't see what it needed.
-- **Without help, it sometimes doesn't find the failure.** Claude Code cuts a failed command to 10,000 characters, and what comes after the first 30,000 never arrives. In Express the error was there: Claude ran the tests again in another way, or said that it couldn't see it (giving up is cheaper, which lowers that average). rtk leaves `npm test` as it is.
-- **A hook that acts after the command can't fix that:** Claude Code doesn't let it replace the output of a command that failed, and that is why `--wrap` exists. In Zod the hook did act, because Claude ended its line with `; echo "EXIT:$?"`.
-- **With Go, rtk and tersa are equal:** both leave the failure in under 300 characters. In an earlier batch, with almost the same version of tersa, rtk was the cheaper one by the same difference.
-- **In Zod both tersa columns get the same text.** What changes is how much code Claude read afterwards to explain the errors.
+- **With `--wrap`, the command ran only once in all 15 runs.** Without tools Claude ran it 32 times, whole or in part, and 25 with rtk, because the first time it didn't see what it needed.
+- **Without help, it sometimes doesn't find the failure.** Claude Code cuts a failed command to 10,000 characters, and what comes after the first 30,000 never arrives. In Express the error was there. rtk leaves `npm test` as it is, and the hook can't act, so in the first three columns Claude read exactly the same text: 8 of those 15 answers were right, and how they are spread is chance. In the other 7 it gave up, named another test, or swapped the expected value and the real one. Giving up is cheaper, which lowers those averages.
+- **A hook that acts after the command can't fix that:** Claude Code doesn't let it replace the output of a command that failed, and that is why `--wrap` exists. The hook acted in only one of these 15 runs, in Zod, because Claude ended its line with `; echo "EXIT:$?"`. Any other difference between "Without" and "tersa" is chance.
+- **With Go, rtk and tersa are equal:** both leave the failure in under 300 characters.
+- **In Zod every answer named the right files and the two errors with another cause.** Some gave a wrong count of errors, which the question didn't ask for. Part of the cost is the code that Claude read afterwards to explain them.
 
 ## 7. Other agents
 
-[`bench/agents.sh`](bench/agents.sh) installs each tool in the real Claude Code 2.1.357, Codex 0.180.0, Gemini CLI 0.74.1, OpenCode 1.19.6, Antigravity CLI 1.6.3 and Copilot CLI 1.0.129, in temporary folders, and runs one command. A fake model on the same computer asks for the command and records what it gets back, so it needs no account and costs nothing. It measures size and facts, not cost. Characters received · key facts.
+[`bench/agents.sh`](bench/agents.sh) installs each tool in the real Claude Code 2.1.357, Codex 0.180.0, Gemini CLI 0.74.1, OpenCode 1.19.6, Antigravity CLI 1.6.3 and Copilot CLI 1.0.129, in temporary folders, and runs one command. A fake model on the same computer asks for the command and records what it gets back, so it needs no account and costs nothing. It measures size and facts, not cost. December 23, 2026, tersa 0.6.0, rtk 1.4.0. We have not repeated this test with 0.7.1; since 0.7.0 the note under each shortened output has 32 to 37 characters more. Characters received · key facts.
 
 **Commands that fail.** `go test` in Cobra and `npm test` in Express with one broken test; `tsc` in Zod with 181 errors, two of them with another cause. They are the projects that `bench/ab-fail.sh` prepares. Codex ran `npm test` without its sandbox, because Express's tests open network ports.
 
@@ -307,23 +307,23 @@ Here rtk only sees `make`. If the agent runs `go test` itself, rtk keeps the fai
 
 ## 8. fastsh on the recorded outputs
 
-[fastsh](https://github.com/QwinkleTee/fastsh) (2.0.3) runs on Windows only. To compare it, [`bench/fastsh.py`](bench/fastsh.py) makes its `run` tool execute a small program that prints each recorded output of section 1 and exits with the same code. We ran it under Wine. Characters · key facts:
+[fastsh](https://github.com/QwinkleTee/fastsh) (2.0.3) runs on Windows only. To compare it, [`bench/fastsh.py`](bench/fastsh.py) makes its `run` tool execute a small program that prints each recorded output of section 1 and exits with the same code. We ran it under Wine 11.23 on January 1, 2027; the tersa columns are from 0.7.1. Characters · key facts:
 
 | Output | fastsh, as installed | fastsh, compact, 8,000 bytes | fastsh, compact, 4,000 bytes | tersa `--wrap` | tersa `run` |
 |---|---:|---:|---:|---:|---:|
 | npm install (verbose log) | 16002 · 1/1 | 7676 · 1/1 | 3664 · 1/1 | 4107 · 1/1 | 6008 · 1/1 |
 | Express test suite with 1 failing test | 14679 · 2/5 | 7286 · 2/5 | 3605 · 2/5 | 513 · 5/5 | 506 · 5/5 |
-| git log --stat (120 commits) | 32657 · 1/1 | 7894 · 1/1 | 3893 · 1/1 | 4024 · 1/1 | 6050 · 1/1 |
-| find of .go files | 16347 · 2/2 | 7873 · 2/2 | 3887 · 2/2 | 3955 · 2/2 | 5816 · 2/2 |
-| go test -v (passing) | 9448 · 1/1 | 768 · 1/1 | 769 · 1/1 | 145 · 1/1 | 136 · 1/1 |
-| go build with 2 errors | 99 · 2/2 | 99 · 2/2 | 99 · 2/2 | 72 · 2/2 | 80 · 2/2 |
-| pytest -v with 1 failure | 752 · 3/3 | 752 · 3/3 | 751 · 3/3 | 710 · 3/3 | 703 · 3/3 |
-| 3,200-line app log ending in a crash | 16178 · 2/3 | 7805 · 2/3 | 3778 · 2/3 | 10040 · 0/3 | 2097 · 3/3 |
+| git log --stat (120 commits) | 32657 · 1/1 | 7894 · 1/1 | 3892 · 1/1 | 4024 · 1/1 | 6050 · 1/1 |
+| find of .go files | 16346 · 2/2 | 7873 · 2/2 | 3887 · 2/2 | 3955 · 2/2 | 5816 · 2/2 |
+| go test -v (passing) | 9448 · 1/1 | 768 · 1/1 | 768 · 1/1 | 145 · 1/1 | 136 · 1/1 |
+| go build with 2 errors | 98 · 2/2 | 98 · 2/2 | 98 · 2/2 | 72 · 2/2 | 80 · 2/2 |
+| pytest -v with 1 failure | 751 · 3/3 | 751 · 3/3 | 751 · 3/3 | 710 · 3/3 | 703 · 3/3 |
+| 3,200-line app log ending in a crash | 16177 · 2/3 | 7805 · 2/3 | 3778 · 2/3 | 10040 · 0/3 | 2097 · 3/3 |
 | npm ls --all | 12933 · 1/1 | 6079 · 1/1 | 3925 · 1/1 | 1520 · 1/1 | 1458 · 1/1 |
-| go list -json (large JSON) | 9214 · 1/1 | 1138 · 1/1 | 1138 · 1/1 | 1234 · 1/1 | 1172 · 1/1 |
-| ls -la /usr/bin | 16160 · 1/1 | 7815 · 1/1 | 3813 · 1/1 | 4036 · 1/1 | 5954 · 1/1 |
-| small git diff | 3384 · 0/0 | 3384 · 0/0 | 3384 · 0/0 | 3366 · 0/0 | 3373 · 0/0 |
-| **Total** | **147853 · 17/21** | **58569 · 17/21** | **32706 · 17/21** | **33722 · 18/21** | **33353 · 21/21** |
+| go list -json (large JSON) | 9213 · 1/1 | 1137 · 1/1 | 1137 · 1/1 | 1234 · 1/1 | 1172 · 1/1 |
+| ls -la /usr/bin | 16159 · 1/1 | 7814 · 1/1 | 3812 · 1/1 | 4036 · 1/1 | 5954 · 1/1 |
+| small git diff | 3383 · 0/0 | 3383 · 0/0 | 3383 · 0/0 | 3366 · 0/0 | 3373 · 0/0 |
+| **Total** | **147846 · 17/21** | **58564 · 17/21** | **32700 · 17/21** | **33722 · 18/21** | **33353 · 21/21** |
 
 - **As installed, it cuts at 16,384 characters** and keeps the start and the end. With `compact` it also folds lines, and the limit can be lowered.
 - **It is as good as tersa with pytest and Go.** In Express it keeps the assertion but loses the name of the test and the totals, and in the long log it loses a warning in the middle. There it does better than `--wrap`, which never touches your own programs.

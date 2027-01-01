@@ -28,7 +28,8 @@ for project in $projects; do
       (cd "$work/express" && npm install --no-audit --no-fund --silent) ;;
     tersa-src)
       mkdir -p "$work/tersa-src/bench"
-      cp "$here"/*.go "$here/go.mod" "$work/tersa-src/"
+      # some tests read the installers and the changelogs
+      cp "$here"/*.go "$here/go.mod" "$here"/install.* "$here"/CHANGELOG*.md "$work/tersa-src/"
       cp -R "$here/bench/corpus" "$work/tersa-src/bench/"
       (cd "$work/tersa-src" && go test ./... > /dev/null) ;;
     flask) clone flask https://github.com/pallets/flask.git 3.0.3 ;;

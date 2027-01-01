@@ -41,22 +41,22 @@ Large JSON is summarized as its shape: keys, types, array sizes and sample value
 
 ## Results
 
-**Real cost in Claude Code** when long outputs reach Claude: five commands and five questions, five runs per side, model haiku, rtk 1.4.0. Cost in USD · turns.
+**Real cost in Claude Code** when long outputs reach Claude: five commands and five questions, five runs per side, model haiku, tersa 0.7.1, rtk 1.4.0. Cost in USD · turns.
 
 | Task | Without | rtk | tersa | tersa vs. nothing | tersa vs. rtk |
 |---|---:|---:|---:|---:|---:|
-| Express: `git log`, `npm ls`, `grep`, `ls`, `find` | 0.0110 · 6.0 | 0.0073 · 7.8 | **0.0041 · 6.2** | 63% less | 43% less |
-| Go: `go test -v`, `go doc`, `ls`, `grep`, `go list` | 0.0102 · 6.0 | 0.0060 · 7.2 | **0.0053 · 6.6** | 48% less | 13% less |
-| Flask: `git log --stat`, `grep`, `git diff --stat`, `pydoc`, `find` | 0.0089 · 6.2 | 0.0083 · 8.0 | **0.0054 · 6.0** | 40% less | 35% less |
-| Commander: `find`, `git log --stat`, `jest`, `grep`, `ls` | 0.0101 · 6.0 | 0.0072 · 8.4 | **0.0046 · 6.0** | 55% less | 36% less |
+| Express: `git log`, `npm ls`, `grep`, `ls`, `find` | 0.0112 · 6.0 | 0.0071 · 7.4 | **0.0041 · 6.0** | 63% less | 42% less |
+| Go: `go test -v`, `go doc`, `ls`, `grep`, `go list` | 0.0092 · 7.0 | 0.0061 · 7.0 | **0.0050 · 7.4** | 46% less | 18% less |
+| Flask: `git log --stat`, `grep`, `git diff --stat`, `pydoc`, `find` | 0.0090 · 6.0 | 0.0084 · 8.0 | **0.0054 · 6.0** | 40% less | 36% less |
+| Commander: `find`, `git log --stat`, `jest`, `grep`, `ls` | 0.0105 · 6.0 | 0.0070 · 7.8 | **0.0043 · 6.0** | 59% less | 39% less |
 
 **When a long command fails**, five runs per side. The last figure is how many answers were right. `--wrap` is an option of `tersa install`.
 
 | Task | Without | rtk | tersa | tersa `--wrap` |
 |---|---:|---:|---:|---:|
-| Express: `npm test` | 0.0026 · 3.4 · 4/5 | 0.0025 · 3.2 · 3/5 | 0.0026 · 3.4 · 4/5 | **0.0010 · 2.0 · 5/5** |
-| Cobra: `go test -v` | 0.0027 · 4.0 · 5/5 | 0.0012 · 2.4 · 5/5 | 0.0029 · 4.2 · 5/5 | **0.0010 · 2.0 · 5/5** |
-| Zod: `tsc` | 0.0049 · 4.2 · 5/5 | 0.0059 · 4.8 · 5/5 | **0.0032 · 4.2 · 5/5** | 0.0043 · 4.4 · 5/5 |
+| Express: `npm test` | 0.0028 · 4.4 · 5/5 | 0.0024 · 3.2 · 2/5 | 0.0024 · 3.2 · 1/5 | **0.0010 · 2.0 · 5/5** |
+| Cobra: `go test -v` | 0.0026 · 3.8 · 5/5 | **0.0010 · 2.0 · 5/5** | 0.0026 · 4.2 · 5/5 | **0.0010 · 2.0 · 5/5** |
+| Zod: `tsc` | 0.0041 · 4.8 · 5/5 | 0.0047 · 5.6 · 5/5 | 0.0045 · 4.6 · 5/5 | **0.0034 · 3.6 · 5/5** |
 
 When Claude limits the output itself, as it often does, there is nothing to shorten and [the cost doesn't go down](BENCHMARKS.md#4-real-ab-test-in-claude-code) with any tool.
 
