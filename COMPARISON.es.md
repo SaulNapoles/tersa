@@ -8,19 +8,19 @@ La escribe el autor de tersa, así que no la creas sin más: cada tabla dice qu�
 
 ## En corto
 
-- **Las sesiones con salidas largas cuestan de 40% a 63% menos con tersa que sin nada, y de 13% a 43% menos que con rtk.** Son cuatro tareas reales en Claude Code, cinco corridas cada una, con todas las respuestas correctas.
-- **Cuando falla un comando largo, de 12% a 64% menos que sin nada** (con `tersa install --wrap`). Contra rtk: 62% menos con `npm test`, 27% menos con `tsc` y lo mismo con `go test -v`.
+- **Las sesiones con salidas largas cuestan de 40% a 63% menos con tersa que sin nada, y de 18% a 42% menos que con rtk.** Son cuatro tareas reales en Claude Code, cinco corridas cada una, con todas las respuestas correctas.
+- **Cuando falla un comando largo, de 17% a 64% menos que sin nada** (con `tersa install --wrap`). Contra rtk: 58% menos con `npm test`, 28% menos con `tsc` y lo mismo con `go test -v`.
 - **En seis agentes, tersa siempre entregó los datos que el agente necesitaba** de un comando que falla: 13 de 13. Sin nada, cinco de los seis pierden alguno.
 - **fastsh puede dejar las salidas tan cortas como tersa,** pero solo corre en Windows, agrega sus herramientas a cada petición y perdió 4 de 21 datos, contra 3 de tersa con `--wrap` y ninguno con `tersa run`.
 - **Si nada imprime mucho, ninguna herramienta ahorra.**
 
 ## Qué se probó
 
-Todo corrió el 23 de diciembre de 2026, con la versión más reciente de cada programa, en una Mac Intel.
+Todo corrió el 1 de enero de 2027, con la versión más reciente de cada programa, en una Mac Intel. La excepción es la prueba en seis agentes: es del 23 de diciembre de 2026, con tersa 0.6.0, y no la hemos repetido.
 
 | Herramienta | Versión | Cómo funciona |
 |---|---|---|
-| **tersa** | 0.6.0 | Un hook de tu agente: acorta el resultado, o envuelve los comandos conocidos antes de que corran |
+| **tersa** | 0.7.1 | Un hook de tu agente: acorta el resultado, o envuelve los comandos conocidos antes de que corran |
 | **rtk** | 1.4.0 | Un hook que reescribe los comandos conocidos antes de que corran, con un filtro para cada uno |
 | **fastsh** | 2.0.3 | Un servidor MCP para Windows, con sus propias herramientas de terminal |
 | **Nada** | | Cada agente, con los límites que ya tiene |
@@ -43,31 +43,31 @@ Claude Code (modelo haiku) recibe la misma tarea con cada herramienta, instalada
 
 | Tarea | Sin nada | rtk | tersa | tersa contra nada | tersa contra rtk |
 |---|---:|---:|---:|---:|---:|
-| Express: `git log`, `npm ls`, `grep`, `ls`, `find` | 0.0110 · 6.0 | 0.0073 · 7.8 | **0.0041 · 6.2** | 63% menos | 43% menos |
-| Go: `go test -v`, `go doc`, `ls`, `grep`, `go list` | 0.0102 · 6.0 | 0.0060 · 7.2 | **0.0053 · 6.6** | 48% menos | 13% menos |
-| Flask: `git log --stat`, `grep`, `git diff --stat`, `pydoc`, `find` | 0.0089 · 6.2 | 0.0083 · 8.0 | **0.0054 · 6.0** | 40% menos | 35% menos |
-| Commander: `find`, `git log --stat`, `jest`, `grep`, `ls` | 0.0101 · 6.0 | 0.0072 · 8.4 | **0.0046 · 6.0** | 55% menos | 36% menos |
+| Express: `git log`, `npm ls`, `grep`, `ls`, `find` | 0.0112 · 6.0 | 0.0071 · 7.4 | **0.0041 · 6.0** | 63% menos | 42% menos |
+| Go: `go test -v`, `go doc`, `ls`, `grep`, `go list` | 0.0092 · 7.0 | 0.0061 · 7.0 | **0.0050 · 7.4** | 46% menos | 18% menos |
+| Flask: `git log --stat`, `grep`, `git diff --stat`, `pydoc`, `find` | 0.0090 · 6.0 | 0.0084 · 8.0 | **0.0054 · 6.0** | 40% menos | 36% menos |
+| Commander: `find`, `git log --stat`, `jest`, `grep`, `ls` | 0.0105 · 6.0 | 0.0070 · 7.8 | **0.0043 · 6.0** | 59% menos | 39% menos |
 
-- **Lo que cuesta es volver a mirar.** Con rtk, Claude corrió uno o dos comandos más en cada tarea para encontrar algo que rtk había quitado: el nombre de un archivo, un tamaño exacto, si existe una carpeta. Con tersa pasó en Go, en tres de cinco corridas, para leer qué devuelve `strings.Cut`: el esquema que tersa deja de `go doc` no lo dice.
-- **Qué tarea es justa.** Los comandos y preguntas de Commander se escribieron antes de ver qué hacía cada herramienta con ellos, y se midió antes de cambiar nada por esa tarea: 0.0101 sin nada, 0.0068 con rtk y 0.0050 con tersa (50% y 26% menos). Después arreglamos lo que Claude había tenido que buscar otra vez, y la tabla muestra el resultado. Los otros tres proyectos ya se habían usado para mejorar tersa.
+- **Lo que cuesta es volver a mirar.** Con rtk, Claude corrió de uno a tres comandos más en cada corrida para encontrar algo que rtk había quitado: el nombre de un archivo, un tamaño exacto, si existe una carpeta. Con tersa solo pasó en Go. Ahí Claude tuvo que buscar en qué archivo está una prueba, igual que sin nada, y en tres de cinco corridas volvió a leer qué devuelve `strings.Cut`: el esquema que tersa deja de `go doc` no lo dice. En las otras dos lo respondió de memoria, y lo dijo.
+- **Qué tarea es justa.** Los comandos y preguntas de Commander se escribieron antes de ver qué hacía cada herramienta con ellos, y se midió antes de cambiar nada por esa tarea: 0.0101 sin nada, 0.0068 con rtk y 0.0050 con tersa (50% y 26% menos). Después arreglamos lo que Claude había tenido que buscar otra vez, y la tabla muestra la versión actual. Los otros tres proyectos ya se habían usado para mejorar tersa.
 
 **Un comando largo que falla:** decir qué prueba falla, dónde y por qué; en Zod, qué archivos rompió un campo renombrado y qué errores tienen otra causa. 5 corridas por lado; la última cifra es cuántas respuestas fueron correctas.
 
 | Tarea | Sin nada | rtk | tersa | tersa `--wrap` |
 |---|---:|---:|---:|---:|
-| Express: `npm test` | 0.0026 · 3.4 · 4/5 | 0.0025 · 3.2 · 3/5 | 0.0026 · 3.4 · 4/5 | **0.0010 · 2.0 · 5/5** |
-| Cobra: `go test -v` | 0.0027 · 4.0 · 5/5 | 0.0012 · 2.4 · 5/5 | 0.0029 · 4.2 · 5/5 | **0.0010 · 2.0 · 5/5** |
-| Zod: `tsc` | 0.0049 · 4.2 · 5/5 | 0.0059 · 4.8 · 5/5 | **0.0032 · 4.2 · 5/5** | 0.0043 · 4.4 · 5/5 |
+| Express: `npm test` | 0.0028 · 4.4 · 5/5 | 0.0024 · 3.2 · 2/5 | 0.0024 · 3.2 · 1/5 | **0.0010 · 2.0 · 5/5** |
+| Cobra: `go test -v` | 0.0026 · 3.8 · 5/5 | **0.0010 · 2.0 · 5/5** | 0.0026 · 4.2 · 5/5 | **0.0010 · 2.0 · 5/5** |
+| Zod: `tsc` | 0.0041 · 4.8 · 5/5 | 0.0047 · 5.6 · 5/5 | 0.0045 · 4.6 · 5/5 | **0.0034 · 3.6 · 5/5** |
 
-- **Con `--wrap`, el comando corrió una sola vez en las 15 corridas.** Sin nada, Claude lo corrió 27 veces, y con rtk 21, porque la primera vez no vio lo que buscaba.
-- **Sin ayuda, a veces no encuentra el fallo.** Claude Code corta un comando que falla a 10,000 caracteres, y lo que pasa de los primeros 30,000 nunca llega. En Express ahí estaba el error: Claude volvió a correr las pruebas de otra forma, o dijo que no podía verlo (y rendirse sale más barato, lo que baja ese promedio). rtk deja `npm test` como está.
-- **Un hook que actúa después no lo arregla:** Claude Code no le permite cambiar la salida de un comando que falló, y por eso existe `--wrap`. En Zod el hook sí actuó, porque Claude terminó su línea con `; echo "EXIT:$?"`.
+- **Con `--wrap`, el comando corrió una sola vez en las 15 corridas.** Sin nada, Claude lo corrió 32 veces, entero o en parte, y con rtk 25, porque la primera vez no vio lo que buscaba.
+- **Sin ayuda, a veces no encuentra el fallo.** Claude Code corta un comando que falla a 10,000 caracteres, y lo que pasa de los primeros 30,000 nunca llega. En Express ahí estaba el error. rtk deja `npm test` como está y el hook no puede actuar, así que en las tres primeras columnas Claude leyó exactamente el mismo texto: 8 de esas 15 respuestas fueron correctas, y cómo se reparten es azar. En las otras 7 se rindió, nombró otra prueba o confundió el valor esperado con el real. Rendirse sale más barato, lo que baja esos promedios.
+- **Un hook que actúa después no lo arregla:** Claude Code no le permite cambiar la salida de un comando que falló, y por eso existe `--wrap`. El hook solo actuó en una de estas 15 corridas, en Zod, porque Claude terminó su línea con `; echo "EXIT:$?"`. Cualquier otra diferencia entre "Sin nada" y "tersa" es azar.
 - **Con Go, rtk y tersa quedan iguales:** los dos dejan el fallo en menos de 300 caracteres. En una tanda anterior, casi con la misma versión de tersa, la más barata por la misma diferencia fue rtk.
 - **En Zod las dos columnas de tersa reciben el mismo texto.** Lo que cambia es cuánto código leyó Claude después para explicar los errores.
 
 ## 2. En seis agentes
 
-Los programas reales corren cada comando contra un modelo simulado que registra lo que recibe, así que es gratis y no necesita cuenta. Total de cuatro comandos que fallan: `go test -v` y `go test` en Cobra, `npm test` en Express y `tsc` en Zod. Caracteres · datos clave:
+Medido con tersa 0.6.0 el 23 de diciembre de 2026. Los programas reales corren cada comando contra un modelo simulado que registra lo que recibe, así que es gratis y no necesita cuenta. Total de cuatro comandos que fallan: `go test -v` y `go test` en Cobra, `npm test` en Express y `tsc` en Zod. Caracteres · datos clave:
 
 | Agente | Sin nada | rtk | tersa |
 |---|---:|---:|---:|
@@ -101,7 +101,7 @@ Una salida corta no sirve si perdió el error: el agente vuelve a correr el coma
 
 | | Sin nada | rtk | tersa | tersa `--wrap` | tersa `run` |
 |---|---:|---:|---:|---:|---:|
-| Caracteres que lee Claude | 196,559 | 119,312 | 125,399 | 84,175 | 77,935 |
+| Caracteres que lee Claude | 203,359 | 125,826 | 125,994 | 84,932 | 78,258 |
 | Datos clave conservados, de 47 | 37 | 34 | 37 | 44 | 47 |
 
 Comando por comando, y dónde rtk es más corta: [BENCHMARKS.es.md](BENCHMARKS.es.md#3-lado-a-lado-con-rtk).
@@ -110,7 +110,7 @@ Comando por comando, y dónde rtk es más corta: [BENCHMARKS.es.md](BENCHMARKS.e
 
 | | Sin nada | fastsh, como se instala | fastsh `compact`, 8,000 bytes | fastsh `compact`, 4,000 bytes | tersa `--wrap` | tersa `run` |
 |---|---:|---:|---:|---:|---:|---:|
-| Caracteres | 96,757 | 147,853 | 58,569 | 32,706 | 33,662 | 33,293 |
+| Caracteres | 96,757 | 147,846 | 58,564 | 32,700 | 33,722 | 33,353 |
 | Datos clave, de 21 | 8 | 17 | 17 | 17 | 18 | 21 |
 
 Con `compact` y un límite de 4,000 bytes, fastsh es tan corta como tersa. Lo que pierde es el nombre de la prueba que falló en Express, los totales y una advertencia de un log largo. Con pytest es tan buena como tersa, y en ese log queda mejor que `--wrap`, que nunca toca tus propios programas. Salida por salida: [BENCHMARKS.es.md](BENCHMARKS.es.md#8-fastsh-con-las-salidas-grabadas).

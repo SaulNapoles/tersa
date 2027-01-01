@@ -8,19 +8,19 @@ It is written by tersa's author, so don't take it on faith: every table says whi
 
 ## In short
 
-- **Sessions with long outputs cost 40% to 63% less with tersa than with nothing, and 13% to 43% less than with rtk.** Four real tasks in Claude Code, five runs each, with every answer right.
-- **When a long command fails, 12% to 64% less than with nothing** (with `tersa install --wrap`). Against rtk: 62% less with `npm test`, 27% less with `tsc` and the same with `go test -v`.
+- **Sessions with long outputs cost 40% to 63% less with tersa than with nothing, and 18% to 42% less than with rtk.** Four real tasks in Claude Code, five runs each, with every answer right.
+- **When a long command fails, 17% to 64% less than with nothing** (with `tersa install --wrap`). Against rtk: 58% less with `npm test`, 28% less with `tsc` and the same with `go test -v`.
 - **In six agents, tersa always delivered the facts that the agent needed** from a command that fails: 13 of 13. With nothing, five of the six lose some.
 - **fastsh can make outputs as short as tersa does,** but it only runs on Windows, adds its tools to every request, and lost 4 of 21 facts, against 3 with tersa `--wrap` and none with `tersa run`.
 - **If nothing prints much, no tool saves anything.**
 
 ## What was tested
 
-Everything ran on December 23, 2026, with the latest version of each program, on an Intel Mac.
+Everything ran on January 1, 2027, with the latest version of each program, on an Intel Mac. The exception is the test in six agents: it is from December 23, 2026, with tersa 0.6.0, and we have not repeated it.
 
 | Tool | Version | How it works |
 |---|---|---|
-| **tersa** | 0.6.0 | A hook of your agent: shortens the result, or wraps known commands before they run |
+| **tersa** | 0.7.1 | A hook of your agent: shortens the result, or wraps known commands before they run |
 | **rtk** | 1.4.0 | A hook that rewrites known commands before they run, with a filter for each one |
 | **fastsh** | 2.0.3 | An MCP server for Windows with its own shell tools |
 | **Nothing** | | Each agent, with the limits that it already has |
@@ -43,31 +43,31 @@ Claude Code (model haiku) gets the same task with each tool, installed the way i
 
 | Task | Without | rtk | tersa | tersa vs. nothing | tersa vs. rtk |
 |---|---:|---:|---:|---:|---:|
-| Express: `git log`, `npm ls`, `grep`, `ls`, `find` | 0.0110 · 6.0 | 0.0073 · 7.8 | **0.0041 · 6.2** | 63% less | 43% less |
-| Go: `go test -v`, `go doc`, `ls`, `grep`, `go list` | 0.0102 · 6.0 | 0.0060 · 7.2 | **0.0053 · 6.6** | 48% less | 13% less |
-| Flask: `git log --stat`, `grep`, `git diff --stat`, `pydoc`, `find` | 0.0089 · 6.2 | 0.0083 · 8.0 | **0.0054 · 6.0** | 40% less | 35% less |
-| Commander: `find`, `git log --stat`, `jest`, `grep`, `ls` | 0.0101 · 6.0 | 0.0072 · 8.4 | **0.0046 · 6.0** | 55% less | 36% less |
+| Express: `git log`, `npm ls`, `grep`, `ls`, `find` | 0.0112 · 6.0 | 0.0071 · 7.4 | **0.0041 · 6.0** | 63% less | 42% less |
+| Go: `go test -v`, `go doc`, `ls`, `grep`, `go list` | 0.0092 · 7.0 | 0.0061 · 7.0 | **0.0050 · 7.4** | 46% less | 18% less |
+| Flask: `git log --stat`, `grep`, `git diff --stat`, `pydoc`, `find` | 0.0090 · 6.0 | 0.0084 · 8.0 | **0.0054 · 6.0** | 40% less | 36% less |
+| Commander: `find`, `git log --stat`, `jest`, `grep`, `ls` | 0.0105 · 6.0 | 0.0070 · 7.8 | **0.0043 · 6.0** | 59% less | 39% less |
 
-- **What costs is looking again.** With rtk, Claude ran one or two more commands in every task to find something that rtk had left out: a file name, an exact size, whether a folder exists. With tersa it happened in Go, in three of five runs, to read what `strings.Cut` returns: the outline that tersa makes of `go doc` doesn't say it.
-- **Which task is fair.** Commander's commands and questions were written before seeing what any tool did with them, and it was measured before changing anything for it: 0.0101 without, 0.0068 with rtk and 0.0050 with tersa (50% and 26% less). Then we fixed what Claude had looked up again, and the table shows the result. The other three projects had already been used to improve tersa.
+- **What costs is looking again.** With rtk, Claude ran one to three more commands in every run to find something that rtk had left out: a file name, an exact size, whether a folder exists. With tersa it happened only in Go. There Claude had to search for the file of a test, as it also did with nothing, and in three of five runs it read again what `strings.Cut` returns: the outline that tersa makes of `go doc` doesn't say it. In the other two it answered that from memory, and said so.
+- **Which task is fair.** Commander's commands and questions were written before seeing what any tool did with them, and it was measured before changing anything for it: 0.0101 without, 0.0068 with rtk and 0.0050 with tersa (50% and 26% less). Then we fixed what Claude had looked up again, and the table shows the current version. The other three projects had already been used to improve tersa.
 
 **A long command that fails:** say which test fails, where and why; in Zod, which files a renamed field broke and which errors have another cause. 5 runs per side; the last figure is how many answers were right.
 
 | Task | Without | rtk | tersa | tersa `--wrap` |
 |---|---:|---:|---:|---:|
-| Express: `npm test` | 0.0026 · 3.4 · 4/5 | 0.0025 · 3.2 · 3/5 | 0.0026 · 3.4 · 4/5 | **0.0010 · 2.0 · 5/5** |
-| Cobra: `go test -v` | 0.0027 · 4.0 · 5/5 | 0.0012 · 2.4 · 5/5 | 0.0029 · 4.2 · 5/5 | **0.0010 · 2.0 · 5/5** |
-| Zod: `tsc` | 0.0049 · 4.2 · 5/5 | 0.0059 · 4.8 · 5/5 | **0.0032 · 4.2 · 5/5** | 0.0043 · 4.4 · 5/5 |
+| Express: `npm test` | 0.0028 · 4.4 · 5/5 | 0.0024 · 3.2 · 2/5 | 0.0024 · 3.2 · 1/5 | **0.0010 · 2.0 · 5/5** |
+| Cobra: `go test -v` | 0.0026 · 3.8 · 5/5 | **0.0010 · 2.0 · 5/5** | 0.0026 · 4.2 · 5/5 | **0.0010 · 2.0 · 5/5** |
+| Zod: `tsc` | 0.0041 · 4.8 · 5/5 | 0.0047 · 5.6 · 5/5 | 0.0045 · 4.6 · 5/5 | **0.0034 · 3.6 · 5/5** |
 
-- **With `--wrap`, the command ran only once in all 15 runs.** Without tools Claude ran it 27 times, and 21 with rtk, because the first time it didn't see what it needed.
-- **Without help, it sometimes doesn't find the failure.** Claude Code cuts a failed command to 10,000 characters, and what comes after the first 30,000 never arrives. In Express the error was there: Claude ran the tests again in another way, or said that it couldn't see it (giving up is cheaper, which lowers that average). rtk leaves `npm test` as it is.
-- **A hook that acts after the command can't fix that:** Claude Code doesn't let it replace the output of a command that failed, and that is why `--wrap` exists. In Zod the hook did act, because Claude ended its line with `; echo "EXIT:$?"`.
+- **With `--wrap`, the command ran only once in all 15 runs.** Without tools Claude ran it 32 times, whole or in part, and 25 with rtk, because the first time it didn't see what it needed.
+- **Without help, it sometimes doesn't find the failure.** Claude Code cuts a failed command to 10,000 characters, and what comes after the first 30,000 never arrives. In Express the error was there. rtk leaves `npm test` as it is, and the hook can't act, so in the first three columns Claude read exactly the same text: 8 of those 15 answers were right, and how they are spread is chance. In the other 7 it gave up, named another test, or swapped the expected value and the real one. Giving up is cheaper, which lowers those averages.
+- **A hook that acts after the command can't fix that:** Claude Code doesn't let it replace the output of a command that failed, and that is why `--wrap` exists. The hook acted in only one of these 15 runs, in Zod, because Claude ended its line with `; echo "EXIT:$?"`. Any other difference between "Without" and "tersa" is chance.
 - **With Go, rtk and tersa are equal:** both leave the failure in under 300 characters. In an earlier batch, with almost the same version of tersa, rtk was the cheaper one by the same difference.
 - **In Zod both tersa columns get the same text.** What changes is how much code Claude read afterwards to explain the errors.
 
 ## 2. In six agents
 
-The real programs run each command against a simulated model that records what it receives, so it is free and needs no account. Total of four commands that fail: `go test -v` and `go test` in Cobra, `npm test` in Express and `tsc` in Zod. Characters · key facts:
+Measured with tersa 0.6.0 on December 23, 2026. The real programs run each command against a simulated model that records what it receives, so it is free and needs no account. Total of four commands that fail: `go test -v` and `go test` in Cobra, `npm test` in Express and `tsc` in Zod. Characters · key facts:
 
 | Agent | Without | rtk | tersa |
 |---|---:|---:|---:|
@@ -101,7 +101,7 @@ A short output is useless if the error is gone: the agent runs the command again
 
 | | Without | rtk | tersa | tersa `--wrap` | tersa `run` |
 |---|---:|---:|---:|---:|---:|
-| Characters Claude reads | 196,559 | 119,312 | 125,399 | 84,175 | 77,935 |
+| Characters Claude reads | 203,359 | 125,826 | 125,994 | 84,932 | 78,258 |
 | Key facts kept, of 47 | 37 | 34 | 37 | 44 | 47 |
 
 Command by command, and where rtk is shorter: [BENCHMARKS.md](BENCHMARKS.md#3-side-by-side-with-rtk).
@@ -110,7 +110,7 @@ Command by command, and where rtk is shorter: [BENCHMARKS.md](BENCHMARKS.md#3-si
 
 | | Without | fastsh, as installed | fastsh `compact`, 8,000 bytes | fastsh `compact`, 4,000 bytes | tersa `--wrap` | tersa `run` |
 |---|---:|---:|---:|---:|---:|---:|
-| Characters | 96,757 | 147,853 | 58,569 | 32,706 | 33,662 | 33,293 |
+| Characters | 96,757 | 147,846 | 58,564 | 32,700 | 33,722 | 33,353 |
 | Key facts, of 21 | 8 | 17 | 17 | 17 | 18 | 21 |
 
 With `compact` and a 4,000-byte limit, fastsh is as short as tersa. What it loses is the name of the failing test in Express, the totals and one warning in a long log. With pytest it is as good as tersa, and in that log it does better than `--wrap`, which never touches your own programs. Output by output: [BENCHMARKS.md](BENCHMARKS.md#8-fastsh-on-the-recorded-outputs).
